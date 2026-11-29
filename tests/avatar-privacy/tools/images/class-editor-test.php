@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2019-2024 Peter Putzer.
+ * Copyright 2019-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -174,41 +174,16 @@ class Editor_Test extends \Avatar_Privacy\Tests\TestCase {
 	}
 
 	/**
-	 * Tests ::create_from_image_resource.
+	 * Tests ::create_from_object.
 	 *
-	 * @covers ::create_from_image_resource
+	 * @covers ::create_from_object
 	 */
-	public function test_create_from_image_resource() {
+	public function test_create_from_object() {
 		$resource = \imageCreateTrueColor( 20, 20 );
-
-		// No problem with the image.
-		Functions\expect( 'is_gd_image' )->once()->andReturn( true );
 
 		$this->sut->shouldReceive( 'create_from_stream' )->once()->with( $this->stream_url )->andReturn( m::mock( \WP_Image_Editor::class ) );
 
-		$this->assertInstanceOf( \WP_Image_Editor::class,  $this->sut->create_from_image_resource( $resource ) );
-	}
-
-	/**
-	 * Tests ::create_from_image_resource.
-	 *
-	 * @covers ::create_from_image_resource
-	 *
-	 * @runInSeparateProcess
-	 * @preserveGlobalState disabled
-	 */
-	public function test_create_from_image_resource_not_a_resource() {
-		$not_a_resource = '';
-
-		$errors = m::mock( 'overload:' . \WP_Error::class );
-		$errors->shouldReceive( '__construct' )->once()->with( 'invalid_image', m::type( 'string' ) );
-
-		// Not an image.
-		Functions\expect( 'is_gd_image' )->once()->andReturn( false );
-
-		Functions\expect( '__' )->once()->with( m::type( 'string' ), 'avatar-privacy' )->andReturn( 'An error.' );
-
-		$this->assertInstanceOf( \WP_Error::class,  $this->sut->create_from_image_resource( $not_a_resource ) );
+		$this->assertInstanceOf( \WP_Image_Editor::class,  $this->sut->create_from_object( $resource ) );
 	}
 
 	/**

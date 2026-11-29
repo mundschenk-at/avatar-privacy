@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2019-2024 Peter Putzer.
+ * Copyright 2019-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -138,12 +138,9 @@ class PNG_Test extends \Avatar_Privacy\Tests\TestCase {
 		$width  = 200;
 		$height = 100;
 
-		// No problem with the image.
-		Functions\expect( 'is_gd_image' )->once()->andReturn( true );
-
 		$image = $this->sut->create( 'white', $width, $height );
 
-		$this->assert_is_gd_image( $image );
+		$this->assertInstanceOf( \GdImage::class, $image );
 		$this->assertSame( $width, \imageSX( $image ) );
 		$this->assertSame( $height, \imageSY( $image ) );
 		$this->assertSame(
@@ -155,9 +152,6 @@ class PNG_Test extends \Avatar_Privacy\Tests\TestCase {
 			],
 			\imageColorsForIndex( $image, \imageColorAt( $image, 1, 1 ) )
 		);
-
-		// Clean up.
-		\imageDestroy( $image );
 	}
 
 	/**
@@ -170,12 +164,9 @@ class PNG_Test extends \Avatar_Privacy\Tests\TestCase {
 		$width  = 200;
 		$height = 100;
 
-		// No problem with the image.
-		Functions\expect( 'is_gd_image' )->once()->andReturn( true );
-
 		$image = $this->sut->create( 'black', $width, $height );
 
-		$this->assert_is_gd_image( $image );
+		$this->assertInstanceOf( \GdImage::class, $image );
 		$this->assertSame( $width, \imageSX( $image ) );
 		$this->assertSame( $height, \imageSY( $image ) );
 		$this->assertSame(
@@ -187,9 +178,6 @@ class PNG_Test extends \Avatar_Privacy\Tests\TestCase {
 			],
 			\imageColorsForIndex( $image, \imageColorAt( $image, 1, 1 ) )
 		);
-
-		// Clean up.
-		\imageDestroy( $image );
 	}
 
 	/**
@@ -202,12 +190,9 @@ class PNG_Test extends \Avatar_Privacy\Tests\TestCase {
 		$width  = 200;
 		$height = 100;
 
-		// No problem with the image.
-		Functions\expect( 'is_gd_image' )->once()->andReturn( true );
-
 		$image = $this->sut->create( 'transparent', $width, $height );
 
-		$this->assert_is_gd_image( $image );
+		$this->assertInstanceOf( \GdImage::class, $image );
 		$this->assertSame( $width, \imageSX( $image ) );
 		$this->assertSame( $height, \imageSY( $image ) );
 		$this->assertSame(
@@ -219,9 +204,6 @@ class PNG_Test extends \Avatar_Privacy\Tests\TestCase {
 			],
 			\imageColorsForIndex( $image, \imageColorAt( $image, 1, 1 ) )
 		);
-
-		// Clean up.
-		\imageDestroy( $image );
 	}
 
 	/**
@@ -234,16 +216,10 @@ class PNG_Test extends \Avatar_Privacy\Tests\TestCase {
 		$width  = 200;
 		$height = 18;
 
-		// No problem with the image.
-		Functions\expect( 'is_gd_image' )->once()->andReturn( true );
-
 		// Expect failure.
 		$this->expectException( \InvalidArgumentException::class );
 
-		$image = $this->sut->create( 'yellow', $width, $height );
-
-		// Clean up.
-		\imageDestroy( $image );
+		$this->sut->create( 'yellow', $width, $height );
 	}
 
 	/**
@@ -256,17 +232,11 @@ class PNG_Test extends \Avatar_Privacy\Tests\TestCase {
 		$width  = 28;
 		$height = 18;
 
-		// No problem with the image.
-		Functions\expect( 'is_gd_image' )->once()->andReturn( true );
-
 		$image = $this->sut->create_from_file( vfsStream::url( 'root/plugin/my_parts_dir/somefile.png' ) );
 
-		$this->assert_is_gd_image( $image );
+		$this->assertInstanceOf( \GdImage::class, $image );
 		$this->assertSame( $width, \imageSX( $image ) );
 		$this->assertSame( $height, \imageSY( $image ) );
-
-		// Clean up.
-		\imageDestroy( $image );
 	}
 
 	/**
@@ -275,9 +245,6 @@ class PNG_Test extends \Avatar_Privacy\Tests\TestCase {
 	 * @covers ::create_from_file
 	 */
 	public function test_create_from_file_invalid() {
-		// We know this is not a GD image.
-		Functions\expect( 'is_gd_image' )->once()->andReturn( false );
-
 		Functions\expect( 'esc_html' )->once()->andReturnFirstArg();
 		$this->expectException( PNG_Image_Exception::class );
 
@@ -306,9 +273,6 @@ class PNG_Test extends \Avatar_Privacy\Tests\TestCase {
 		\imagePNG( $base );
 		$orig_base_data = ob_get_clean();
 
-		// Everything is fine here.
-		Functions\expect( 'is_gd_image' )->twice()->andReturn( true );
-
 		// Run the test.
 		$this->assertNull( $this->sut->combine( $base, $image, $width, $height ) );
 
@@ -319,53 +283,6 @@ class PNG_Test extends \Avatar_Privacy\Tests\TestCase {
 
 		// Check that they are different because of the applied image.
 		$this->assertNotSame( $orig_base_data, $new_base_data );
-
-		// Clean up.
-		\imageDestroy( $base );
-	}
-
-	/**
-	 * Tests ::combine.
-	 *
-	 * @covers ::combine
-	 */
-	public function test_combine_error() {
-		// The base image.
-		$width  = 200;
-		$height = 100;
-		$base   = \imageCreateTrueColor( $width, $height );
-
-		// Make the base image white.
-		\imageFill( $base, 0, 0, \imageColorAllocate( $base, 255, 255, 255 ) );
-
-		// The second image does not exist.
-		$image = 'fakename.png';
-
-		// Store base image data for comparison.
-		\ob_start();
-		\imagePNG( $base );
-		$orig_base_data = ob_get_clean();
-
-		// We know the base is OK, but the second image is not a GD image.
-		Functions\expect( 'is_gd_image' )->with( $base )->once()->andReturn( true );
-		Functions\expect( 'is_gd_image' )->with( $image )->once()->andReturn( false );
-
-		// Expect failure.
-		$this->expectException( \InvalidArgumentException::class );
-
-		// Run the test.
-		$this->sut->combine( $base, $image, $width, $height );
-
-		// Get the new base image data.
-		\ob_start();
-		\imagePNG( $base );
-		$new_base_data = ob_get_clean();
-
-		// Check that they are different because of the applied image.
-		$this->assertSame( $orig_base_data, $new_base_data );
-
-		// Clean up.
-		\imageDestroy( $base );
 	}
 
 	/**
@@ -389,44 +306,10 @@ class PNG_Test extends \Avatar_Privacy\Tests\TestCase {
 		$image  = \imageCreate( $width, $height );
 
 		// We need a valid image.
-		$this->assert_is_gd_image( $image );
-
-		// No problem with the image.
-		Functions\expect( 'is_gd_image' )->with( $image )->once()->andReturn( true );
+		$this->assertInstanceOf( \GdImage::class, $image );
 
 		// Run the test.
 		$this->sut->fill_hsl( $image, $hue, $saturation, $lightness, $x, $y );
-
-		// Clean up.
-		\imageDestroy( $image );
-	}
-
-	/**
-	 * Tests ::fill_hsl.
-	 *
-	 * @covers ::fill_hsl
-	 *
-	 * @uses ::hsl_to_rgb
-	 */
-	public function test_fill_hsl_not_an_image(): void {
-		// Input.
-		$hue        = 0;
-		$saturation = 99;
-		$lightness  = 10;
-		$x          = 23;
-		$y          = 42;
-
-		// The image.
-		$resource = 'foo';
-
-		// We know this is not a GD image.
-		Functions\expect( 'is_gd_image' )->with( $resource )->once()->andReturn( false );
-
-		// Expect failure.
-		$this->expectException( \InvalidArgumentException::class );
-
-		// @phpstan-ignore-next-line -- The resource is not a resource on purpose.
-		$this->sut->fill_hsl( $resource, $hue, $saturation, $lightness, $x, $y );
 	}
 
 	/**
@@ -455,19 +338,13 @@ class PNG_Test extends \Avatar_Privacy\Tests\TestCase {
 		}
 
 		// We need a valid image.
-		$this->assert_is_gd_image( $image );
-
-		// We know this is a GD image.
-		Functions\expect( 'is_gd_image' )->with( $image )->once()->andReturn( true );
+		$this->assertInstanceOf( \GdImage::class, $image );
 
 		// Expect failure.
 		Functions\expect( 'esc_html' )->once()->andReturnFirstArg();
 		$this->expectException( PNG_Image_Exception::class );
 
 		$this->sut->fill_hsl( $image, $hue, $saturation, $lightness, $x, $y );
-
-		// Clean up.
-		\imageDestroy( $image );
 	}
 
 	/**

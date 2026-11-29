@@ -106,7 +106,7 @@ class Cat_Avatar_Test extends \Avatar_Privacy\Tests\TestCase {
 
 		$this->sut->shouldReceive( 'create_image' )->once()->with( 'transparent' )->andReturn( $background );
 
-		$this->sut->shouldReceive( 'combine_images' )->times( $parts_number )->with( m::on( [ $this, 'is_gd_image' ] ), m::type( 'string' ) );
+		$this->sut->shouldReceive( 'combine_images' )->times( $parts_number )->with( m::type( \GdImage::class ), m::type( 'string' ) );
 
 		$this->assertSame( $background, $this->sut->render_avatar( $parts, [] ) );
 	}

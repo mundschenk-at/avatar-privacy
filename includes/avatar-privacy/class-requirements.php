@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2023 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -91,7 +91,6 @@ class Requirements extends \Mundschenk\WP_Requirements {
 	protected function check_gd_support() {
 		return \function_exists( 'imagecreatefrompng' )
 			&& \function_exists( 'imagecopy' )
-			&& \function_exists( 'imagedestroy' )
 			&& \function_exists( 'imagepng' )
 			&& \function_exists( 'imagecreatetruecolor' );
 	}

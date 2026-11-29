@@ -197,7 +197,7 @@ class Wavatar_Test extends \Avatar_Privacy\Tests\TestCase {
 		$this->sut->shouldReceive( 'create_image' )->once()->with( 'white' )->andReturn( $background );
 		$this->png->shouldReceive( 'fill_hsl' )->once()->with( $background, $args['background_hue'], m::type( 'int' ), m::type( 'int' ), 1, 1 );
 
-		$this->sut->shouldReceive( 'combine_images' )->times( $parts_number )->with( m::on( [ $this, 'is_gd_image' ] ), m::type( 'string' ) );
+		$this->sut->shouldReceive( 'combine_images' )->times( $parts_number )->with( m::type( \GdImage::class ), m::type( 'string' ) );
 		$this->png->shouldReceive( 'fill_hsl' )->once()->with( $background, $args['wavatar_hue'], m::type( 'int' ), m::type( 'int' ), m::type( 'int' ), m::type( 'int' ) );
 
 		$this->assertSame( $background, $this->sut->render_avatar( $parts, $args ) );
