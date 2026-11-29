@@ -36,7 +36,7 @@ use GdImage; // phpcs:ignore ImportDetection.Imports -- PHP 8.0 compatibility.
  *
  * @since 1.0.0
  * @since 2.1.0 Made concrete.
- * @since 2.8.0 Method `create_from_image_resource` replaced with `create_from_object`.
+ * @since 3.0.0 Method `create_from_image_resource` replaced with `create_from_object`.
  *
  * @author Peter Putzer <github@mundschenk.at>
  */
@@ -145,7 +145,7 @@ class Editor {
 	/**
 	 * Creates a \WP_Image_Editor from a GD image.
 	 *
-	 * @since  2.8.0
+	 * @since  3.0.0
 	 *
 	 * @param  GdImage $image Image data.
 	 *

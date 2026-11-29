@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2024 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -134,7 +134,7 @@ class Custom_Default_Icon_Upload_Handler extends Upload_Handler {
 	 * Retrieves the relevant slice of the global $_FILES array.
 	 *
 	 * @since 2.4.0
-	 * @since 2.8.0 Parameter `$files` addded to reduce reliance on $_FILES superglobal.
+	 * @since 3.0.0 Parameter `$files` addded to reduce reliance on $_FILES superglobal.
 	 *
 	 * @param  mixed[] $files The $_FILES uploaded files superglobal.
 	 * @param  array   $args  Arguments passed from ::maybe_save_data().

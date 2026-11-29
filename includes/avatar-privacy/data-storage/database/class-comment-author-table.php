@@ -334,7 +334,7 @@ class Comment_Author_Table extends Table {
 	/**
 	 * Prepares the query for selecting existing rows by email.
 	 *
-	 * @since  2.8.0    Returns `null` instead of `false` on error.
+	 * @since  3.0.0    Returns `null` instead of `false` on error.
 	 *
 	 * @global \wpdb    $wpdb    The WordPress Database Access Abstraction.
 	 *
@@ -359,7 +359,7 @@ class Comment_Author_Table extends Table {
 	/**
 	 * Prepares the query for deleting obsolete rows from the database.
 	 *
-	 * @since  2.8.0  Returns `null` instead of `false` on error.
+	 * @since  3.0.0  Returns `null` instead of `false` on error.
 	 *
 	 * @global \wpdb  $wpdb          The WordPress Database Access Abstraction.
 	 *

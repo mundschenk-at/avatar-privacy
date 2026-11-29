@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2020-2024 Peter Putzer.
+ * Copyright 2020-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -264,7 +264,7 @@ class Image_File {
 	 * Validates the image dimensions before uploading the file.
 	 *
 	 * @since 2.6.0
-	 * @since 2.8.0 Only return 'error' string in case of error.
+	 * @since 3.0.0 Only return 'error' string in case of error.
 	 *
 	 * @param  array $file {
 	 *     Reference to a single element from $_FILES.

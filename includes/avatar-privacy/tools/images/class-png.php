@@ -72,7 +72,7 @@ class PNG {
 	 * Creates an image resource of the chosen type.
 	 *
 	 * @since  2.5.0 Returns a resource or GdImage instance, depending on the PHP version.
-	 * @since  2.8.0 Always returns a GdImage instance.
+	 * @since  3.0.0 Always returns a GdImage instance.
 	 *
 	 * @param  string     $type   The type of background to create. Valid: 'white', 'black', 'transparent'.
 	 * @param  int<1,max> $width  Image width in pixels.
@@ -127,7 +127,7 @@ class PNG {
 	 * Creates an image resource from the given file.
 	 *
 	 * @since  2.5.0 Returns a resource or GdImage instance, depending on the PHP version.
-	 * @since  2.8.0 Always returns a GdImage instance.
+	 * @since  3.0.0 Always returns a GdImage instance.
 	 *
 	 * @param  string $file The absolute path to a PNG image file.
 	 *
@@ -160,7 +160,7 @@ class PNG {
 	 * after copying.
 	 *
 	 * @since  2.5.0 Parameters $base and $image can now also be instances of GdImage.
-	 * @since  2.8.0 Parameters $base and $image can now only be instances of GdImage.
+	 * @since  3.0.0 Parameters $base and $image can now only be instances of GdImage.
 	 *
 	 * @param  GdImage $base   The avatar image resource.
 	 * @param  GdImage $image  The image to be copied onto the base.
@@ -185,7 +185,7 @@ class PNG {
 	 * Fills the given image with a HSL color.
 	 *
 	 * @since  2.5.0 Parameter $image can now also be a GdImage.
-	 * @since  2.8.0 Parameter $image can now only be a GdImage.
+	 * @since  3.0.0 Parameter $image can now only be a GdImage.
 	 *
 	 * @param  GdImage $image      The image.
 	 * @param  int     $hue        The hue (0-359).
