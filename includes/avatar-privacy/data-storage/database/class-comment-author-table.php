@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2024 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -35,6 +35,8 @@ use Avatar_Privacy\Data_Storage\Network_Options;
  * @since 2.4.0 Extracted from Avatar_Privacy\Data_Storage\Database\Table.
  *
  * @author Peter Putzer <github@mundschenk.at>
+ *
+ * @phpstan-import-type ColumnValueTuples from Table
  */
 class Comment_Author_Table extends Table {
 
@@ -267,7 +269,7 @@ class Comment_Author_Table extends Table {
 		/**
 		 * Rows to delete indexed by the ID column in the global table.
 		 *
-		 * @var \stdClass[]
+		 * @phpstan-var ColumnValueTuples[]
 		 */
 		$rows_to_delete = [];
 		/**
@@ -279,7 +281,7 @@ class Comment_Author_Table extends Table {
 			$wpdb->prepare(
 				'SELECT * FROM %i WHERE log_message LIKE %s',
 				$global_table_name,
-				"set with comment % (site: %, blog: {$wpdb->esc_like( $site_id )})"
+				"set with comment % (site: %, blog: {$wpdb->esc_like( "$site_id" )})"
 			),
 			\OBJECT_K
 		);
@@ -287,7 +289,7 @@ class Comment_Author_Table extends Table {
 		// Check for existing rows for the same email addresses.
 		$emails        = \wp_list_pluck( $rows_to_migrate, 'email', 'id' );
 		$emails_to_ids = \array_flip( $emails );
-		$existing_rows = (array) $wpdb->get_results( $this->prepare_email_query( $emails, $site_table_name ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery
+		$existing_rows = $wpdb->get_results( $this->prepare_email_query( $emails, $site_table_name ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery
 		foreach ( $existing_rows as $row ) {
 			$global_row_id = $emails_to_ids[ $row->email ];
 
@@ -306,13 +308,16 @@ class Comment_Author_Table extends Table {
 		// Migrated rows need to be deleted, too.
 		$rows_to_delete = $rows_to_delete + $rows_to_migrate;
 
+		// We need an array.
+		$rows_to_migrate = \json_decode( (string) \wp_json_encode( $rows_to_migrate ), true );
+
 		// Do INSERTs and UPDATEs in one query.
 		$migrated = $this->insert_or_update( [ 'email', 'hash', 'use_gravatar', 'last_updated', 'log_message' ], $rows_to_migrate, $site_id );
 		if ( false !== $migrated ) {
 			// Do DELETEs in one query.
 			$deleted      = 0;
 			$delete_query = $this->prepare_delete_query( \array_keys( $rows_to_delete ), $global_table_name );
-			if ( false !== $delete_query ) {
+			if ( null !== $delete_query ) {
 				$deleted = $wpdb->query( $delete_query ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery
 			}
 
@@ -329,18 +334,20 @@ class Comment_Author_Table extends Table {
 	/**
 	 * Prepares the query for selecting existing rows by email.
 	 *
+	 * @since  2.8.0    Returns `null` instead of `false` on error.
+	 *
 	 * @global \wpdb    $wpdb    The WordPress Database Access Abstraction.
 	 *
 	 * @param  string[] $emails  An array of email addresses.
 	 * @param  string   $table   The table name.
 	 *
-	 * @return string|false      The prepared query, or false.
+	 * @return ?string           The prepared query, or null.
 	 */
-	protected function prepare_email_query( array $emails, string $table ) {
+	protected function prepare_email_query( array $emails, string $table ): ?string {
 		global $wpdb;
 
 		if ( empty( $emails ) || empty( $table ) ) {
-			return false;
+			return null;
 		}
 
 		$placeholders = \join( ',', \array_fill( 0, \count( $emails ), '%s' ) );
@@ -352,18 +359,20 @@ class Comment_Author_Table extends Table {
 	/**
 	 * Prepares the query for deleting obsolete rows from the database.
 	 *
+	 * @since  2.8.0  Returns `null` instead of `false` on error.
+	 *
 	 * @global \wpdb  $wpdb          The WordPress Database Access Abstraction.
 	 *
 	 * @param  int[]  $ids_to_delete The IDs to delete.
 	 * @param  string $table         The table name.
 	 *
-	 * @return string|false          The prepared query, or false.
+	 * @return ?string               The prepared query, or null.
 	 */
-	protected function prepare_delete_query( array $ids_to_delete, $table ) {
+	protected function prepare_delete_query( array $ids_to_delete, $table ): ?string {
 		global $wpdb;
 
 		if ( empty( $ids_to_delete ) || empty( $table ) ) {
-			return false;
+			return null;
 		}
 
 		$placeholders = \join( ',', \array_fill( 0, \count( $ids_to_delete ), '%d' ) );
@@ -408,7 +417,7 @@ class Comment_Author_Table extends Table {
 
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery
 		if ( 'hash' === $wpdb->get_var( $wpdb->prepare( 'SHOW COLUMNS FROM %i WHERE FIELD = %s', $table_name, 'hash' ) ) ) {
-			return (bool) $wpdb->query( $wpdb->prepare( 'ALTER TABLE %i DROP COLUMN hash', $table_name ) );
+			return (bool) $wpdb->query( (string) $wpdb->prepare( 'ALTER TABLE %i DROP COLUMN hash', $table_name ) );
 		}
 		// phpcs:enable WordPress.DB
 
@@ -430,7 +439,7 @@ class Comment_Author_Table extends Table {
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery
 		$column_definition = $wpdb->get_row( $wpdb->prepare( 'SHOW COLUMNS FROM %i WHERE FIELD = %s', $table_name, 'last_updated' ), \ARRAY_A );
 		if ( 'CURRENT_TIMESTAMP' !== $column_definition['Default'] ) {
-			return (bool) $wpdb->query( $wpdb->prepare( 'ALTER TABLE %i MODIFY COLUMN `last_updated` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP NOT NULL', $table_name ) );
+			return (bool) $wpdb->query( (string) $wpdb->prepare( 'ALTER TABLE %i MODIFY COLUMN `last_updated` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP NOT NULL', $table_name ) );
 		}
 		// phpcs:enable WordPress.DB
 

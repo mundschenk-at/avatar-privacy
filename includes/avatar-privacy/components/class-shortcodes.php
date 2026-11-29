@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2019-2023 Peter Putzer.
+ * Copyright 2019-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -36,7 +36,7 @@ use Avatar_Privacy\Tools\HTML\User_Form;
  *
  * @author Peter Putzer <github@mundschenk.at>
  *
- * @phpstan-type FrontendFormAttributes array{ avatar_size?: int }
+ * @phpstan-type FrontendFormAttributes array{ avatar_size?: int, ...<mixed> }
  */
 class Shortcodes implements Component {
 
@@ -97,15 +97,13 @@ class Shortcodes implements Component {
 	 *
 	 * @since  2.4.0 Unused parameter $content removed.
 	 *
-	 * @param  array $atts {
+	 * @param  array<string,mixed> $atts {
 	 *     An array of shortcode attributes.
 	 *
 	 *     @type int $avatar_size Optional. The width/height of the avatar preview image (in pixels). Default 96.
 	 * }
 	 *
-	 * @return string          The HTML markup for the upload form.
-	 *
-	 * @phpstan-param FrontendFormAttributes $atts
+	 * @return string             The HTML markup for the upload form.
 	 */
 	public function render_frontend_form_shortcode( $atts ) {
 		$user_id = \get_current_user_id();
