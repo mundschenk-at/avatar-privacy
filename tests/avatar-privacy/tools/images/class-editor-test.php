@@ -32,6 +32,8 @@ use Brain\Monkey\Functions;
 
 use Mockery as m;
 
+use Mundschenk\PHPUnit_Cross_Version\TestCase;
+
 use org\bovigo\vfs\vfsStream;
 
 use Avatar_Privacy\Tools\Images\Editor;
@@ -46,7 +48,7 @@ use Avatar_Privacy\Tools\Images\Image_Stream;
  *
  * @uses ::__construct
  */
-class Editor_Test extends \Avatar_Privacy\Tests\TestCase {
+class Editor_Test extends TestCase {
 
 	const HANDLE = 'root/folder/fake_image';
 

@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2024 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -34,6 +34,8 @@ use org\bovigo\vfs\vfsStream;
 
 use Mockery as m;
 
+use Mundschenk\PHPUnit_Cross_Version\TestCase;
+
 use Avatar_Privacy\Factory;
 
 /**
@@ -42,7 +44,7 @@ use Avatar_Privacy\Factory;
  * @coversDefaultClass \Avatar_Privacy\Factory
  * @usesDefaultClass \Avatar_Privacy\Factory
  */
-class Factory_Test extends \Avatar_Privacy\Tests\TestCase {
+class Factory_Test extends TestCase {
 
 	/**
 	 * The system-under-test.

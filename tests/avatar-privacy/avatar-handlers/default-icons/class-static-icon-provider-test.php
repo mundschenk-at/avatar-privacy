@@ -32,6 +32,8 @@ use Brain\Monkey\Functions;
 
 use Mockery as m;
 
+use Mundschenk\PHPUnit_Cross_Version\TestCase;
+
 use Avatar_Privacy\Avatar_Handlers\Default_Icons\Static_Icon_Provider;
 use Avatar_Privacy\Avatar_Handlers\Default_Icons\Abstract_Icon_Provider;
 
@@ -41,7 +43,7 @@ use Avatar_Privacy\Avatar_Handlers\Default_Icons\Abstract_Icon_Provider;
  * @coversDefaultClass \Avatar_Privacy\Avatar_Handlers\Default_Icons\Static_Icon_Provider
  * @usesDefaultClass \Avatar_Privacy\Avatar_Handlers\Default_Icons\Static_Icon_Provider
  */
-class Static_Icon_Provider_Test extends \Avatar_Privacy\Tests\TestCase {
+class Static_Icon_Provider_Test extends TestCase {
 
 	/**
 	 * Tests ::__construct.

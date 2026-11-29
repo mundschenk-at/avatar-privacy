@@ -32,6 +32,8 @@ use Brain\Monkey\Functions;
 
 use Mockery as m;
 
+use Mundschenk\PHPUnit_Cross_Version\TestCase;
+
 use org\bovigo\vfs\vfsStream;
 
 use Avatar_Privacy\Avatar_Handlers\User_Avatar_Handler;
@@ -48,7 +50,7 @@ use Avatar_Privacy\Tools\Images;
  *
  * @uses ::__construct
  */
-class User_Avatar_Handler_Test extends \Avatar_Privacy\Tests\TestCase {
+class User_Avatar_Handler_Test extends TestCase {
 
 	/**
 	 * The system-under-test.

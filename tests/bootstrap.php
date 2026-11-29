@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2021 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -26,7 +26,7 @@
 
 namespace Avatar_Privacy\Tests;
 
-use Avatar_Privacy\Tests\TestCase;
+use Mundschenk\PHPUnit_Cross_Version\TestCase;
 
 /**
  * Autoload everything using Composer.

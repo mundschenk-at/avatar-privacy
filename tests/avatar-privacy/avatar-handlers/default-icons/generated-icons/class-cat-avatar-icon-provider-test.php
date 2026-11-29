@@ -32,6 +32,8 @@ use Brain\Monkey\Functions;
 
 use Mockery as m;
 
+use Mundschenk\PHPUnit_Cross_Version\TestCase;
+
 use Avatar_Privacy\Avatar_Handlers\Default_Icons\Generated_Icons\Cat_Avatar_Icon_Provider;
 
 use Avatar_Privacy\Avatar_Handlers\Default_Icons\Generators;
@@ -45,7 +47,7 @@ use Avatar_Privacy\Data_Storage\Filesystem_Cache;
  *
  * @uses ::__construct
  */
-class Cat_Avatar_Icon_Provider_Test extends \Avatar_Privacy\Tests\TestCase {
+class Cat_Avatar_Icon_Provider_Test extends TestCase {
 
 	/**
 	 * Tests ::__construct.

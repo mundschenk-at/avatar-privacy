@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2020-2024 Peter Putzer.
+ * Copyright 2020-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -32,6 +32,8 @@ use Brain\Monkey\Functions;
 
 use Mockery as m;
 
+use Mundschenk\PHPUnit_Cross_Version\TestCase;
+
 use Avatar_Privacy\Data_Storage\Database\Hashes_Table;
 
 /**
@@ -40,7 +42,7 @@ use Avatar_Privacy\Data_Storage\Database\Hashes_Table;
  * @coversDefaultClass \Avatar_Privacy\Data_Storage\Database\Hashes_Table
  * @usesDefaultClass \Avatar_Privacy\Data_Storage\Database\Hashes_Table
  */
-class Hashes_Table_Test extends \Avatar_Privacy\Tests\TestCase {
+class Hashes_Table_Test extends TestCase {
 
 	/**
 	 * The system-under-test.

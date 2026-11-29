@@ -32,6 +32,8 @@ use Brain\Monkey\Functions;
 
 use Mockery as m;
 
+use Mundschenk\PHPUnit_Cross_Version\TestCase;
+
 use Avatar_Privacy\Avatar_Handlers\Default_Icons\Generators\Parts_Generator;
 
 use Avatar_Privacy\Data_Storage\Site_Transients;
@@ -46,7 +48,7 @@ use Avatar_Privacy\Tools\Number_Generator;
  *
  * @uses ::__construct
  */
-class Parts_Generator_Test extends \Avatar_Privacy\Tests\TestCase {
+class Parts_Generator_Test extends TestCase {
 
 	/**
 	 * The system-under-test.

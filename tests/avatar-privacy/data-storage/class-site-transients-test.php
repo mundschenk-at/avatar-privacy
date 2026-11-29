@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2020 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -32,6 +32,8 @@ use Brain\Monkey\Functions;
 
 use Mockery as m;
 
+use Mundschenk\PHPUnit_Cross_Version\TestCase;
+
 use Avatar_Privacy\Data_Storage\Site_Transients;
 
 /**
@@ -40,7 +42,7 @@ use Avatar_Privacy\Data_Storage\Site_Transients;
  * @coversDefaultClass \Avatar_Privacy\Data_Storage\Site_Transients
  * @usesDefaultClass \Avatar_Privacy\Data_Storage\Site_Transients
  */
-class Site_Transients_Test extends \Avatar_Privacy\Tests\TestCase {
+class Site_Transients_Test extends TestCase {
 
 	/**
 	 * Sets up the fixture, for example, opens a network connection.
