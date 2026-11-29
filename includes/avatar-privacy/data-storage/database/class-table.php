@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2024 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -342,7 +342,8 @@ abstract class Table {
 		}
 
 		// Then set the default charset and collation for the table.
-		return (bool) $wpdb->query( $wpdb->prepare( "ALTER TABLE `%1s` CHARSET {$wpdb->charset} COLLATE {$wpdb->collate}" . $columns_clause, $query_args ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL, WordPress.DB.PreparedSQLPlaceholders
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared
+		return (bool) $wpdb->query( $wpdb->prepare( "ALTER TABLE %i CHARSET {$wpdb->charset} COLLATE {$wpdb->collate}" . $columns_clause, $query_args ) );
 	}
 
 	/**
@@ -554,7 +555,7 @@ abstract class Table {
 	 * @return int|false         The number of rows inserted or updated, or false
 	 *                           on error.
 	 *
-	 * @phpstan-param \stdClass[]|ColumnValueTuples[] $rows
+	 * @phpstan-param ColumnValueTuples[] $rows
 	 */
 	public function insert_or_update( array $fields, array $rows, ?int $site_id = null ) {
 		try {
@@ -573,8 +574,11 @@ abstract class Table {
 				return '(' . \join( ',', $this->get_format( $data ) ) . ')';
 			}, $rows ) );
 
+			// @phpstan-ignore return.type
 			return $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				// @phpstan-ignore argument.type
 				$wpdb->prepare( // phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+					// @phpstan-ignore argument.type
 					"INSERT INTO `{$this->get_table_name( $site_id )}` ( {$columns} )
 					 VALUES {$values_clause}
 					 ON DUPLICATE KEY UPDATE {$this->get_update_clause( $fields )}",
@@ -646,7 +650,7 @@ abstract class Table {
 	 *
 	 * @return array
 	 *
-	 * @phpstan-param  \stdClass[]|ColumnValueTuples[] $rows
+	 * @phpstan-param  ColumnValueTuples[] $rows
 	 * @phpstan-return ColumnValueTuples[]
 	 */
 	protected function prepare_rows( array $rows, array $fields ): array {

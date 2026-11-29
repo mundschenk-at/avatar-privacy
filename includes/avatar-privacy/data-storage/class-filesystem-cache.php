@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2024 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -267,8 +267,6 @@ class Filesystem_Cache {
 		if ( ! empty( $regex ) ) {
 			/**
 			 * Further filter the collected files using the given regular expression.
-			 *
-			 * @phpstan-var \RegexIterator<string,\SplFileInfo,\RecursiveIteratorIterator<\RecursiveDirectoryIterator<string,\SplFileInfo>>> $files
 			 */
 			$files = new \RegexIterator( $files, $regex, \RecursiveRegexIterator::MATCH );
 		}

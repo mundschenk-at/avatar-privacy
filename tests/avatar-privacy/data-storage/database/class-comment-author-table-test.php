@@ -478,6 +478,19 @@ class Comment_Author_Table_Test extends TestCase {
 		Functions\expect( 'wp_list_pluck' )->once()->with( $rows_to_migrate, 'email', 'id' )->andReturn( $emails );
 		$this->sut->shouldReceive( 'prepare_email_query' )->once()->with( $emails, $table_name )->andReturn( 'EMAIL_QUERY' );
 		$wpdb->shouldReceive( 'get_results' )->once()->with( 'EMAIL_QUERY' )->andReturn( $existing_rows );
+		Functions\expect( 'wp_json_encode' )->once()->with( m::on( function ( $a ) use ( $rows_to_migrate ) {
+			return \count(
+				\array_uintersect_assoc(
+					$rows_to_migrate,
+					$a,
+					function ( $a1, $a2 ): int {
+						return \strcmp( \json_encode( $a1 ), \json_encode( $a2 ) );
+					}
+				)
+			) > 0;
+		} ) )->andReturnUsing( function ( $a ) {
+			return \json_encode( $a );
+		} );
 
 		$this->sut->shouldReceive( 'insert_or_update' )->once()->with(
 			[ 'email', 'hash', 'use_gravatar', 'last_updated', 'log_message' ],

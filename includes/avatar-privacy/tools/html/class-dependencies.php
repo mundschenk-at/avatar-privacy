@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2020-2021 Peter Putzer.
+ * Copyright 2020-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -76,6 +76,8 @@ class Dependencies {
 	 *
 	 * @return bool           Whether the script has been registered. True on
 	 *                        success, false on failure.
+	 *
+	 * @phpstan-param non-empty-string $handle
 	 */
 	public function register_block_script( $handle, $block ) {
 		// Load meta information.
@@ -105,6 +107,9 @@ class Dependencies {
 	 *
 	 * @return bool                   Whether the script has been registered. True
 	 *                                on success, false on failure.
+	 *
+	 * @phpstan-param non-empty-string   $handle
+	 * @phpstan-param non-empty-string[] $deps
 	 */
 	public function register_script( $handle, $src, $deps = [], $version = false, $in_footer = false ) {
 		// Use minified versions where appropriate.
@@ -137,7 +142,10 @@ class Dependencies {
 	 *                              '(orientation: portrait)' and '(max-width: 640px)'.
 	 *                              Default 'all'.
 	 *
-	 * @return bool                 xxx
+	 * @return bool                 Wether the stylesheet has been registered. True
+	 *                              on success, false on failure.
+	 *
+	 * @phpstan-param non-empty-string $handle
 	 */
 	public function register_style( $handle, $src, $deps = [], $version = false, $media = 'all' ) {
 		// Use minified versions where appropriate.
@@ -156,6 +164,8 @@ class Dependencies {
 	 * @param  string $handle A registered script handle.
 	 *
 	 * @return void
+	 *
+	 * @phpstan-param non-empty-string $handle
 	 */
 	public function enqueue_script( $handle ) {
 		$key = \preg_replace( [ '/^avatar-privacy-/', '/-/' ], [ '', '_' ], $handle );
@@ -181,6 +191,8 @@ class Dependencies {
 	 * @param  string $handle A registered stylesheet handle.
 	 *
 	 * @return void
+	 *
+	 * @phpstan-param non-empty-string $handle
 	 */
 	public function enqueue_style( $handle ) {
 		$key = \preg_replace( [ '/^avatar-privacy-/', '/-style$/', '/-/' ], [ '', '', '_' ], $handle );
