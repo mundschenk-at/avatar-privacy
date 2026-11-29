@@ -7,7 +7,7 @@ on:
   pull_request:
     types: [opened, synchronize, reopened]
 env:
-  MAIN_PHP_VERSION: '8.3'
+  MAIN_PHP_VERSION: '8.5'
 jobs:
   unit-tests:
     name: Unit tests (PHP ${{ matrix.php-versions }})
@@ -16,10 +16,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php-versions: ['7.4', '8.0', '8.1', '8.2', '8.3']
+        php-versions: [ '8.2', '8.3', '8.4', '8.5' ]
         experimental: [false]
         include:
-          - php-versions: '8.4'
+          - php-versions: '8.6'
             experimental: true
     steps:
       - name: Checkout repository
@@ -37,12 +37,6 @@ jobs:
         run: echo "::add-matcher::${{ runner.tool_cache }}/phpunit.json"
       - name: Remove unused Composer dependencies
         run: composer remove humbug/php-scoper sirbrillig/phpcs-import-detection phpstan/phpstan szepeviktor/phpstan-wordpress --dev --no-interaction --no-update
-      - name: Remove PHP 8.4 workaround dependency
-        if: ${{ matrix.php-versions < '8.2' }}
-        run: composer remove shish/safe --dev --no-interaction --no-update
-      - name: Add PHP 8 string functions polyfill (in vivo provided by WordPress)
-        if: ${{ matrix.php-versions < '8.0' }}
-        run: composer require symfony/polyfill-php80 --dev --no-interaction
       - name: Get composer cache directory
         id: composer-cache
         run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
