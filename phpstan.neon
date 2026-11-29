@@ -9,7 +9,6 @@ parameters:
             - halt
     bootstrapFiles:
         # Missing constants, function and class stubs
-        - tests/phpstan/constants.php
         - tests/phpstan/external-classes.php
         - tests/phpstan/external-functions.php
     scanFiles:
