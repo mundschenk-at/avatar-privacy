@@ -762,111 +762,88 @@ class Comment_Author_Table_Test extends TestCase {
 	}
 
 	/**
+	 * Provides data for testing prepare_email_query.
+	 *
+	 * @return array
+	 */
+	public function provide_prepare_email_query_data(): array {
+		return [
+			'everything OK'   => [ [ 'foo@bar.org', 'foobar@example.org', 'bar@foo.com' ], 'my_table', true, 'EMAILS_QUERY', 'EMAILS_QUERY' ],
+			'no emails'       => [ [], 'my_table', false, null ],
+			'empty tablename' => [ [ 'foo@bar.org', 'foobar@example.org', 'bar@foo.com' ], '', false, null ],
+		];
+	}
+
+	/**
 	 * Tests ::prepare_email_query.
 	 *
+	 * @dataProvider provide_prepare_email_query_data
+	 *
 	 * @covers ::prepare_email_query
+	 *
+	 * @param  array   $emails         The emails.
+	 * @param  string  $table_name     The table name.
+	 * @param  bool    $prepare_called Whether `wpdb::prepare` is called.
+	 * @param  ?string $expected       The expected result.
+	 * @param  ?string $prepare_result Optional. The result of the `wpdb::prepare` call. Default null.
 	 */
-	public function test_prepare_email_query() {
+	public function test_prepare_email_query( array $emails, string $table_name, bool $prepare_called, ?string $expected, ?string $prepare_result = null ): void {
 		global $wpdb;
 		$wpdb        = m::mock( 'wpdb' ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
-		$emails      = [ 'foo@bar.org', 'foobar@example.org', 'bar@foo.com' ];
 		$email_count = \count( $emails );
-		$table_name  = 'my_table';
-		$result      = 'EMAILS_QUERY';
 
 		$query_args = \array_merge( [ $table_name ], $emails );
 
-		$wpdb->shouldReceive( 'prepare' )->once()->with( m::pattern( "/SELECT \* FROM %i WHERE email IN \((%s,?){{$email_count}}\)/" ), $query_args )->andReturn( $result );
+		if ( $prepare_called ) {
+			$wpdb->shouldReceive( 'prepare' )->once()->with( m::pattern( "/SELECT \* FROM %i WHERE email IN \((%s,?){{$email_count}}\)/" ), $query_args )->andReturn( $prepare_result );
+		} else {
+			$wpdb->shouldReceive( 'prepare' )->never();
+		}
 
-		$this->assertSame( $result, $this->sut->prepare_email_query( $emails, $table_name ) );
+		$this->assertSame( $expected, $this->sut->prepare_email_query( $emails, $table_name ) );
 	}
 
-	/**
-	 * Tests ::prepare_email_query.
-	 *
-	 * @covers ::prepare_email_query
-	 */
-	public function test_prepare_email_query_no_emails() {
-		global $wpdb;
-		$wpdb       = m::mock( 'wpdb' ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
-		$emails     = [];
-		$table_name = 'my_table';
-		$result     = false;
-
-		$wpdb->shouldReceive( 'prepare' )->never();
-
-		$this->assertSame( $result, $this->sut->prepare_email_query( $emails, $table_name ) );
-	}
 
 	/**
-	 * Tests ::prepare_email_query.
+	 * Provides data for testing prepare_delete_query.
 	 *
-	 * @covers ::prepare_email_query
+	 * @return array
 	 */
-	public function test_prepare_email_query_empty_table_name() {
-		global $wpdb;
-		$wpdb       = m::mock( 'wpdb' ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
-		$emails     = [ 'foo@bar.org', 'foobar@example.org', 'bar@foo.com' ];
-		$table_name = '';
-		$result     = false;
-
-		$wpdb->shouldReceive( 'prepare' )->never();
-
-		$this->assertSame( $result, $this->sut->prepare_email_query( $emails, $table_name ) );
+	public function provide_prepare_delete_query_data(): array {
+		return [
+			'everything OK'   => [ [ 5, 10, 11, 17 ], 'my_table', true, 'DELETE_QUERY', 'DELETE_QUERY' ],
+			'no IDs'          => [ [], 'my_table', false, null ],
+			'empty tablename' => [ [ 5, 10, 11, 17 ], '', false, null ],
+		];
 	}
 
 	/**
 	 * Tests ::prepare_delete_query.
 	 *
+	 * @dataProvider provide_prepare_delete_query_data
+	 *
 	 * @covers ::prepare_delete_query
+	 *
+	 * @param  array   $ids            The IDs.
+	 * @param  string  $table_name     The table name.
+	 * @param  bool    $prepare_called Whether `wpdb::prepare` is called.
+	 * @param  ?string $expected       The expected result.
+	 * @param  ?string $prepare_result Optional. The result of the `wpdb::prepare` call. Default null.
 	 */
-	public function test_prepare_delete_query() {
+	public function test_prepare_delete_query( array $ids, string $table_name, bool $prepare_called, ?string $expected, ?string $prepare_result = null ): void {
 		global $wpdb;
-		$wpdb       = m::mock( 'wpdb' ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
-		$ids        = [ 5, 10, 11, 17 ];
-		$id_count   = \count( $ids );
-		$table_name = 'my_table';
-		$result     = 'DELETE_QUERY';
+		$wpdb     = m::mock( 'wpdb' ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+		$id_count = \count( $ids );
 
 		$query_args = \array_merge( [ $table_name ], $ids );
 
-		$wpdb->shouldReceive( 'prepare' )->once()->with( m::pattern( "/DELETE FROM %i WHERE id IN \((%d,?){{$id_count}}\)/" ), $query_args )->andReturn( $result );
+		if ( $prepare_called ) {
+			$wpdb->shouldReceive( 'prepare' )->once()->with( m::pattern( "/DELETE FROM %i WHERE id IN \((%d,?){{$id_count}}\)/" ), $query_args )->andReturn( $prepare_result );
+		} else {
+			$wpdb->shouldReceive( 'prepare' )->never();
+		}
 
-		$this->assertSame( $result, $this->sut->prepare_delete_query( $ids, $table_name ) );
-	}
-
-	/**
-	 * Tests ::prepare_delete_query.
-	 *
-	 * @covers ::prepare_delete_query
-	 */
-	public function test_prepare_delete_query_no_ids() {
-		global $wpdb;
-		$wpdb       = m::mock( 'wpdb' ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
-		$ids        = [];
-		$table_name = 'my_table';
-		$result     = false;
-
-		$wpdb->shouldReceive( 'prepare' )->never();
-
-		$this->assertSame( $result, $this->sut->prepare_delete_query( $ids, $table_name ) );
-	}
-
-	/**
-	 * Tests ::prepare_delete_query.
-	 *
-	 * @covers ::prepare_delete_query
-	 */
-	public function test_prepare_delete_query_empty_table_name() {
-		global $wpdb;
-		$wpdb       = m::mock( 'wpdb' ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
-		$ids        = [ 5, 10, 11, 17 ];
-		$table_name = '';
-		$result     = false;
-
-		$wpdb->shouldReceive( 'prepare' )->never();
-
-		$this->assertSame( $result, $this->sut->prepare_delete_query( $ids, $table_name ) );
+		$this->assertSame( $expected, $this->sut->prepare_delete_query( $ids, $table_name ) );
 	}
 
 	/**
