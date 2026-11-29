@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2024 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -42,6 +42,7 @@ use Mundschenk\UI\Controls;
  * @since 2.0.0
  * @since 2.1.0 Class made concrete and marked internal.
  * @since 2.4.0 Moved to Avatar_Privacy\Core.
+ * @since 3.0.0 Method get_defaults removed.
  *
  * @author Peter Putzer <github@mundschenk.at>
  *
@@ -112,7 +113,7 @@ class Settings implements API {
 	/**
 	 * The defaults for the options array.
 	 *
-	 * @since 2.8.0
+	 * @since 3.0.0
 	 *
 	 * @var array<string,mixed>
 	 * @phpstan-var SettingsFields

@@ -141,7 +141,7 @@ abstract class PNG_Parts_Generator extends Parts_Generator {
 	 * Renders the avatar from its parts, using any of the given additional arguments.
 	 *
 	 * @since  2.7.0 Return type amended to include `GdImage` on PHP 8.x.
-	 * @since  2.8.0 Always returns instances of GdImage.
+	 * @since  3.0.0 Always returns instances of GdImage.
 	 *
 	 * @param  array $parts The (randomized) avatar parts.
 	 * @param  array $args  Any additional arguments defined by the subclass.
@@ -157,7 +157,7 @@ abstract class PNG_Parts_Generator extends Parts_Generator {
 	 * Resizes the image and returns the raw data.
 	 *
 	 * @since  2.5.0 Parameter $image can now also be a GdImage.
-	 * @since  2.8.0 Parameter $image can now only be a GdImage instance.
+	 * @since  3.0.0 Parameter $image can now only be a GdImage instance.
 	 *
 	 * @param  GdImage $image The image resource.
 	 * @param  int     $size  The size in pixels.
@@ -227,7 +227,7 @@ abstract class PNG_Parts_Generator extends Parts_Generator {
 	 *
 	 * @since  2.3.0
 	 * @since  2.5.0 Returns a resource or GdImage instance, depending on the PHP version.
-	 * @since  2.8.0 Always returns a GdImage instance.
+	 * @since  3.0.0 Always returns a GdImage instance.
 	 *
 	 * @param  string $type The type of background to create. Valid: 'white', 'black', 'transparent'.
 	 *
@@ -320,7 +320,7 @@ abstract class PNG_Parts_Generator extends Parts_Generator {
 	 *
 	 * @since  2.4.0 Extracted from ::get_parts_dimensions.
 	 * @since  2.5.0 Parameter $im can now also be a GdImage.
-	 * @since  2.8.0 Parameter $im can now only be a GdImage.
+	 * @since  3.0.0 Parameter $im can now only be a GdImage.
 	 *
 	 * @author Peter Putzer
 	 * @author Scott Sherrill-Mix

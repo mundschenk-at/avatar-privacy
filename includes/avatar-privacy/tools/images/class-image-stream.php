@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2024 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -450,7 +450,7 @@ class Image_Stream {
 	 * Triggers an error if the trigger condition is fulfilled.
 	 *
 	 * @since  2.4.0
-	 * @since  2.8.0 Default $error_level downgraded to `E_USER_WARNING` due to the PHP 8.4 deprecation of `E_USER_ERROR`.
+	 * @since  3.0.0 Default $error_level downgraded to `E_USER_WARNING` due to the PHP 8.4 deprecation of `E_USER_ERROR`.
 	 *
 	 * @param  bool   $condition   Whether the error should be triggered.
 	 * @param  string $message     The error message.
