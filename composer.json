@@ -19,10 +19,10 @@
     ],
 
     "repositories": [
-        {
-            "type": "git",
-            "url": "https://github.com/mundschenk-at/jdenticon-php.git"
-        }
+	{
+	    "type": "git",
+	    "url": "https://github.com/andypost/vfsStream.git"
+	}
     ],
 
     "require": {
@@ -33,7 +33,7 @@
         "mundschenk-at/wp-data-storage": "^2.0",
         "mundschenk-at/wp-settings-ui": "^2.0",
         "mistic100/randomcolor": "^1.0",
-        "jdenticon/jdenticon": "dev-php-84",
+        "jdenticon/jdenticon": "^2",
         "splitbrain/php-ringicon": "^1.1"
     },
     "require-dev": {
@@ -41,18 +41,17 @@
         "phpcompatibility/phpcompatibility-wp": "^2.0",
         "dealerdirect/phpcodesniffer-composer-installer": "^1",
         "phpunit/phpunit": "9.*||10.*||11.*",
-        "mikey179/vfsstream": "~1",
+        "mikey179/vfsstream": "dev-php86-spl-object-id-master",
         "roave/security-advisories": "dev-master",
         "humbug/php-scoper": "^0.18",
-        "mundschenk-at/phpunit-cross-version": "dev-master",
+        "mundschenk-at/phpunit-cross-version": "dev-main",
         "sirbrillig/phpcs-variable-analysis": "^2.8",
         "php-stubs/wp-cli-stubs": "^2.5",
         "szepeviktor/phpstan-wordpress": "^2",
         "sniccowp/php-scoper-wordpress-excludes": "^6",
         "phpstan/extension-installer": "^1.2",
         "phpstan/phpstan-phpunit": "^2",
-        "phpstan/phpstan-mockery": "^2.0",
-        "shish/safe": "^2"
+        "phpstan/phpstan-mockery": "^2.0"
     },
 
     "autoload": {
