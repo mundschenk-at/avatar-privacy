@@ -395,21 +395,6 @@ class Settings implements API {
 	}
 
 	/**
-	 * Retrieves the default settings.
-	 *
-	 * @deprecated 2.8.0
-	 *
-	 * @return array
-	 *
-	 * @phpstan-return SettingsFields
-	 */
-	public function get_defaults() {
-		\_deprecated_function( __METHOD__, '2.8.0' );
-
-		return self::DEFAULTS;
-	}
-
-	/**
 	 * Retrieves the network settings field definitions.
 	 *
 	 * @since 2.1.0

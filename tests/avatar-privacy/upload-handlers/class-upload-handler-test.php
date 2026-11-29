@@ -529,30 +529,6 @@ class Upload_Handler_Test extends TestCase {
 	}
 
 	/**
-	 * Tests ::custom_upload_dir.
-	 *
-	 * @covers ::custom_upload_dir
-	 */
-	public function test_custom_upload_dir() {
-		Functions\expect( '_deprecated_function' )->once()->with( Upload_Handler::class . '::custom_upload_dir', 'Avatar Privacy 2.4.0' );
-
-		$result = $this->sut->custom_upload_dir(
-			[
-				'path'   => 'FOO/SUB',
-				'url'    => 'https://FOO/SUB',
-				'subdir' => 'SUB',
-			]
-		);
-
-		$this->assertArrayHasKey( 'path', $result );
-		$this->assertArrayHasKey( 'url', $result );
-		$this->assertArrayHasKey( 'subdir', $result );
-		$this->assertSame( 'FOO/uploads', $result['path'] );
-		$this->assertSame( 'https://FOO/uploads', $result['url'] );
-		$this->assertSame( 'uploads', $result['subdir'] );
-	}
-
-	/**
 	 * Tests ::normalize_files_array.
 	 *
 	 * @covers ::normalize_files_array

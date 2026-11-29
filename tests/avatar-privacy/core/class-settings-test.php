@@ -457,23 +457,6 @@ class Settings_Test extends TestCase {
 	}
 
 	/**
-	 * Tests ::get_defaults.
-	 *
-	 * @covers ::get_defaults
-	 *
-	 * @uses ::get_fields
-	 */
-	public function test_get_defaults() {
-		Functions\expect( '_deprecated_function' )->once()->with( m::type( 'string' ), '2.8.0' );
-
-		$result = $this->sut->get_defaults();
-
-		$this->assert_is_array( $result );
-		$this->assertNotContainsOnly( 'array', $result );
-		$this->assertSame( '', $result[ Options::INSTALLED_VERSION ] );
-	}
-
-	/**
 	 * Tests ::get_network_fields.
 	 *
 	 * @covers ::get_network_fields

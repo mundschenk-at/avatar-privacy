@@ -82,34 +82,6 @@ class Template_Test extends TestCase {
 	}
 
 	/**
-	 * Tests ::get_gravatar_link_rel.
-	 *
-	 * @covers ::get_gravatar_link_rel
-	 */
-	public function test_get_gravatar_link_rel() {
-		Functions\expect( '_deprecated_function' )->once()->with( m::type( 'string' ), '2.4.0', m::type( 'string' ) );
-
-		Functions\expect( 'esc_attr' )->once()->with( m::type( 'string' ) )->andReturn( 'foo' );
-		Filters\expectApplied( 'avatar_privacy_gravatar_link_rel' )->once()->with( 'noopener nofollow' )->andReturn( 'bar' );
-
-		$this->assertSame( 'foo', Template::get_gravatar_link_rel() );
-	}
-
-	/**
-	 * Tests ::get_gravatar_link_target.
-	 *
-	 * @covers ::get_gravatar_link_target
-	 */
-	public function test_get_gravatar_link_target() {
-		Functions\expect( '_deprecated_function' )->once()->with( m::type( 'string' ), '2.4.0', m::type( 'string' ) );
-
-		Functions\expect( 'esc_attr' )->once()->with( m::type( 'string' ) )->andReturn( 'foo' );
-		Filters\expectApplied( 'avatar_privacy_gravatar_link_target' )->once()->with( '_self' )->andReturn( 'bar' );
-
-		$this->assertSame( 'foo', Template::get_gravatar_link_target() );
-	}
-
-	/**
 	 * Provides data for testing ::get_uploader_description.
 	 *
 	 * @return array

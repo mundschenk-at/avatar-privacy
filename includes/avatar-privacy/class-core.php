@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2023 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  * Copyright 2012-2013 Johannes Freudendahl.
  *
  * This program is free software; you can redistribute it and/or
@@ -175,19 +175,6 @@ class Core {
 	}
 
 	/**
-	 * Retrieves the full path to the main plugin file.
-	 *
-	 * @deprecated 2.3.0 Use AVATAR_PRIVACY_PLUGIN_FILE instead.
-	 *
-	 * @return string
-	 */
-	public function get_plugin_file() {
-		\_deprecated_function( __METHOD__, '2.3.0' );
-
-		return \AVATAR_PRIVACY_PLUGIN_FILE;
-	}
-
-	/**
 	 * Retrieves the plugin settings.
 	 *
 	 * @since 2.0.0 Parameter $force added.
@@ -290,19 +277,6 @@ class Core {
 		}
 
 		$this->comment_author_fields->update_hash( $email );
-	}
-
-	/**
-	 * Retrieves the salt for current the site/network.
-	 *
-	 * @deprecated 2.4.0
-	 *
-	 * @return string
-	 */
-	public function get_salt() {
-		\_deprecated_function( __METHOD__, '2.4.0' );
-
-		return $this->hasher->get_salt();
 	}
 
 	/**
