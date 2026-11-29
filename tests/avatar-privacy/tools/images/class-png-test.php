@@ -349,23 +349,4 @@ class PNG_Test extends TestCase {
 
 		$this->sut->fill_hsl( $image, $hue, $saturation, $lightness, $x, $y );
 	}
-
-	/**
-	 * Tests ::hsl_to_rgb.
-	 *
-	 * @covers ::hsl_to_rgb
-	 */
-	public function test_hsl_to_rgb(): void {
-		// Testdata.
-		$hue        = 123;
-		$saturation = 75;
-		$lightness  = 23;
-		$result     = [ 47, 11, 254 ]; // Not the real conversion!
-
-		// Set up expectations.
-		Functions\expect( '_deprecated_function' )->once();
-		$this->color->shouldReceive( 'hsl_to_rgb' )->once()->with( $hue, $saturation, $lightness )->andReturn( $result );
-
-		$this->assertSame( $result, $this->sut->hsl_to_rgb( $hue, $saturation, $lightness ) );
-	}
 }

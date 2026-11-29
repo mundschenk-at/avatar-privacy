@@ -36,7 +36,7 @@ use Mundschenk\PHPUnit_Cross_Version\TestCase;
 
 use Avatar_Privacy\Integrations\Ultimate_Member_Integration;
 
-use Avatar_Privacy\Upload_Handlers\User_Avatar_Upload_Handler;
+use Avatar_Privacy\Core\User_Fields;
 
 
 /**
@@ -59,9 +59,9 @@ class Ultimate_Member_Integration_Test extends TestCase {
 	/**
 	 * Mocked helper object.
 	 *
-	 * @var User_Avatar_Upload_Handler&m\MockInterface
+	 * @var User_Fields&m\MockInterface
 	 */
-	private $upload;
+	private $user_fields;
 
 	/**
 	 * Sets up the fixture, for example, opens a network connection.
@@ -72,9 +72,9 @@ class Ultimate_Member_Integration_Test extends TestCase {
 	protected function set_up() {
 		parent::set_up();
 
-		$this->upload = m::mock( User_Avatar_Upload_Handler::class );
+		$this->user_fields = m::mock( User_Fields::class );
 
-		$this->sut = m::mock( Ultimate_Member_Integration::class, [ $this->upload ] )->makePartial()->shouldAllowMockingProtectedMethods();
+		$this->sut = m::mock( Ultimate_Member_Integration::class, [ $this->user_fields ] )->makePartial()->shouldAllowMockingProtectedMethods();
 	}
 
 	/**
@@ -85,9 +85,9 @@ class Ultimate_Member_Integration_Test extends TestCase {
 	public function test_constructor() {
 		$mock = m::mock( Ultimate_Member_Integration::class )->makePartial();
 
-		$mock->__construct( $this->upload );
+		$mock->__construct( $this->user_fields );
 
-		$this->assert_attribute_same( $this->upload, 'upload', $mock );
+		$this->assert_attribute_same( $this->user_fields, 'user_fields', $mock );
 	}
 
 	/**
@@ -128,7 +128,7 @@ class Ultimate_Member_Integration_Test extends TestCase {
 		Filters\expectRemoved( 'get_avatar' )->once()->with( 'um_get_avatar', m::type( 'int' ) );
 		Filters\expectAdded( 'avatar_privacy_profile_picture_upload_disabled' )->once()->with( '__return_true', 10, 0 );
 		Filters\expectAdded( 'avatar_privacy_pre_get_user_avatar' )->once()->with( [ $this->sut, 'enable_ultimate_member_user_avatars' ], 10, 2 );
-		Actions\expectAdded( 'um_after_upload_db_meta_profile_photo' )->once()->with( [ $this->upload, 'invalidate_user_avatar_cache' ], 10, 1 );
+		Actions\expectAdded( 'um_after_upload_db_meta_profile_photo' )->once()->with( [ $this->user_fields, 'invalidate_local_avatar_cache' ], 10, 1 );
 
 		$this->assertNull( $this->sut->integrate_with_ultimate_member_avatars() );
 	}

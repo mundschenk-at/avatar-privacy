@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2023 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  * Copyright 2012-2013 Johannes Freudendahl.
  *
  * This program is free software; you can redistribute it and/or
@@ -631,23 +631,6 @@ class Avatar_Handling implements Component {
 		 * }
 		 */
 		return \apply_filters( 'avatar_privacy_gravatar_icon_url', '', $hash, $size, $args );
-	}
-
-	/**
-	 * Checks if an image URL is valid to use as a fallback avatar icon.
-	 *
-	 * @since 2.4.0
-	 *
-	 * @deprecated 2.7.0
-	 *
-	 * @param  string $url The image URL.
-	 *
-	 * @return bool
-	 */
-	protected function is_valid_image_url( $url ) {
-		\_deprecated_function( __METHOD__, '2.7.0', 'Avatar_Privacy\Tools\Network\Remote_Image_Service::validate_image_url' );
-
-		return ( ! \str_contains( $url, 'gravatar.com' ) && $this->remote_images->validate_image_url( $url, 'avatar' ) );
 	}
 
 	/**

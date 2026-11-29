@@ -210,34 +210,4 @@ class PNG {
 			throw new PNG_Image_Exception( \esc_html( "Error filling image with HSL ({$hue}, {$saturation}, {$lightness})." ) ); // @codeCoverageIgnore
 		}
 	}
-
-	/**
-	 * Converts a color specified using HSL to its RGB representation.
-	 *
-	 * @since 2.5.0
-	 *
-	 * @deprecated 2.7.0 Use Color::hsl_to_rgb instead.
-	 *
-	 * @param  int $hue        The hue (in degrees, i.e. 0-359).
-	 * @param  int $saturation The saturation (in percent, i.e. 0-100).
-	 * @param  int $lightness  The lightness (in percent, i.e. 0-100).
-	 *
-	 * @return int[] {
-	 *     The RGB color as a tuple.
-	 *
-	 *     @type int $red   The red component (0-255).
-	 *     @type int $green The green component (0-255).
-	 *     @type int $blue  The blue component (0-255).
-	 * }
-	 *
-	 * @phpstan-param  NormalizedHue $hue
-	 * @phpstan-param  PercentValue  $saturation
-	 * @phpstan-param  PercentValue  $lightness
-	 * @phpstan-return array{ 0: RGBValue, 1: RGBValue, 2: RGBValue }
-	 */
-	public function hsl_to_rgb( $hue, $saturation, $lightness ) {
-		\_deprecated_function( __METHOD__, 'Avatar Privacy 2.7.0', 'Avatar_Privacy\Tools\Images\Color::hsl_to_rgb' );
-
-		return $this->color->hsl_to_rgb( $hue, $saturation, $lightness );
-	}
 }

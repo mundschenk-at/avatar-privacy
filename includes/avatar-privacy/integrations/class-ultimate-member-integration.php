@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2019-2023 Peter Putzer.
+ * Copyright 2019-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -27,7 +27,7 @@
 namespace Avatar_Privacy\Integrations;
 
 use Avatar_Privacy\Integrations\Plugin_Integration;
-use Avatar_Privacy\Upload_Handlers\User_Avatar_Upload_Handler;
+use Avatar_Privacy\Core\User_Fields;
 
 /**
  * An integration for Ultimate Member.
@@ -43,19 +43,19 @@ use Avatar_Privacy\Upload_Handlers\User_Avatar_Upload_Handler;
 class Ultimate_Member_Integration implements Plugin_Integration {
 
 	/**
-	 * The avatar upload handler.
+	 * The user data helper.
 	 *
-	 * @var User_Avatar_Upload_Handler
+	 * @var User_Fields
 	 */
-	private User_Avatar_Upload_Handler $upload;
+	private User_Fields $user_fields;
 
 	/**
 	 * Creates a new instance.
 	 *
-	 * @param User_Avatar_Upload_Handler $upload  The avatar upload handler.
+	 * @param User_Fields $user_fields The user data API.
 	 */
-	public function __construct( User_Avatar_Upload_Handler $upload ) {
-		$this->upload = $upload;
+	public function __construct( User_Fields $user_fields ) {
+		$this->user_fields = $user_fields;
 	}
 
 	/**
@@ -98,7 +98,7 @@ class Ultimate_Member_Integration implements Plugin_Integration {
 		\add_filter( 'avatar_privacy_pre_get_user_avatar', [ $this, 'enable_ultimate_member_user_avatars' ],      10, 2 );
 
 		// Invalidate cache when a new image is uploaded.
-		\add_action( 'um_after_upload_db_meta_profile_photo', [ $this->upload, 'invalidate_user_avatar_cache' ], 10, 1 );
+		\add_action( 'um_after_upload_db_meta_profile_photo', [ $this->user_fields, 'invalidate_local_avatar_cache' ], 10, 1 );
 	}
 
 	/**

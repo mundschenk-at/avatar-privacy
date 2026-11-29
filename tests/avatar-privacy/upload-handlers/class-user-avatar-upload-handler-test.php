@@ -132,20 +132,6 @@ class User_Avatar_Upload_Handler_Test extends TestCase {
 	}
 
 	/**
-	 * Tests ::get_avatar_upload_markup.
-	 *
-	 * @covers ::get_avatar_upload_markup
-	 */
-	public function test_get_avatar_upload_markup() {
-		$user     = m::mock( '\WP_User' );
-		$user->ID = 666;
-
-		Functions\expect( '_deprecated_function' )->once()->with( m::type( 'string' ), 'Avatar Privacy 2.4.0' );
-
-		$this->assertSame( 'USER_AVATAR_UPLOAD_666', $this->sut->get_avatar_upload_markup( $user ) );
-	}
-
-	/**
 	 * Tests ::save_uploaded_user_avatar.
 	 *
 	 * @covers ::save_uploaded_user_avatar
@@ -360,36 +346,5 @@ class User_Avatar_Upload_Handler_Test extends TestCase {
 		Functions\expect( 'delete_user_meta' )->times( (int) $result )->with( $user_id, User_Fields::USER_AVATAR_META_KEY );
 
 		$this->assertNull( $this->sut->delete_uploaded_avatar( $user_id ) );
-	}
-
-	/**
-	 * Tests ::delete_uploaded_avatar.
-	 *
-	 * @covers ::delete_uploaded_avatar
-	 */
-	public function test_delete_uploaded_avatar() {
-		$user_id = 4711;
-
-		Functions\expect( '_deprecated_function' )->once()->with( m::type( 'string' ), 'Avatar Privacy 2.4.0', 'Avatar_Privacy\Core:delete_user_avatar' );
-
-		$this->registered_user->shouldReceive( 'delete_local_avatar' )->once()->with( $user_id );
-
-		$this->assertNull( $this->sut->delete_uploaded_avatar( $user_id ) );
-	}
-
-
-	/**
-	 * Tests ::invalidate_user_avatar_cache.
-	 *
-	 * @covers ::invalidate_user_avatar_cache
-	 */
-	public function test_invalidate_user_avatar_cache() {
-		$user_id = 4711;
-
-		Functions\expect( '_deprecated_function' )->once()->with( m::type( 'string' ), 'Avatar Privacy 2.4.0', 'Avatar_Privacy\Core::invalidate_user_avatar_cache' );
-
-		$this->registered_user->shouldReceive( 'invalidate_local_avatar_cache' )->once()->with( $user_id );
-
-		$this->assertNull( $this->sut->invalidate_user_avatar_cache( $user_id ) );
 	}
 }

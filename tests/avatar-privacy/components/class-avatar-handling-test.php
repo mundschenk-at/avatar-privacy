@@ -927,24 +927,6 @@ class Avatar_Handling_Test extends TestCase {
 	}
 
 	/**
-	 * Tests ::is_valid_image_url.
-	 *
-	 * @covers ::is_valid_image_url
-	 *
-	 * @dataProvider provide_is_valid_image_url_data
-	 *
-	 * @param  string $url    The image URL.
-	 * @param  bool   $result The expected result.
-	 */
-	public function test_is_valid_image_url( $url, $result ) {
-		Functions\expect( '_deprecated_function' )->once()->with( m::type( 'string' ), '2.7.0', m::type( 'string' ) );
-
-		$this->remote_images->shouldReceive( 'validate_image_url' )->atMost()->once()->with( $url, 'avatar' )->andReturn( $result );
-
-		$this->assertSame( $result, $this->sut->is_valid_image_url( $url ) );
-	}
-
-	/**
 	 * Tests ::get_legacy_icon_url.
 	 *
 	 * @covers ::get_legacy_icon_url

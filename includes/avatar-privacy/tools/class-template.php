@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2023 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -52,46 +52,6 @@ class Template {
 			'target' => true,
 		],
 	];
-
-	/**
-	 * Retrieves and filters the `rel` attribute for links to gravatar.com.
-	 *
-	 * @deprecated 2.4.0
-	 *
-	 * @return string The result is safe for output.
-	 */
-	public static function get_gravatar_link_rel() {
-		\_deprecated_function( __METHOD__, '2.4.0', 'Please use ' . __CLASS__ . '::get_uploader_description() or ::get_use_gravatar_label() instead.' );
-
-		/**
-		 * Filters the `rel` attribute for user-visible links to gravatar.com.
-		 *
-		 * @since 2.0.0
-		 *
-		 * @param string $rel Default 'noopener nofollow'.
-		 */
-		return \esc_attr( \apply_filters( 'avatar_privacy_gravatar_link_rel', 'noopener nofollow' ) );
-	}
-
-	/**
-	 * Retrieves and filters the `target` attribute for links to gravatar.com.
-	 *
-	 * @deprecated 2.4.0
-	 *
-	 * @return string The result is safe for output.
-	 */
-	public static function get_gravatar_link_target() {
-		\_deprecated_function( __METHOD__, '2.4.0', 'Please use ' . __CLASS__ . '::get_uploader_description() or ::get_use_gravatar_label() instead.' );
-
-		/**
-		 * Filters the `target` attribute for user-visible links to gravatar.com.
-		 *
-		 * @since 2.0.0
-		 *
-		 * @param string $target Default '_self'.
-		 */
-		return \esc_attr( \apply_filters( 'avatar_privacy_gravatar_link_target', '_self' ) );
-	}
 
 	/**
 	 * Retrieves the uploader description depending on whether the user is allowed

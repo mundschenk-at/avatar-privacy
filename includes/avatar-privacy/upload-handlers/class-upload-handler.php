@@ -282,28 +282,6 @@ abstract class Upload_Handler {
 	}
 
 	/**
-	 * Returns a custom upload directory.
-	 *
-	 * @deprecated 2.4.0
-	 *
-	 * @param  array $uploads The uploads data.
-	 *
-	 * @return array
-	 *
-	 * @phpstan-param  UploadDir $uploads
-	 * @phpstan-return UploadDir
-	 */
-	public function custom_upload_dir( array $uploads ) {
-		\_deprecated_function( __METHOD__, 'Avatar Privacy 2.4.0' );
-
-		$uploads['path']   = \str_replace( $uploads['subdir'], $this->upload_dir, $uploads['path'] );
-		$uploads['url']    = \str_replace( $uploads['subdir'], $this->upload_dir, $uploads['url'] );
-		$uploads['subdir'] = $this->upload_dir;
-
-		return $uploads;
-	}
-
-	/**
 	 * Normalizes the sliced $_FILES to be an array indexed by file handle/number.
 	 *
 	 * This functions assumes a single file or at most a two-dimensional array of files.

@@ -225,16 +225,6 @@ class Core_Test extends TestCase {
 	}
 
 	/**
-	 * Tests ::get_plugin_file.
-	 *
-	 * @covers ::get_plugin_file
-	 */
-	public function test_get_plugin_file() {
-		Functions\expect( '_deprecated_function' )->once()->with( Core::class . '::get_plugin_file', '2.3.0' );
-		$this->assertSame( \AVATAR_PRIVACY_PLUGIN_FILE, $this->sut->get_plugin_file() );
-	}
-
-	/**
 	 * Tests ::get_settings.
 	 *
 	 * @covers ::get_settings
@@ -366,21 +356,6 @@ class Core_Test extends TestCase {
 		$this->comment_author_fields->shouldReceive( 'update_hash' )->once()->with( $email );
 
 		$this->assertNull( $this->sut->update_comment_author_hash( $id, $email ) );
-	}
-
-	/**
-	 * Tests ::get_salt.
-	 *
-	 * @covers ::get_salt
-	 */
-	public function test_get_salt() {
-		$expected_salt = 'random salt';
-
-		Functions\expect( '_deprecated_function' )->once()->with( Core::class . '::get_salt', '2.4.0' );
-
-		$this->hasher->shouldReceive( 'get_salt' )->once()->andReturn( $expected_salt );
-
-		$this->assertSame( $expected_salt, $this->sut->get_salt() );
 	}
 
 	/**

@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2024 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -77,23 +77,6 @@ class User_Avatar_Upload_Handler extends Upload_Handler {
 		parent::__construct( self::UPLOAD_DIR, $image_file, true );
 
 		$this->registered_user = $registered_user;
-	}
-
-	/**
-	 * Retrieves the markup for uploading user avatars.
-	 *
-	 * @deprecated 2.4.0
-	 *
-	 * @param  \WP_User $user The profile user.
-	 *
-	 * @return string
-	 */
-	public function get_avatar_upload_markup( \WP_User $user ) {
-		\_deprecated_function( __METHOD__, 'Avatar Privacy 2.4.0' );
-
-		\ob_start();
-		require \AVATAR_PRIVACY_PLUGIN_PATH . '/admin/partials/profile/user-avatar-upload.php';
-		return (string) \ob_get_clean();
 	}
 
 	/**
@@ -220,38 +203,5 @@ class User_Avatar_Upload_Handler extends Upload_Handler {
 	 */
 	protected function get_filename( $filename, array $args ) {
 		return $this->registered_user->get_local_avatar_filename( $args['user_id'], $filename );
-	}
-
-	/**
-	 * Delete the uploaded avatar (including all cached size variants) for the given user.
-	 *
-	 * @deprecated 2.4.0 Use \Avatar_Privacy\Core:delete_user_avatar instead.
-	 *
-	 * @param  int $user_id The user ID.
-	 *
-	 * @return void
-	 */
-	public function delete_uploaded_avatar( $user_id ) {
-		\_deprecated_function( __METHOD__, 'Avatar Privacy 2.4.0', 'Avatar_Privacy\Core:delete_user_avatar' );
-
-		$this->registered_user->delete_local_avatar( $user_id );
-	}
-
-	/**
-	 * Invalidates cached avatar images.
-	 *
-	 * @since 2.2.0
-	 *
-	 * @deprecated 2.4.0 Use \Avatar_Privacy\Core::invalidate_user_avatar_cache
-	 *                   instead.
-	 *
-	 * @param  int $user_id The user ID.
-	 *
-	 * @return void
-	 */
-	public function invalidate_user_avatar_cache( $user_id ) {
-		\_deprecated_function( __METHOD__, 'Avatar Privacy 2.4.0', 'Avatar_Privacy\Core::invalidate_user_avatar_cache' );
-
-		$this->registered_user->invalidate_local_avatar_cache( $user_id );
 	}
 }
