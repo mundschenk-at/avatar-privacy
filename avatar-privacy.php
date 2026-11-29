@@ -31,7 +31,7 @@
  * Author URI: https://code.mundschenk.at
  * Version: 2.8.0-beta.1
  * Requires at least: 6.6
- * Requires PHP: 7.4
+ * Requires PHP: 8.2
  * License: GNU General Public License v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: avatar-privacy
