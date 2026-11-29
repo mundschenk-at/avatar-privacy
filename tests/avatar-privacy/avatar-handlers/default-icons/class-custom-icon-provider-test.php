@@ -32,6 +32,8 @@ use Brain\Monkey\Functions;
 
 use Mockery as m;
 
+use Mundschenk\PHPUnit_Cross_Version\TestCase;
+
 use Avatar_Privacy\Avatar_Handlers\Default_Icons\Custom_Icon_Provider;
 
 use Avatar_Privacy\Core\Default_Avatars;
@@ -47,7 +49,7 @@ use Avatar_Privacy\Tools\Images;
  * @uses ::__construct
  * @uses \Avatar_Privacy\Avatar_Handlers\Default_Icons\Abstract_Icon_Provider::__construct
  */
-class Custom_Icon_Provider_Test extends \Avatar_Privacy\Tests\TestCase {
+class Custom_Icon_Provider_Test extends TestCase {
 
 	/**
 	 * The filesystem cache handler.

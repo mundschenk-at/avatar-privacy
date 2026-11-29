@@ -34,7 +34,7 @@ use org\bovigo\vfs\vfsStream;
 
 use Mockery as m;
 
-use Avatar_Privacy\Tests\TestCase;
+use Mundschenk\PHPUnit_Cross_Version\TestCase;
 
 /**
  * Avatar_Privacy\Requirements unit test.

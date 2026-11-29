@@ -32,6 +32,8 @@ use Brain\Monkey\Functions;
 
 use Mockery as m;
 
+use Mundschenk\PHPUnit_Cross_Version\TestCase;
+
 use org\bovigo\vfs\vfsStream;
 
 use Avatar_Privacy\Tools\Images\PNG;
@@ -52,7 +54,7 @@ use Avatar_Privacy\Exceptions\PNG_Image_Exception;
  *
  * @phpstan-type RGBTriple array{ 0: RGBValue, 1: RGBValue, 2: RGBValue }
  */
-class PNG_Test extends \Avatar_Privacy\Tests\TestCase {
+class PNG_Test extends TestCase {
 
 	/**
 	 * The system-under-test.
@@ -217,6 +219,7 @@ class PNG_Test extends \Avatar_Privacy\Tests\TestCase {
 		$height = 18;
 
 		// Expect failure.
+		Functions\expect( 'esc_html' )->once()->andReturnFirstArg();
 		$this->expectException( \InvalidArgumentException::class );
 
 		$this->sut->create( 'yellow', $width, $height );

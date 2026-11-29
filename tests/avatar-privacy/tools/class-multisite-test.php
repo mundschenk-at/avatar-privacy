@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2024 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -32,6 +32,8 @@ use Brain\Monkey\Functions;
 
 use Mockery as m;
 
+use Mundschenk\PHPUnit_Cross_Version\TestCase;
+
 use Avatar_Privacy\Tools\Multisite;
 
 /**
@@ -40,7 +42,7 @@ use Avatar_Privacy\Tools\Multisite;
  * @coversDefaultClass \Avatar_Privacy\Tools\Multisite
  * @usesDefaultClass \Avatar_Privacy\Tools\Multisite
  */
-class Multisite_Test extends \Avatar_Privacy\Tests\TestCase {
+class Multisite_Test extends TestCase {
 
 	/**
 	 * The system-under-test.

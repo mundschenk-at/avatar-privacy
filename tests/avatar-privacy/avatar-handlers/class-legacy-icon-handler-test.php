@@ -32,6 +32,8 @@ use Brain\Monkey\Functions;
 
 use Mockery as m;
 
+use Mundschenk\PHPUnit_Cross_Version\TestCase;
+
 use org\bovigo\vfs\vfsStream;
 
 use Avatar_Privacy\Avatar_Handlers\Legacy_Icon_Handler;
@@ -47,7 +49,7 @@ use Avatar_Privacy\Tools\Network\Remote_Image_Service;
  *
  * @uses ::__construct
  */
-class Legacy_Icon_Handler_Test extends \Avatar_Privacy\Tests\TestCase {
+class Legacy_Icon_Handler_Test extends TestCase {
 
 	/**
 	 * The system-under-test.

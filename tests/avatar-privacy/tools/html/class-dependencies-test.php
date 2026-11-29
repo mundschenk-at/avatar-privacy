@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2020-2024 Peter Putzer.
+ * Copyright 2020-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -32,6 +32,8 @@ use Brain\Monkey\Functions;
 
 use Mockery as m;
 
+use Mundschenk\PHPUnit_Cross_Version\TestCase;
+
 use org\bovigo\vfs\vfsStream;
 
 use Avatar_Privacy\Tools\HTML\Dependencies;
@@ -42,7 +44,7 @@ use Avatar_Privacy\Tools\HTML\Dependencies;
  * @coversDefaultClass \Avatar_Privacy\Tools\HTML\Dependencies
  * @usesDefaultClass \Avatar_Privacy\Tools\HTML\Dependencies
  */
-class Dependencies_Test extends \Avatar_Privacy\Tests\TestCase {
+class Dependencies_Test extends TestCase {
 
 	const PLUGIN_BASE_URL     = 'https://plugin/base/url';
 	const PLUGIN_BASE_PATH    = 'vfs://root/plugin/base/path';

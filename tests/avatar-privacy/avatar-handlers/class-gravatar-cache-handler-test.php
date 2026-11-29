@@ -32,6 +32,8 @@ use Brain\Monkey\Functions;
 
 use Mockery as m;
 
+use Mundschenk\PHPUnit_Cross_Version\TestCase;
+
 use org\bovigo\vfs\vfsStream;
 
 use Avatar_Privacy\Avatar_Handlers\Gravatar_Cache_Handler;
@@ -49,7 +51,7 @@ use Avatar_Privacy\Tools\Network\Gravatar_Service;
  *
  * @uses ::__construct
  */
-class Gravatar_Cache_Handler_Test extends \Avatar_Privacy\Tests\TestCase {
+class Gravatar_Cache_Handler_Test extends TestCase {
 
 	/**
 	 * The system-under-test.

@@ -32,6 +32,8 @@ use Brain\Monkey\Functions;
 
 use Mockery as m;
 
+use Mundschenk\PHPUnit_Cross_Version\TestCase;
+
 use org\bovigo\vfs\vfsStream;
 
 use Avatar_Privacy\Avatar_Handlers\Default_Icons\Generators\Monster_ID;
@@ -52,7 +54,7 @@ use Avatar_Privacy\Tools\Images\PNG;
  * @uses Avatar_Privacy\Avatar_Handlers\Default_Icons\Generators\PNG_Parts_Generator::__construct
  * @uses Avatar_Privacy\Avatar_Handlers\Default_Icons\Generators\Parts_Generator::__construct
  */
-class Monster_ID_Test extends \Avatar_Privacy\Tests\TestCase {
+class Monster_ID_Test extends TestCase {
 
 	/**
 	 * The system-under-test.
