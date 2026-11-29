@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2019-2024 Peter Putzer.
+ * Copyright 2019-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -209,7 +209,7 @@ class PNG_Parts_Generator_Test extends \Avatar_Privacy\Tests\TestCase {
 		$size  = 42;
 
 		// Generated image.
-		$avatar = 'fake resource';
+		$avatar = \imagecreate( 1, 1 );
 		$image  = 'fake image data';
 
 		$this->sut->shouldReceive( 'render_avatar' )->once()->with( $parts, $args )->andReturn( $avatar );
@@ -348,10 +348,6 @@ class PNG_Parts_Generator_Test extends \Avatar_Privacy\Tests\TestCase {
 		$this->png->shouldReceive( 'combine' )->once()->with( $base, $image, $this->size, $this->size );
 
 		$this->assertNull( $this->sut->combine_images( $base, $image ) );
-
-		// Clean up.
-		\imageDestroy( $base );
-		\imageDestroy( $image );
 	}
 
 	/**
@@ -373,10 +369,6 @@ class PNG_Parts_Generator_Test extends \Avatar_Privacy\Tests\TestCase {
 		$this->png->shouldReceive( 'combine' )->once()->with( $base, $image, $this->size, $this->size );
 
 		$this->assertNull( $this->sut->combine_images( $base, $file ) );
-
-		// Clean up.
-		\imageDestroy( $base );
-		\imageDestroy( $image );
 	}
 
 
@@ -386,11 +378,11 @@ class PNG_Parts_Generator_Test extends \Avatar_Privacy\Tests\TestCase {
 	 * @covers ::get_resized_image_data
 	 */
 	public function test_get_resized_image_data() {
-		$fake_resource = 'should be a resource';
+		$fake_resource = \imagecreate( 1,1 );
 		$size          = 42;
 		$result        = 'the image data';
 
-		$this->editor->shouldReceive( 'create_from_image_resource' )->once()->with( $fake_resource )->andReturn( m::mock( \WP_Image_Editor::class ) );
+		$this->editor->shouldReceive( 'create_from_object' )->once()->with( $fake_resource )->andReturn( m::mock( \WP_Image_Editor::class ) );
 		$this->editor->shouldReceive( 'get_resized_image_data' )->once()->with( m::type( \WP_Image_Editor::class ), $size, $size, 'image/png' )->andReturn( $result );
 
 		$this->assertSame( $result, $this->sut->get_resized_image_data( $fake_resource, $size ) );

@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2024 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -36,6 +36,7 @@ use GdImage; // phpcs:ignore ImportDetection.Imports -- PHP 8.0 compatibility.
  *
  * @since 1.0.0
  * @since 2.1.0 Made concrete.
+ * @since 2.8.0 Method `create_from_image_resource` replaced with `create_from_object`.
  *
  * @author Peter Putzer <github@mundschenk.at>
  */
@@ -142,19 +143,16 @@ class Editor {
 	}
 
 	/**
-	 * Creates a \WP_Image_Editor from a GD image. The image is destroyed on success.
+	 * Creates a \WP_Image_Editor from a GD image.
 	 *
-	 * @since  2.5.0 Parameter $image can now also be a GdImage.
+	 * @since  2.8.0
 	 *
-	 * @param  resource|GdImage $image Image data.
+	 * @param  GdImage $image Image data.
 	 *
 	 * @return \WP_Image_Editor|\WP_Error
 	 */
-	public function create_from_image_resource( $image ) {
-		if ( \is_gd_image( $image ) && \imagePNG( $image, $this->stream_url ) ) { // @phpstan-ignore argument.type
-			// Clean up resource.
-			\imageDestroy( $image ); // @phpstan-ignore argument.type
-
+	public function create_from_object( GdImage $image ) {
+		if ( \imagePNG( $image, $this->stream_url ) ) { // @phpstan-ignore argument.type
 			// Create editor.
 			return $this->create_from_stream( $this->stream_url );
 		}

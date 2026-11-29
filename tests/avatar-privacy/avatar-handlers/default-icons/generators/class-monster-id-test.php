@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2019-2024 Peter Putzer.
+ * Copyright 2019-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -218,8 +218,8 @@ class Monster_ID_Test extends \Avatar_Privacy\Tests\TestCase {
 		$this->sut->shouldReceive( 'get_hue' )->once()->with( -18, 18 )->andReturn( 8 );
 		$this->sut->shouldReceive( 'get_hue' )->once()->withNoArgs()->andReturn( 15 );
 
-		$this->sut->shouldReceive( 'colorize_image' )->times( $parts_number )->with( m::on( [ $this, 'is_gd_image' ] ), m::type( 'numeric' ), m::type( 'numeric' ), m::type( 'string' ) );
-		$this->sut->shouldReceive( 'combine_images' )->times( $parts_number )->with( m::on( [ $this, 'is_gd_image' ] ), m::on( [ $this, 'is_gd_image' ] ) );
+		$this->sut->shouldReceive( 'colorize_image' )->times( $parts_number )->with( m::type( \GdImage::class ), m::type( 'numeric' ), m::type( 'numeric' ), m::type( 'string' ) );
+		$this->sut->shouldReceive( 'combine_images' )->times( $parts_number )->with( m::type( \GdImage::class ), m::type( \GdImage::class ) );
 
 		$this->assertSame( $background, $this->sut->render_avatar( $parts, $args ) );
 	}
@@ -243,10 +243,7 @@ class Monster_ID_Test extends \Avatar_Privacy\Tests\TestCase {
 
 		$result = $this->sut->colorize_image( $resource, $hue, $saturation, $part );
 
-		$this->assert_is_gd_image( $result );
-
-		// Clean up.
-		\imageDestroy( $resource );
+		$this->assertInstanceOf( \GdImage::class, $result );
 	}
 
 	/**
@@ -269,10 +266,7 @@ class Monster_ID_Test extends \Avatar_Privacy\Tests\TestCase {
 
 		$result = $this->sut->colorize_image( $resource, $hue, $saturation, $part );
 
-		$this->assert_is_gd_image( $result );
-
-		// Clean up.
-		\imageDestroy( $resource );
+		$this->assertInstanceOf( \GdImage::class, $result );
 	}
 
 	/**

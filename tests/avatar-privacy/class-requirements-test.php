@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2024 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -114,7 +114,6 @@ class Requirements_Test extends TestCase {
 		// Mocking tests for PHP extensions is difficult.
 		$gd = \function_exists( 'imagecreatefrompng' )
 			&& \function_exists( 'imagecopy' )
-			&& \function_exists( 'imagedestroy' )
 			&& \function_exists( 'imagepng' )
 			&& \function_exists( 'imagecreatetruecolor' );
 
