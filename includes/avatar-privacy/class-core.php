@@ -265,17 +265,13 @@ class Core {
 	 *
 	 * @since  2.4.0 The parameter `$id` has been deprecated.
 	 * @since  2.6.0 A warning is emitted if the deprecated argument `$id` is used.
+	 * @since  3.0.0 The deprecated argument `$id` has been removed.
 	 *
-	 * @param  int|null $id    Deprecated.
-	 * @param  string   $email The email.
+	 * @param  string $email The email.
 	 *
 	 * @return void
 	 */
-	public function update_comment_author_hash( $id, $email ) {
-		if ( ! empty( $id ) ) {
-			\_deprecated_argument( __FUNCTION__, '2.4.0', 'Please pass null to prevent this warning.' );
-		}
-
+	public function update_comment_author_hash( $email ) {
 		$this->comment_author_fields->update_hash( $email );
 	}
 

@@ -332,30 +332,11 @@ class Core_Test extends TestCase {
 	 * @covers ::update_comment_author_hash
 	 */
 	public function test_update_comment_author_hash() {
-		$id    = 666;
 		$email = 'foo@bar.com';
-
-		Functions\expect( '_deprecated_argument' )->once();
 
 		$this->comment_author_fields->shouldReceive( 'update_hash' )->once()->with( $email );
 
-		$this->assertNull( $this->sut->update_comment_author_hash( $id, $email ) );
-	}
-
-	/**
-	 * Tests ::update_comment_author_hash.
-	 *
-	 * @covers ::update_comment_author_hash
-	 */
-	public function test_update_comment_author_hash_no_deprecation_warning() {
-		$id    = null;
-		$email = 'foo@bar.com';
-
-		Functions\expect( '_deprecated_argument' )->never();
-
-		$this->comment_author_fields->shouldReceive( 'update_hash' )->once()->with( $email );
-
-		$this->assertNull( $this->sut->update_comment_author_hash( $id, $email ) );
+		$this->assertNull( $this->sut->update_comment_author_hash( $email ) );
 	}
 
 	/**
