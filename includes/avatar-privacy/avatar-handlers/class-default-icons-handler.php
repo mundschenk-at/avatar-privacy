@@ -174,6 +174,10 @@ class Default_Icons_Handler implements Avatar_Handler {
 		// Remove Gravatar logo.
 		unset( $avatar_defaults['gravatar_default'] );
 
+		// Temporarily remove unsuported Gravatar types (initials and colors).
+		unset( $avatar_defaults['initials'] );
+		unset( $avatar_defaults['color'] );
+
 		// Add non-default icons.
 		foreach ( $this->icon_providers as $provider ) {
 			$type = $provider->get_option_value();
