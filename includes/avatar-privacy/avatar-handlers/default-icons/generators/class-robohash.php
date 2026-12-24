@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2019-2023 Peter Putzer.
+ * Copyright 2019-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -254,6 +254,9 @@ class Robohash extends Parts_Generator {
 	/**
 	 * Prepares SVG elements for inclusion as robot parts.
 	 *
+	 * @since  3.0.0 Replaces all self-closing elements with their end-tag form
+	 *               due to changes in WordPress 7.2 `wp_kses`.
+	 *
 	 * @param  string $svg The part to include.
 	 *
 	 * @return string
@@ -263,9 +266,11 @@ class Robohash extends Parts_Generator {
 			[
 				'#<svg[^>]+>(.*)</svg>#',
 				'/#26a9e0/',
+				'#<([a-z]+)([^>]+?)\s?/>#',
 			], [
 				'$1',
 				'currentColor',
+				'<$1$2></$1>',
 			],
 			$svg
 		);
