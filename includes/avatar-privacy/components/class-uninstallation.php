@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2020 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -208,7 +208,7 @@ class Uninstallation implements Component {
 		];
 
 		foreach ( \get_users( $query ) as $user ) {
-			$avatar = $user->$user_avatar;
+			$avatar = $user->$user_avatar; // @phpstan-ignore property.notFound
 
 			if ( ! empty( $avatar['file'] ) && \file_exists( $avatar['file'] ) ) {
 				delete_file( $avatar['file'] );
