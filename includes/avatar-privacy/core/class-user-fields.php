@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2024 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -336,14 +336,15 @@ class User_Fields implements API {
 	 *
 	 * @return bool
 	 */
-	public function delete_local_avatar( $user_id ) {
-		// Invalidate cached avatar images.
-		$this->invalidate_local_avatar_cache( $user_id );
+		if ( $user_id > 0 ) {
+			// Invalidate cached avatar images.
+			$this->invalidate_local_avatar_cache( $user_id );
 
-		// Delete original upload.
-		$avatar = \get_user_meta( $user_id, self::USER_AVATAR_META_KEY, true );
-		if ( \is_array( $avatar ) && ! empty( $avatar['file'] ) && \is_string( $avatar['file'] ) && \file_exists( $avatar['file'] ) && delete_file( $avatar['file'] ) ) {
-			return \delete_user_meta( $user_id, self::USER_AVATAR_META_KEY );
+			// Delete original upload.
+			$avatar = \get_user_meta( $user_id, self::USER_AVATAR_META_KEY, true );
+			if ( \is_array( $avatar ) && ! empty( $avatar['file'] ) && \is_string( $avatar['file'] ) && \file_exists( $avatar['file'] ) && delete_file( $avatar['file'] ) ) {
+				return \delete_user_meta( $user_id, self::USER_AVATAR_META_KEY );
+			}
 		}
 
 		return false;
@@ -477,13 +478,15 @@ class User_Fields implements API {
 	public function delete( $user_id ) {
 		$count = 0;
 
-		// Delete the "simple" meta fields.
-		$count += (int) \delete_user_meta( $user_id, self::EMAIL_HASH_META_KEY );
-		$count += (int) \delete_user_meta( $user_id, self::GRAVATAR_USE_META_KEY );
-		$count += (int) \delete_user_meta( $user_id, self::ALLOW_ANONYMOUS_META_KEY );
+		if ( $user_id > 0 ) {
+			// Delete the "simple" meta fields.
+			$count += (int) \delete_user_meta( $user_id, self::EMAIL_HASH_META_KEY );
+			$count += (int) \delete_user_meta( $user_id, self::GRAVATAR_USE_META_KEY );
+			$count += (int) \delete_user_meta( $user_id, self::ALLOW_ANONYMOUS_META_KEY );
 
-		// Also delete a local avatar if one has been set (including all image files).
-		$count += (int) $this->delete_local_avatar( $user_id );
+			// Also delete a local avatar if one has been set (including all image files).
+			$count += (int) $this->delete_local_avatar( $user_id );
+		}
 
 		return $count;
 	}
