@@ -188,7 +188,7 @@ class Settings implements API {
 	 * @param string  $version The plugin version string (e.g. "3.0.0-beta.2").
 	 * @param Options $options The options handler.
 	 */
-	public function __construct( $version, Options $options ) {
+	public function __construct( string $version, Options $options ) {
 		$this->version = $version;
 		$this->options = $options;
 	}
@@ -200,7 +200,7 @@ class Settings implements API {
 	 *
 	 * @return string
 	 */
-	public function get_version() {
+	public function get_version(): string {
 		return $this->version;
 	}
 
@@ -216,7 +216,7 @@ class Settings implements API {
 	 *
 	 * @phpstan-return SettingsFields
 	 */
-	public function get_all_settings( $force = false ) {
+	public function get_all_settings( bool $force = false ): array {
 		$site_id = \get_current_blog_id();
 
 		// Force a re-read if the cached settings do not appear to be from the current version.
@@ -240,7 +240,7 @@ class Settings implements API {
 	 *
 	 * @phpstan-return SettingsFields
 	 */
-	protected function load_settings() {
+	protected function load_settings(): array {
 		$_settings = $this->options->get( self::OPTION_NAME );
 		$modified  = false;
 
@@ -285,7 +285,7 @@ class Settings implements API {
 	 * @phpstan-param key-of<SettingsFields> $setting
 	 * @phpstan-return value-of<SettingsFields>
 	 */
-	public function get( $setting, $force = false ) {
+	public function get( string $setting, bool $force = false ) {
 		$all_settings = $this->get_all_settings( $force );
 
 		if ( ! isset( $all_settings[ $setting ] ) ) {
@@ -312,7 +312,7 @@ class Settings implements API {
 	 * @phpstan-param key-of<SettingsFields> $setting
 	 * @phpstan-param value-of<SettingsFields> $value
 	 */
-	public function set( $setting, $value ) {
+	public function set( string $setting, $value ): bool {
 		$site_id      = \get_current_blog_id();
 		$all_settings = $this->get_all_settings();
 
@@ -346,7 +346,7 @@ class Settings implements API {
 	 *
 	 * @phpstan-return SettingsFieldDefinitions
 	 */
-	public function get_fields( $information_header = '' ) {
+	public function get_fields( string $information_header = '' ): array {
 		if ( ! isset( $this->fields ) ) {
 			$this->fields = [ // @codeCoverageIgnoreStart
 				self::UPLOAD_CUSTOM_DEFAULT_AVATAR => [
@@ -403,7 +403,7 @@ class Settings implements API {
 	 *
 	 * @phpstan-return array<SettingsFieldMeta>
 	 */
-	public function get_network_fields() {
+	public function get_network_fields(): array {
 		if ( ! isset( $this->network_fields ) ) {
 			$this->network_fields = [ // @codeCoverageIgnoreStart
 				Network_Options::USE_GLOBAL_TABLE          => [

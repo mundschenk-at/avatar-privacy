@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2019-2021 Peter Putzer.
+ * Copyright 2019-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -61,7 +61,7 @@ class Theme_My_Login_Profiles_Integration implements Plugin_Integration {
 	 *
 	 * @return bool
 	 */
-	public function check() {
+	public function check(): bool {
 		return \class_exists( Theme_My_Login_Profiles::class )
 			&& \function_exists( 'tml_get_form' )
 			&& \function_exists( 'tml_add_form_field' );
@@ -72,7 +72,7 @@ class Theme_My_Login_Profiles_Integration implements Plugin_Integration {
 	 *
 	 * @return void
 	 */
-	public function run() {
+	public function run(): void {
 		\add_action( 'init', [ $this, 'integrate_with_theme_my_login' ] );
 	}
 
@@ -81,7 +81,7 @@ class Theme_My_Login_Profiles_Integration implements Plugin_Integration {
 	 *
 	 * @return void
 	 */
-	public function integrate_with_theme_my_login() {
+	public function integrate_with_theme_my_login(): void {
 		$tml_form = \tml_get_form( 'profile' );
 		if ( ! $tml_form instanceof Theme_My_Login_Form ) {
 			// Profiles extension not set up.
@@ -121,7 +121,7 @@ class Theme_My_Login_Profiles_Integration implements Plugin_Integration {
 	 *
 	 * @return string
 	 */
-	public function render_avatar_field() {
+	public function render_avatar_field(): string {
 		return $this->form->get_avatar_uploader( \get_current_user_id() );
 	}
 
@@ -130,7 +130,7 @@ class Theme_My_Login_Profiles_Integration implements Plugin_Integration {
 	 *
 	 * @return string
 	 */
-	public function render_use_gravatar_checkbox() {
+	public function render_use_gravatar_checkbox(): string {
 		return $this->form->get_use_gravatar_checkbox( \get_current_user_id() );
 	}
 
@@ -139,7 +139,7 @@ class Theme_My_Login_Profiles_Integration implements Plugin_Integration {
 	 *
 	 * @return string
 	 */
-	public function render_allow_anonymous_checkbox() {
+	public function render_allow_anonymous_checkbox(): string {
 		return $this->form->get_allow_anonymous_checkbox( \get_current_user_id() );
 	}
 }

@@ -110,7 +110,7 @@ class Robohash extends Parts_Generator {
 	 *
 	 * @var Template
 	 */
-	private $template;
+	private Template $template;
 
 	/**
 	 * Creates a new instance.
@@ -146,7 +146,7 @@ class Robohash extends Parts_Generator {
 	 * @phpstan-param  RandomizedParts $parts
 	 * @phpstan-return AdditionalArguments
 	 */
-	protected function get_additional_arguments( $seed, $size, array $parts ) {
+	protected function get_additional_arguments( string $seed, int $size, array $parts ): array {
 		// Randomize colors.
 		return [
 			'color'    => self::COLORS[ $this->number_generator->get( 0, \count( self::COLORS ) - 1 ) ],
@@ -167,7 +167,7 @@ class Robohash extends Parts_Generator {
 	 * @phpstan-param RandomizedParts     $parts
 	 * @phpstan-param AdditionalArguments $args
 	 */
-	protected function get_avatar( $size, array $parts, array $args ) {
+	protected function get_avatar( int $size, array $parts, array $args ): string {
 
 		// Add robot parts to arguments.
 		$args[ self::PART_BODY ]      = $parts[ self::PART_BODY ];
@@ -189,7 +189,7 @@ class Robohash extends Parts_Generator {
 	 * @phpstan-param  PartsTemplate $parts
 	 * @phpstan-return AllPossibleParts
 	 */
-	protected function read_parts_from_filesystem( array $parts ) {
+	protected function read_parts_from_filesystem( array $parts ): array {
 		// Get a recursive depth-first iterator over the part type directories.
 		$dir = new \RecursiveIteratorIterator(
 			new \RecursiveDirectoryIterator(
@@ -242,7 +242,7 @@ class Robohash extends Parts_Generator {
 	 * @phpstan-param  AllPossibleParts $parts
 	 * @phpstan-return AllPossibleParts
 	 */
-	protected function sort_parts( array $parts ) {
+	protected function sort_parts( array $parts ): array {
 		foreach ( $parts as $key => $list ) {
 			\ksort( $list, \SORT_NATURAL );
 			$parts[ $key ] = \array_values( $list );
@@ -261,7 +261,7 @@ class Robohash extends Parts_Generator {
 	 *
 	 * @return string
 	 */
-	protected function prepare_svg_part( $svg ) {
+	protected function prepare_svg_part( string $svg ): string {
 		$svg = \preg_replace(
 			[
 				'#<svg[^>]+>(.*)</svg>#',

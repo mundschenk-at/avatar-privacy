@@ -127,7 +127,7 @@ class Avatar_Handling implements Component {
 	 *
 	 * @return void
 	 */
-	public function run() {
+	public function run(): void {
 		// Allow remote URLs by default for legacy avatar images. Use priority 9
 		// to allow filters with the default priority to override this consistently.
 		\add_filter( 'avatar_privacy_allow_remote_avatar_url', '__return_true', 9, 0 );
@@ -146,7 +146,7 @@ class Avatar_Handling implements Component {
 	 *
 	 * @return void
 	 */
-	public function setup_avatar_filters() {
+	public function setup_avatar_filters(): void {
 		/**
 		 * Filters the priority used for filtering the `pre_get_avatar_data` hook.
 		 *
@@ -165,7 +165,7 @@ class Avatar_Handling implements Component {
 	 *
 	 * @return void
 	 */
-	public function enable_presets() {
+	public function enable_presets(): void {
 		if ( ! empty( $this->settings->get( Settings::GRAVATAR_USE_DEFAULT ) ) ) {
 			// Use priority 9 to allow filters with the default priority to override this consistently.
 			\add_filter( 'avatar_privacy_gravatar_use_default', '__return_true', 9, 0 );
@@ -187,7 +187,7 @@ class Avatar_Handling implements Component {
 	 * @phpstan-param  AvatarData $args
 	 * @phpstan-return AvatarData
 	 */
-	public function get_avatar_data( $args, $id_or_email ) {
+	public function get_avatar_data( array $args, $id_or_email ): array {
 		// Process the user identifier.
 		try {
 			list( $user_id, $email, $age ) = $this->parse_id_or_email( $id_or_email );
@@ -255,7 +255,7 @@ class Avatar_Handling implements Component {
 	 *
 	 * @return bool
 	 */
-	protected function should_show_gravatar( $user_id, $email, $id_or_email, $age, &$mimetype ) {
+	protected function should_show_gravatar( $user_id, string $email, $id_or_email, int $age, string &$mimetype ): bool {
 		// Find out if the user opted into displaying a gravatar.
 		$show_gravatar = $this->determine_gravatar_policy( $user_id, $email, $id_or_email );
 
@@ -301,7 +301,7 @@ class Avatar_Handling implements Component {
 	 *
 	 * @phpstan-return IdentityTuple
 	 */
-	protected function parse_id_or_email( $id_or_email ) {
+	protected function parse_id_or_email( $id_or_email ): array {
 		list( $user_id, $email, $age ) = $this->parse_id_or_email_unfiltered( $id_or_email );
 
 		if ( ! empty( $user_id ) && empty( $email ) ) {
@@ -368,7 +368,7 @@ class Avatar_Handling implements Component {
 	 *
 	 * @phpstan-return IdentityTuple
 	 */
-	protected function parse_id_or_email_unfiltered( $id_or_email ) {
+	protected function parse_id_or_email_unfiltered( $id_or_email ): array {
 		$user_id = false;
 		$email   = '';
 		$age     = 0;
@@ -415,7 +415,7 @@ class Avatar_Handling implements Component {
 	 *
 	 * @phpstan-return IdentityTuple
 	 */
-	protected function parse_comment( \WP_Comment $comment ) {
+	protected function parse_comment( \WP_Comment $comment ): array {
 		/** This filter is documented in wp-includes/pluggable.php */
 		$allowed_comment_types = \apply_filters( 'get_avatar_comment_types', [ 'comment' ] ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- can be replaced with is_avatar_comment_type() once WordPress 5.1 is released.
 
@@ -445,7 +445,7 @@ class Avatar_Handling implements Component {
 	 *
 	 * @return int              The age in seconds.
 	 */
-	protected function get_age( $date_gmt ) {
+	protected function get_age( string $date_gmt ): int {
 		return \time() - (int) \mysql2date( 'U', $date_gmt );
 	}
 
@@ -463,7 +463,7 @@ class Avatar_Handling implements Component {
 	 *
 	 * @return string          The URL, or '' if no local avatar has been set.
 	 */
-	protected function get_local_avatar_url( $user_id, $hash, $size, $timestamp = false ) {
+	protected function get_local_avatar_url( int $user_id, string $hash, int $size, bool $timestamp = false ): string {
 		// Bail if we haven't got a valid user ID.
 		if ( empty( $user_id ) ) {
 			return '';
@@ -516,7 +516,7 @@ class Avatar_Handling implements Component {
 	 *
 	 * @return string
 	 */
-	protected function get_default_icon_url( $hash, $type, $size ) {
+	protected function get_default_icon_url( string $hash, string $type, int $size ): string {
 		// Prepare filter arguments.
 		$args = [
 			'default' => $type,
@@ -552,7 +552,7 @@ class Avatar_Handling implements Component {
 	 *
 	 * @return bool
 	 */
-	protected function determine_gravatar_policy( $user_id, $email, $id_or_email ) {
+	protected function determine_gravatar_policy( $user_id, string $email, $id_or_email ): bool {
 		$show_gravatar = false;
 		$use_default   = false;
 
@@ -602,17 +602,17 @@ class Avatar_Handling implements Component {
 	 * @param  string    $hash     The hashed e-mail address.
 	 * @param  int       $size     The size of the avatar image in pixels.
 	 * @param  string    $rating   The audience rating (e.g. 'g', 'pg', 'r', 'x').
-	 * @param  string    $mimetype The expected MIME type of the Gravatar image.
+	 * @param  string    $mimetype Optional. The expected MIME type of the Gravatar image. Default `image/png`.
 	 *
 	 * @return string
 	 */
-	protected function get_gravatar_url( $user_id, $email, $hash, $size, $rating, $mimetype = null ) {
+	protected function get_gravatar_url( $user_id, string $email, string $hash, int $size, string $rating, string $mimetype = Image_File::PNG_IMAGE ): string {
 		// Prepare filter arguments.
 		$args = [
 			'user_id'  => $user_id,
 			'email'    => $email,
 			'rating'   => $rating,
-			'mimetype' => empty( $mimetype ) ? Image_File::PNG_IMAGE : $mimetype,
+			'mimetype' => $mimetype,
 		];
 
 		/**
@@ -643,7 +643,7 @@ class Avatar_Handling implements Component {
 	 *
 	 * @return string
 	 */
-	protected function get_legacy_icon_url( $url, $size ) {
+	protected function get_legacy_icon_url( string $url, int $size ): string {
 		// Prepare filter arguments.
 		$hash = $this->remote_images->get_hash( $url );
 		$args = [];

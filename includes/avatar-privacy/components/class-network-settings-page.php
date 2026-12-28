@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2023 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -144,7 +144,7 @@ class Network_Settings_Page implements Component {
 	 *
 	 * @return void
 	 */
-	public function run() {
+	public function run(): void {
 		if ( \is_network_admin() ) {
 			// Load the field definitions.
 			$fields = $this->settings->get_network_fields();
@@ -165,7 +165,7 @@ class Network_Settings_Page implements Component {
 	 *
 	 * @return void
 	 */
-	public function register_network_settings() {
+	public function register_network_settings(): void {
 		// Create our options page.
 		$page = \add_submenu_page( 'settings.php', \__( 'Avatar Privacy Network Settings', 'avatar-privacy' ), \__( 'Avatar Privacy', 'avatar-privacy' ), 'manage_network_options', self::OPTION_GROUP, [ $this, 'print_settings_page' ] );
 
@@ -197,7 +197,7 @@ class Network_Settings_Page implements Component {
 	 *
 	 * @return void
 	 */
-	public function print_settings_page() {
+	public function print_settings_page(): void {
 		// Load the settings page HTML.
 		$this->template->print_partial( 'admin/partials/network/settings-page.php' );
 	}
@@ -210,7 +210,7 @@ class Network_Settings_Page implements Component {
 	 *
 	 * @return void
 	 */
-	public function save_network_settings() {
+	public function save_network_settings(): void {
 		// Check if the user has the correct permissions.
 		if ( ! \current_user_can( 'manage_network_options' ) ) {
 			\wp_die( \esc_html( \__( 'Sorry, you are not allowed to access this page.', 'avatar-privacy' ) ), 403 );
@@ -270,7 +270,7 @@ class Network_Settings_Page implements Component {
 	 *
 	 * @phpstan-param SettingsSectionInfo $section
 	 */
-	public function print_settings_section( $section ) {
+	public function print_settings_section( array $section ): void {
 		// Set up variables used by the included partial.
 		$args = [
 			'section_id'  => ! empty( $section['id'] ) ? $section['id'] : '',
@@ -290,7 +290,7 @@ class Network_Settings_Page implements Component {
 	 *
 	 * @return void
 	 */
-	protected function exit_request( $status = 0 ) {
+	protected function exit_request( int $status = 0 ): void {
 		exit( $status ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	}
 
@@ -299,7 +299,7 @@ class Network_Settings_Page implements Component {
 	 *
 	 * @return void
 	 */
-	public function print_styles() {
+	public function print_styles(): void {
 		$this->dependencies->register_style( 'avatar-privacy-settings', 'admin/css/settings.css' );
 		$this->dependencies->enqueue_style( 'avatar-privacy-settings' );
 	}
@@ -314,7 +314,7 @@ class Network_Settings_Page implements Component {
 	 *
 	 * @return void
 	 */
-	protected function trigger_admin_notice( $setting_name, $notice_id, $message, $notice_level ) {
+	protected function trigger_admin_notice( string $setting_name, string $notice_id, string $message, string $notice_level ): void {
 		if ( empty( $this->triggered_notice[ $setting_name ] ) ) {
 			\add_settings_error( self::OPTION_GROUP, $notice_id, $message, $notice_level );
 
@@ -330,7 +330,7 @@ class Network_Settings_Page implements Component {
 	 *
 	 * @return void
 	 */
-	protected function persist_settings_errors() {
+	protected function persist_settings_errors(): void {
 		// A regular transient is used here, since it is automatically cleared right after the redirect.
 		$this->transients->set( 'settings_errors', \get_settings_errors(), 30, true );
 	}
@@ -345,7 +345,7 @@ class Network_Settings_Page implements Component {
 	 *
 	 * @return void
 	 */
-	public function start_migration_from_global_table( $option, $value, $old_value ) {
+	public function start_migration_from_global_table( string $option, $value, $old_value ): void {
 		if ( $option !== $this->network_options->get_name( Network_Options::USE_GLOBAL_TABLE ) ) {
 			// This should never happen.
 			return;

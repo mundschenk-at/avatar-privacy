@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2024 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -323,7 +323,7 @@ class User_Avatar_Handler_Test extends TestCase {
 		$user->ID = '666';
 
 		$this->user_fields->shouldReceive( 'get_user_by_hash' )->once()->with( $hash )->andReturn( $user );
-		$this->user_fields->shouldReceive( 'get_local_avatar' )->once()->with( $user->ID )->andReturn( false );
+		$this->user_fields->shouldReceive( 'get_local_avatar' )->once()->with( $user->ID )->andReturn( [] );
 
 		$this->sut->shouldReceive( 'get_url' )->never();
 

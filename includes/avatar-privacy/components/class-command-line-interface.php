@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2019-2020 Peter Putzer.
+ * Copyright 2019-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -43,7 +43,7 @@ class Command_Line_Interface implements Component {
 	 *
 	 * @var Command[]
 	 */
-	private $commands;
+	private array $commands;
 
 	/**
 	 * Initialize the class and set its properties.
@@ -59,7 +59,7 @@ class Command_Line_Interface implements Component {
 	 *
 	 * @return void
 	 */
-	public function run() {
+	public function run(): void {
 		\add_action( 'cli_init', [ $this, 'register_commands' ] );
 	}
 
@@ -68,7 +68,7 @@ class Command_Line_Interface implements Component {
 	 *
 	 * @return void
 	 */
-	public function register_commands() {
+	public function register_commands(): void {
 		foreach ( $this->commands as $cmd ) {
 			$cmd->register();
 		}

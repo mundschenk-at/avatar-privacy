@@ -323,24 +323,39 @@ class Comments_Test extends TestCase {
 	}
 
 	/**
+	 * Returns data for testing get_gravatar_checkbox_markup.
+	 *
+	 * @return array
+	 */
+	public function provide_get_gravatar_checkbox_markup(): array {
+		return [
+			'gravatar checked'      => [ true ],
+			'gravartar not checked' => [ false ],
+		];
+	}
+
+	/**
 	 * Tests ::get_gravatar_checkbox_markup.
 	 *
+	 * @dataProvider provide_get_gravatar_checkbox_markup
+	 *
 	 * @covers ::get_gravatar_checkbox_markup
+	 *
+	 * @param bool $is_checked The checkbox value.
 	 */
-	public function test_get_gravatar_checkbox_markup() {
+	public function test_get_gravatar_checkbox_markup( bool $is_checked ) {
 		// Parameters.
 		$partial = '/a/fake/partial.php';
 
 		// Intermediate and result data.
-		$is_checked = 'fake value'; // In reality, either true or false.
-		$result     = 'USE_GRAVBATAR_MARKUP';
+		$result = 'USE_GRAVATAR_MARKUP';
 
 		$this->sut->shouldReceive( 'is_gravatar_prechecked' )->once()->andReturn( $is_checked );
 
 		$this->template->shouldReceive( 'get_partial' )->once()->with( $partial, m::on( function ( $args ) use ( $is_checked ) {
 			return (
-				! empty( $args['template'] ) && $args['template'] === $this->template &&
-				! empty( $args['is_checked'] ) && $args['is_checked'] === $is_checked
+				isset( $args['template'] ) && $args['template'] === $this->template &&
+				isset( $args['is_checked'] ) && $args['is_checked'] === $is_checked
 			);
 		} ) )->andReturn( $result );
 

@@ -63,7 +63,7 @@ class Ultimate_Member_Integration implements Plugin_Integration {
 	 *
 	 * @return bool
 	 */
-	public function check() {
+	public function check(): bool {
 		return \class_exists( \UM::class ) && \function_exists( 'um_get_user_avatar_data' );
 	}
 
@@ -72,7 +72,7 @@ class Ultimate_Member_Integration implements Plugin_Integration {
 	 *
 	 * @return void
 	 */
-	public function run() {
+	public function run(): void {
 		// Integrate with Ultimate Member's avatar handling.
 		\add_action( 'init', [ $this, 'integrate_with_ultimate_member_avatars' ] );
 
@@ -87,7 +87,7 @@ class Ultimate_Member_Integration implements Plugin_Integration {
 	 *
 	 * @return void
 	 */
-	public function integrate_with_ultimate_member_avatars() {
+	public function integrate_with_ultimate_member_avatars(): void {
 		// Remove Ultimate Member avatar filter.
 		\remove_filter( 'get_avatar', 'um_get_avatar', 99999 );
 
@@ -112,7 +112,7 @@ class Ultimate_Member_Integration implements Plugin_Integration {
 	 * @phpstan-param  UltimateMemberSettingsStructure $settings_structure
 	 * @phpstan-return UltimateMemberSettingsStructure
 	 */
-	public function remove_ultimate_member_gravatar_settings( array $settings_structure ) {
+	public function remove_ultimate_member_gravatar_settings( array $settings_structure ): array {
 		if (
 			isset( $settings_structure['']['sections']['users']['fields'] ) &&
 			\is_array( $settings_structure['']['sections']['users']['fields'] )
@@ -152,7 +152,7 @@ class Ultimate_Member_Integration implements Plugin_Integration {
 	 * @phpstan-param  AvatarDefinition|null $avatar
 	 * @phpstan-return AvatarDefinition|null
 	 */
-	public function enable_ultimate_member_user_avatars( ?array $avatar, $user_id ) {
+	public function enable_ultimate_member_user_avatars( ?array $avatar, int $user_id ): ?array {
 		// Retrieve Ultimate Member user data.
 		\add_filter( 'um_filter_avatar_cache_time', '__return_null' );
 		$um_profile = \um_get_user_avatar_data( $user_id, 'original' );

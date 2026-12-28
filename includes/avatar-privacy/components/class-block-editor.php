@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2019-2024 Peter Putzer.
+ * Copyright 2019-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -86,7 +86,7 @@ class Block_Editor implements Component {
 	 *
 	 * @return void
 	 */
-	public function run() {
+	public function run(): void {
 		if ( ! \function_exists( 'register_block_type' ) ) {
 			// Block editor not installed.
 			return;
@@ -106,7 +106,7 @@ class Block_Editor implements Component {
 	 *
 	 * @return void
 	 */
-	public function register_blocks() {
+	public function register_blocks(): void {
 		// Register the script containing all our block types.
 		$this->dependencies->register_block_script( 'avatar-privacy-gutenberg', 'admin/blocks/js/blocks' );
 
@@ -188,7 +188,7 @@ class Block_Editor implements Component {
 	 *
 	 * @phpstan-param FormBlockAttributes $attributes
 	 */
-	public function render_frontend_form( array $attributes ) {
+	public function render_frontend_form( array $attributes ): string {
 		$user_id = \get_current_user_id();
 
 		// User not logged in.
@@ -227,7 +227,7 @@ class Block_Editor implements Component {
 	 *
 	 * @phpstan-param AvatarBlockAttributes $attributes
 	 */
-	public function render_avatar( array $attributes ) {
+	public function render_avatar( array $attributes ): string {
 		// Attempt to retrieve user.
 		$user = \get_user_by( 'ID', $attributes['user_id'] );
 

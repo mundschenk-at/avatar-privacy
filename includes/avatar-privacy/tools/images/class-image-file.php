@@ -92,7 +92,7 @@ class Image_File {
 	 * @phpstan-param  HandleUploadOverrides $overrides
 	 * @phpstan-return HandleUploadSuccess|HandleUploadError
 	 */
-	public function handle_upload( array $file, array $overrides ) {
+	public function handle_upload( array $file, array $overrides ): array {
 		// Enable front end support.
 		if ( ! function_exists( 'wp_handle_upload' ) ) {
 			// @phpstan-ignore requireOnce.fileNotFound
@@ -171,7 +171,7 @@ class Image_File {
 	 * @phpstan-param  HandleUploadOverrides $overrides
 	 * @phpstan-return HandleUploadSuccess|HandleUploadError
 	 */
-	public function handle_sideload( $image_url, array $overrides ) {
+	public function handle_sideload( string $image_url, array $overrides ): array {
 		// Enable front end support.
 		if ( ! function_exists( 'wp_tempnam' ) ) {
 			// @phpstan-ignore requireOnce.fileNotFound
@@ -232,7 +232,7 @@ class Image_File {
 	 *
 	 * @phpstan-param array{ global_upload?: bool } $overrides
 	 */
-	protected function is_global_upload( $overrides ) {
+	protected function is_global_upload( array $overrides ): bool {
 		return ( ! empty( $overrides['global_upload'] ) && \is_multisite() );
 	}
 
@@ -245,7 +245,7 @@ class Image_File {
 	 *
 	 * @return array{ mimes: array<string,string>, action: string, test_form: bool }
 	 */
-	protected function prepare_overrides( array $overrides ) {
+	protected function prepare_overrides( array $overrides ): array {
 		$defaults = [
 			'mimes'     => self::ALLOWED_UPLOAD_MIME_TYPES,
 			'action'    => 'avatar_privacy_upload',
@@ -283,7 +283,7 @@ class Image_File {
 	 * @phpstan-param  FileSlice $file
 	 * @phpstan-return FileSlice|HandleUploadError
 	 */
-	public function validate_image_size( array $file ) {
+	public function validate_image_size( array $file ): array {
 		$image_size = @\getimagesize( $file['tmp_name'] ); // phpcs:ignore WordPress.PHP.NoSilencedErrors -- prevent additional errors if the file cannot be read.
 		if ( ! $image_size || empty( $image_size[0] ) || empty( $image_size[1] ) ) {
 			/* translators: uploaded image file name */

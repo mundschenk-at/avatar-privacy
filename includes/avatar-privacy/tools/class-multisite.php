@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2024 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -45,7 +45,7 @@ class Multisite {
 	 *
 	 * @return void
 	 */
-	public function do_for_all_sites_in_network( callable $task, $network_id = null ) {
+	public function do_for_all_sites_in_network( callable $task, ?int $network_id = null ): void {
 		foreach ( $this->get_site_ids( $network_id ) as $site_id ) {
 			\switch_to_blog( $site_id );
 
@@ -62,7 +62,7 @@ class Multisite {
 	 *
 	 * @return int[]                An array of site IDs.
 	 */
-	public function get_site_ids( $network_id = null ) {
+	public function get_site_ids( ?int $network_id = null ): array {
 		$network_id ??= \get_current_network_id();
 		$query        = [
 			'fields'     => 'ids',

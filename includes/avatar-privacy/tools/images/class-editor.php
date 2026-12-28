@@ -94,7 +94,7 @@ class Editor {
 	 *
 	 * @throws \InvalidArgumentException Throws an exception if the default stream URL is not valid.
 	 */
-	public function __construct( $url = self::DEFAULT_STREAM, $stream_class = Image_Stream::class ) {
+	public function __construct( string $url = self::DEFAULT_STREAM, string $stream_class = Image_Stream::class ) {
 		$this->stream_url   = $url;
 		$this->stream_class = $stream_class;
 
@@ -117,7 +117,7 @@ class Editor {
 	 *
 	 * @return \WP_Image_Editor|\WP_Error
 	 */
-	public function create_from_stream( $stream ) {
+	public function create_from_stream( string $stream ) {
 		// Create image editor instance from stream, but strongly prefer GD implementations.
 		$result = $this->get_image_editor( $stream );
 
@@ -135,7 +135,7 @@ class Editor {
 	 *
 	 * @return \WP_Image_Editor|\WP_Error
 	 */
-	public function create_from_string( $data ) {
+	public function create_from_string( string $data ) {
 		// Copy data to stream implementation.
 		\file_put_contents( $this->stream_url, $data ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
 
@@ -168,7 +168,7 @@ class Editor {
 	 *
 	 * @return string
 	 */
-	public function get_image_data( $image, $format = Image_File::PNG_IMAGE ) {
+	public function get_image_data( $image, string $format = Image_File::PNG_IMAGE ): string {
 		// Check for validity.
 		if (
 			$image instanceof \WP_Error ||
@@ -203,7 +203,7 @@ class Editor {
 	 *
 	 * @return string
 	 */
-	public function get_resized_image_data( $image, $width, $height, $format = Image_File::PNG_IMAGE ) {
+	public function get_resized_image_data( $image, int $width, int $height, string $format = Image_File::PNG_IMAGE ): string {
 
 		// Try to resize only if we haven't been handed an error object.
 		if ( $image instanceof \WP_Error ) {
@@ -246,7 +246,7 @@ class Editor {
 	 *
 	 * @phpstan-return array{ x: int, y: int, width: int, height: int }
 	 */
-	protected function get_crop_dimensions( $orig_w, $orig_h, $dest_w, $dest_h ) {
+	protected function get_crop_dimensions( int $orig_w, int $orig_h, int $dest_w, int $dest_h ): array {
 		// We crop to the largest rectangle fitting inside the original image
 		// with the same aspect ratio as the destination image.
 		$factor = \min( $orig_w / $dest_w, $orig_h / $dest_h );
@@ -276,7 +276,7 @@ class Editor {
 	 *
 	 * @return \WP_Image_Editor|\WP_Error
 	 */
-	public function get_image_editor( $path, array $args = [] ) {
+	public function get_image_editor( string $path, array $args = [] ) {
 		// Create image editor instance from path, but strongly prefer GD implementations.
 		\add_filter( 'wp_image_editors', [ $this, 'prefer_gd_image_editor' ], 9999 );
 		$result = \wp_get_image_editor( $path, $args );
@@ -292,7 +292,7 @@ class Editor {
 	 *
 	 * @return string[]
 	 */
-	public function prefer_gd_image_editor( array $editors ) {
+	public function prefer_gd_image_editor( array $editors ): array {
 		$preferred_editors = [];
 		$imagick_editors   = [];
 		foreach ( $editors as $editor ) {
@@ -315,7 +315,7 @@ class Editor {
 	 *
 	 * @return string|false The actual MIME type or false if the type cannot be determined.
 	 */
-	public function get_mime_type( $data ) {
+	public function get_mime_type( string $data ) {
 		// Use custom handle.
 		$stream = $this->stream_url . '/mime/type/check';
 
@@ -341,7 +341,7 @@ class Editor {
 	 *
 	 * @return void
 	 */
-	protected function delete_stream( $stream ) {
+	protected function delete_stream( string $stream ): void {
 		$this->stream_class::delete_handle( $this->stream_class::get_handle_from_url( $stream ) );
 	}
 }

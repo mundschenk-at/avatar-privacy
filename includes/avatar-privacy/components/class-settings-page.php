@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2023 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  * Copyright 2012-2013 Johannes Freudendahl.
  *
  * This program is free software; you can redistribute it and/or
@@ -112,7 +112,7 @@ class Settings_Page implements Component {
 	 *
 	 * @return void
 	 */
-	public function run() {
+	public function run(): void {
 		if ( \is_admin() ) {
 			// Register scripts.
 			\add_action( 'admin_init', [ $this, 'register_settings' ] );
@@ -130,7 +130,7 @@ class Settings_Page implements Component {
 	 *
 	 * @return void
 	 */
-	public function settings_head() {
+	public function settings_head(): void {
 		if ( \ob_start( [ $this, 'add_form_encoding' ] ) ) {
 			$this->buffering = true;
 		}
@@ -141,7 +141,7 @@ class Settings_Page implements Component {
 	 *
 	 * @return void
 	 */
-	public function settings_footer() {
+	public function settings_footer(): void {
 		// Add show/hide javascript.
 		if ( \wp_script_is( 'jquery', 'done' ) ) {
 			$this->template->print_partial( 'admin/partials/sections/avatars-disabled-script.php' );
@@ -160,7 +160,7 @@ class Settings_Page implements Component {
 	 *
 	 * @return void
 	 */
-	public function register_settings() {
+	public function register_settings(): void {
 		\register_setting( 'discussion', $this->options->get_name( Settings::OPTION_NAME ), [ $this, 'sanitize_settings' ] );
 
 		// Register control render callbacks.
@@ -177,7 +177,7 @@ class Settings_Page implements Component {
 	 *
 	 * @return string
 	 */
-	public function add_form_encoding( $content ) {
+	public function add_form_encoding( string $content ): string {
 		return (string) \preg_replace( '#(<form method="post") (action="options.php">)#Usi', '\1 enctype="multipart/form-data" \2', $content );
 	}
 
@@ -186,7 +186,7 @@ class Settings_Page implements Component {
 	 *
 	 * @return string
 	 */
-	public function get_settings_header() {
+	public function get_settings_header(): string {
 		// Set up variables used by the included partial.
 		$args = [
 			'show_avatars' => $this->options->get( 'show_avatars', false, true ),
@@ -206,7 +206,7 @@ class Settings_Page implements Component {
 	 * @phpstan-param  array<key-of<SettingsFields>, mixed> $input
 	 * @phpstan-return SettingsFields
 	 */
-	public function sanitize_settings( $input ) {
+	public function sanitize_settings( array $input ): array {
 		foreach ( $this->settings->get_fields() as $key => $info ) {
 			if ( Controls\Checkbox_Input::class === $info['ui'] ) {
 				$input[ $key ] = ! empty( $input[ $key ] );

@@ -40,14 +40,14 @@ class Dependencies {
 	 *
 	 * @var string
 	 */
-	private $suffix;
+	private string $suffix;
 
 	/**
 	 * The base URL for plugin scripts and styles.
 	 *
 	 * @var string
 	 */
-	private $url;
+	private string $url;
 
 	/**
 	 * The plugin base path for scripts and styles.
@@ -56,7 +56,7 @@ class Dependencies {
 	 *
 	 * @var string
 	 */
-	private $path;
+	private string $path;
 
 	/**
 	 * Creates a new instance.
@@ -79,7 +79,7 @@ class Dependencies {
 	 *
 	 * @phpstan-param non-empty-string $handle
 	 */
-	public function register_block_script( $handle, $block ) {
+	public function register_block_script( string $handle, string $block ): bool {
 		// Load meta information.
 		$asset = include "{$this->path}/{$block}.asset.php";
 
@@ -111,7 +111,7 @@ class Dependencies {
 	 * @phpstan-param non-empty-string   $handle
 	 * @phpstan-param non-empty-string[] $deps
 	 */
-	public function register_script( $handle, $src, $deps = [], $version = false, $in_footer = false ) {
+	public function register_script( string $handle, string $src, array $deps = [], $version = false, bool $in_footer = false ): bool {
 		// Use minified versions where appropriate.
 		$src = $this->maybe_add_minification_suffix( $src );
 
@@ -147,7 +147,7 @@ class Dependencies {
 	 *
 	 * @phpstan-param non-empty-string $handle
 	 */
-	public function register_style( $handle, $src, $deps = [], $version = false, $media = 'all' ) {
+	public function register_style( string $handle, string $src, array $deps = [], $version = false, string $media = 'all' ): bool {
 		// Use minified versions where appropriate.
 		$src = $this->maybe_add_minification_suffix( $src );
 
@@ -167,7 +167,7 @@ class Dependencies {
 	 *
 	 * @phpstan-param non-empty-string $handle
 	 */
-	public function enqueue_script( $handle ) {
+	public function enqueue_script( string $handle ): void {
 		$key = \preg_replace( [ '/^avatar-privacy-/', '/-/' ], [ '', '_' ], $handle );
 
 		/**
@@ -194,7 +194,7 @@ class Dependencies {
 	 *
 	 * @phpstan-param non-empty-string $handle
 	 */
-	public function enqueue_style( $handle ) {
+	public function enqueue_style( string $handle ): void {
 		$key = \preg_replace( [ '/^avatar-privacy-/', '/-style$/', '/-/' ], [ '', '', '_' ], $handle );
 
 		/**
@@ -219,7 +219,7 @@ class Dependencies {
 	 *
 	 * @return string
 	 */
-	protected function maybe_add_minification_suffix( $src ) {
+	protected function maybe_add_minification_suffix( string $src ): string {
 		if ( ! empty( $this->suffix ) && ! empty( $src ) ) {
 			$i   = \pathinfo( $src );
 			$ext = ! empty( $i['extension'] ) ? ".{$i['extension']}" : '';
@@ -241,7 +241,7 @@ class Dependencies {
 	 *
 	 * @return string|bool|null
 	 */
-	protected function maybe_add_file_modification_version( $version, $src ) {
+	protected function maybe_add_file_modification_version( $version, string $src ) {
 		$full_src_path = "{$this->path}/{$src}";
 
 		if ( false === $version && ! empty( $src ) && \file_exists( $full_src_path ) ) {

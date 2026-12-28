@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2020 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  * Copyright 2012-2013 Johannes Freudendahl.
  *
  * This program is free software; you can redistribute it and/or
@@ -47,21 +47,21 @@ class User_Profile implements Component {
 	 *
 	 * @var string
 	 */
-	private $markup;
+	private string $markup;
 
 	/**
 	 * The profile form helper.
 	 *
 	 * @var User_Form
 	 */
-	private $form;
+	private User_Form $form;
 
 	/**
 	 * Indicates whether the settings page is buffering its output.
 	 *
 	 * @var bool
 	 */
-	private $buffering;
+	private bool $buffering;
 
 	/**
 	 * Creates a new instance.
@@ -81,7 +81,7 @@ class User_Profile implements Component {
 	 *
 	 * @return void
 	 */
-	public function run() {
+	public function run(): void {
 		if ( \is_admin() ) {
 			\add_action( 'admin_init', [ $this, 'admin_init' ] );
 		}
@@ -92,7 +92,7 @@ class User_Profile implements Component {
 	 *
 	 * @return void
 	 */
-	public function admin_init() {
+	public function admin_init(): void {
 		// Add the checkbox to the user profile form if we're in the WP backend.
 		\add_action( 'user_edit_form_tag',       [ $this, 'print_form_encoding' ] );
 		\add_action( 'show_user_profile',        [ $this, 'add_user_profile_fields' ] );
@@ -112,7 +112,7 @@ class User_Profile implements Component {
 	 *
 	 * @return void
 	 */
-	public function admin_head() {
+	public function admin_head(): void {
 		if ( \ob_start( [ $this, 'replace_profile_picture_section' ] ) ) {
 			$this->buffering = true;
 		}
@@ -123,7 +123,7 @@ class User_Profile implements Component {
 	 *
 	 * @return void
 	 */
-	public function admin_footer() {
+	public function admin_footer(): void {
 		// Clean up output buffering.
 		if ( $this->buffering && \ob_get_level() > 0 ) {
 			\ob_end_flush();
@@ -136,7 +136,7 @@ class User_Profile implements Component {
 	 *
 	 * @return void
 	 */
-	public function print_form_encoding() {
+	public function print_form_encoding(): void {
 		echo ' enctype="multipart/form-data"';
 	}
 
@@ -147,7 +147,7 @@ class User_Profile implements Component {
 	 *
 	 * @return string
 	 */
-	public function replace_profile_picture_section( $content ) {
+	public function replace_profile_picture_section( string $content ): string {
 		if ( ! empty( $this->markup ) ) {
 			return (string) \preg_replace( '#<tr class="user-profile-picture">.*</tr>#Usi', $this->markup, $content );
 		}
@@ -162,7 +162,7 @@ class User_Profile implements Component {
 	 *
 	 * @return void
 	 */
-	public function add_user_profile_fields( \WP_User $user ) {
+	public function add_user_profile_fields( \WP_User $user ): void {
 		$this->markup =
 			$this->form->get_avatar_uploader( $user->ID ) .
 			$this->form->get_use_gravatar_checkbox( $user->ID ) .

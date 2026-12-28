@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2022 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -44,14 +44,14 @@ class Hasher {
 	 *
 	 * @var string
 	 */
-	private $salt;
+	private string $salt;
 
 	/**
 	 * The network options handler.
 	 *
 	 * @var Network_Options
 	 */
-	private $network_options;
+	private Network_Options $network_options;
 
 	/**
 	 * Creates a new instance.
@@ -67,7 +67,7 @@ class Hasher {
 	 *
 	 * @return string
 	 */
-	public function get_salt() {
+	public function get_salt(): string {
 		if ( empty( $this->salt ) ) {
 			/**
 			 * Filters the salt used for generating this sites email hashes.
@@ -106,7 +106,7 @@ class Hasher {
 	 *
 	 * @return string
 	 */
-	protected function generate_salt() {
+	protected function generate_salt(): string {
 		return \wp_generate_password( 64, true, true );
 	}
 
@@ -121,7 +121,7 @@ class Hasher {
 	 *
 	 * @return string
 	 */
-	public function get_hash( $identifier, $case_sensitive = false ) {
+	public function get_hash( string $identifier, bool $case_sensitive = false ): string {
 		$identifier = \trim( $identifier );
 
 		if ( ! $case_sensitive ) {

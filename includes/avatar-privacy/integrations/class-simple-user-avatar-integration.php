@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2021-2023 Peter Putzer.
+ * Copyright 2021-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -62,7 +62,7 @@ class Simple_User_Avatar_Integration implements Plugin_Integration {
 	 *
 	 * @return bool
 	 */
-	public function check() {
+	public function check(): bool {
 		return \defined( 'SUA_USER_META_KEY' ) && \class_exists( SimpleUserAvatar_Public::class );
 	}
 
@@ -71,7 +71,7 @@ class Simple_User_Avatar_Integration implements Plugin_Integration {
 	 *
 	 * @return void
 	 */
-	public function run() {
+	public function run(): void {
 		// Remove "hardcoded" Simple User Avatar frontend integration.
 		\remove_action( 'plugins_loaded', [ 'SimpleUserAvatar_Public', 'init' ] );
 
@@ -84,7 +84,7 @@ class Simple_User_Avatar_Integration implements Plugin_Integration {
 	 *
 	 * @return void
 	 */
-	public function init() {
+	public function init(): void {
 		// Disable profile image uploading.
 		\add_filter( 'avatar_privacy_profile_picture_upload_disabled', '__return_true', 10, 0 );
 
@@ -111,7 +111,7 @@ class Simple_User_Avatar_Integration implements Plugin_Integration {
 	 * @phpstan-param  AvatarDefinition|null $avatar
 	 * @phpstan-return AvatarDefinition|null
 	 */
-	public function enable_user_avatars( ?array $avatar, $user_id ) {
+	public function enable_user_avatars( ?array $avatar, int $user_id ): ?array {
 		// Retrieve Simple Author Box image.
 		$local_avatar = $this->get_simple_user_avatar_avatar( $user_id );
 
@@ -135,7 +135,7 @@ class Simple_User_Avatar_Integration implements Plugin_Integration {
 	 *
 	 * @return string
 	 */
-	protected function get_simple_user_avatar_avatar( $user_id ) {
+	protected function get_simple_user_avatar_avatar( int $user_id ): string {
 		$attachment_id = \get_user_meta( $user_id, \SUA_USER_META_KEY, true );
 		if ( \is_numeric( $attachment_id ) ) {
 			return (string) \get_attached_file( (int) $attachment_id );
@@ -148,13 +148,15 @@ class Simple_User_Avatar_Integration implements Plugin_Integration {
 	 * Invalidates the file cache after a new Simple Author Box avatar has been
 	 * uploaded or deleted.
 	 *
-	 * @param  string[] $meta_ids IDs of updated metadata entry.
-	 * @param  int      $user_id  The user ID.
-	 * @param  string   $meta_key Metadata key.
+	 * @since  3.0.0 The parameter `$meta_ids` can also be a single integer (similar to other implementations).
+	 *
+	 * @param  int|string[] $meta_ids The ID(s) of the modified metadata entries.
+	 * @param  int          $user_id  The user ID.
+	 * @param  string       $meta_key Metadata key.
 	 *
 	 * @return void
 	 */
-	public function invalidate_cache_after_avatar_change( $meta_ids, $user_id, $meta_key ) {
+	public function invalidate_cache_after_avatar_change( $meta_ids, int $user_id, string $meta_key ): void {
 		if ( \SUA_USER_META_KEY !== $meta_key || empty( $meta_ids ) ) {
 			return;
 		}

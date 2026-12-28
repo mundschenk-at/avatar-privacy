@@ -94,9 +94,11 @@ class Core {
 	/**
 	 * The singleton instance.
 	 *
-	 * @var Core
+	 * Nullable to support PHPUnit tests.
+	 *
+	 * @var ?Core
 	 */
-	private static $instance;
+	private static ?Core $instance; // @phpstan-ignore property.unusedType
 
 	/**
 	 * Creates a \Avatar_Privacy\Core instance and registers all necessary hooks
@@ -140,12 +142,12 @@ class Core {
 	 *
 	 * @throws \BadMethodCallException Thrown when Avatar_Privacy_Core::set_instance after plugin initialization.
 	 */
-	public static function set_instance( Core $instance ) {
-		if ( null === self::$instance ) {
-			self::$instance = $instance;
-		} else {
+	public static function set_instance( Core $instance ): void {
+		if ( isset( self::$instance ) ) {
 			throw new \BadMethodCallException( __METHOD__ . ' called more than once.' );
 		}
+
+		self::$instance = $instance;
 	}
 
 	/**
@@ -157,8 +159,8 @@ class Core {
 	 *
 	 * @return Core
 	 */
-	public static function get_instance() {
-		if ( null === self::$instance ) {
+	public static function get_instance(): Core {
+		if ( ! isset( self::$instance ) ) {
 			throw new \BadMethodCallException( __METHOD__ . ' called without prior plugin initialization.' );
 		}
 
@@ -170,7 +172,7 @@ class Core {
 	 *
 	 * @return string
 	 */
-	public function get_version() {
+	public function get_version(): string {
 		return $this->settings->get_version();
 	}
 
@@ -185,7 +187,7 @@ class Core {
 	 *
 	 * @phpstan-return SettingsFields
 	 */
-	public function get_settings( $force = false ) {
+	public function get_settings( bool $force = false ): array {
 		return $this->settings->get_all_settings( $force );
 	}
 
@@ -196,7 +198,7 @@ class Core {
 	 *
 	 * @return bool
 	 */
-	public function comment_author_allows_gravatar_use( $email_or_hash ) {
+	public function comment_author_allows_gravatar_use( string $email_or_hash ): bool {
 		return $this->comment_author_fields->allows_gravatar_use( $email_or_hash );
 	}
 
@@ -207,7 +209,7 @@ class Core {
 	 *
 	 * @return bool
 	 */
-	public function comment_author_has_gravatar_policy( $email_or_hash ) {
+	public function comment_author_has_gravatar_policy( string $email_or_hash ): bool {
 		return $this->comment_author_fields->has_gravatar_policy( $email_or_hash );
 	}
 
@@ -218,7 +220,7 @@ class Core {
 	 *
 	 * @return int                   The database key for the given email address (or 0).
 	 */
-	public function get_comment_author_key( $email_or_hash ) {
+	public function get_comment_author_key( string $email_or_hash ): int {
 		return $this->comment_author_fields->get_key( $email_or_hash );
 	}
 
@@ -232,7 +234,7 @@ class Core {
 	 *
 	 * @return string|false The hashed email, or `false` on failure.
 	 */
-	public function get_user_hash( $user_id ) {
+	public function get_user_hash( int $user_id ) {
 		return $this->user_fields->get_hash( $user_id );
 	}
 
@@ -243,20 +245,22 @@ class Core {
 	 *
 	 * @return string
 	 */
-	public function get_comment_author_email( $hash ) {
+	public function get_comment_author_email( string $hash ): string {
 		return $this->comment_author_fields->get_email( $hash );
 	}
 
 	/**
 	 * Ensures that the comment author gravatar policy is updated.
 	 *
+	 * @since  3.0.0 The type of parameter `$use_gravatar` has been change to `bool`.
+	 *
 	 * @param  string $email        The comment author's mail address.
 	 * @param  int    $comment_id   The comment ID.
-	 * @param  int    $use_gravatar 1 if Gravatar.com is enabled, 0 otherwise.
+	 * @param  bool   $use_gravatar Whether Gravatar.com is enabled.
 	 *
 	 * @return void
 	 */
-	public function update_comment_author_gravatar_use( $email, $comment_id, $use_gravatar ) {
+	public function update_comment_author_gravatar_use( string $email, int $comment_id, bool $use_gravatar ): void {
 		$this->comment_author_fields->update_gravatar_use( $email, $comment_id, $use_gravatar );
 	}
 
@@ -271,7 +275,7 @@ class Core {
 	 *
 	 * @return void
 	 */
-	public function update_comment_author_hash( $id, $email ) {
+	public function update_comment_author_hash( ?int $id, string $email ): void {
 		if ( ! empty( $id ) ) {
 			\_deprecated_argument( __FUNCTION__, '2.4.0', 'Please pass null to prevent this warning.' );
 		}
@@ -288,7 +292,7 @@ class Core {
 	 *
 	 * @return string
 	 */
-	public function get_hash( $email ) {
+	public function get_hash( string $email ): string {
 		return $this->hasher->get_hash( $email );
 	}
 
@@ -301,7 +305,7 @@ class Core {
 	 *
 	 * @return \WP_User|null
 	 */
-	public function get_user_by_hash( $hash ) {
+	public function get_user_by_hash( string $hash ): ?\WP_User {
 		return $this->user_fields->get_user_by_hash( $hash );
 	}
 
@@ -321,7 +325,7 @@ class Core {
 	 *
 	 * @phpstan-return AvatarDefinition|array{}
 	 */
-	public function get_user_avatar( $user_id ) {
+	public function get_user_avatar( int $user_id ): array {
 		return $this->user_fields->get_local_avatar( $user_id );
 	}
 
@@ -341,7 +345,7 @@ class Core {
 	 * @throws \RuntimeException         A `RuntimeException` is thrown if the sideloading
 	 *                                   fails for some reason.
 	 */
-	public function set_user_avatar( $user_id, $image ) {
+	public function set_user_avatar( int $user_id, string $image ): void {
 		$this->user_fields->set_local_avatar( $user_id, $image );
 	}
 
@@ -354,7 +358,7 @@ class Core {
 	 *
 	 * @return bool
 	 */
-	public function user_allows_gravatar_use( $user_id ) {
+	public function user_allows_gravatar_use( int $user_id ): bool {
 		return $this->user_fields->allows_gravatar_use( $user_id );
 	}
 
@@ -367,7 +371,7 @@ class Core {
 	 *
 	 * @return bool
 	 */
-	public function user_has_gravatar_policy( $user_id ) {
+	public function user_has_gravatar_policy( int $user_id ): bool {
 		return $this->user_fields->has_gravatar_policy( $user_id );
 	}
 
@@ -381,7 +385,7 @@ class Core {
 	 *
 	 * @return void
 	 */
-	public function update_user_gravatar_use( $user_id, $use_gravatar ) {
+	public function update_user_gravatar_use( int $user_id, bool $use_gravatar ): void {
 		$this->user_fields->update_gravatar_use( $user_id, $use_gravatar );
 	}
 
@@ -394,7 +398,7 @@ class Core {
 	 *
 	 * @return bool
 	 */
-	public function user_allows_anonymous_commenting( $user_id ) {
+	public function user_allows_anonymous_commenting( int $user_id ): bool {
 		return $this->user_fields->allows_anonymous_commenting( $user_id );
 	}
 
@@ -408,7 +412,7 @@ class Core {
 	 *
 	 * @return void
 	 */
-	public function update_user_anonymous_commenting( $user_id, $anonymous ) {
+	public function update_user_anonymous_commenting( int $user_id, bool $anonymous ): void {
 		$this->user_fields->update_anonymous_commenting( $user_id, $anonymous );
 	}
 
@@ -430,7 +434,7 @@ class Core {
 	 *
 	 * @phpstan-return AvatarDefinition|array{}
 	 */
-	public function get_custom_default_avatar() {
+	public function get_custom_default_avatar(): array {
 		return $this->default_avatars->get_custom_default_avatar();
 	}
 
@@ -458,7 +462,7 @@ class Core {
 	 * @throws File_Deletion_Exception   An exception is thrown if the previously
 	 *                                   set image could not be deleted.
 	 */
-	public function set_custom_default_avatar( $image_url ) {
+	public function set_custom_default_avatar( string $image_url ): void {
 		$this->default_avatars->set_custom_default_avatar( $image_url );
 	}
 }

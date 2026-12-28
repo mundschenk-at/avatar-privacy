@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2024 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  * Copyright 2012-2013 Johannes Freudendahl.
  *
  * This program is free software; you can redistribute it and/or
@@ -184,7 +184,7 @@ class Setup implements Component {
 	 *
 	 * @return void
 	 */
-	public function run() {
+	public function run(): void {
 		// Register deactivation hook. Activation is handled by the update check instead.
 		\register_deactivation_hook( \AVATAR_PRIVACY_PLUGIN_FILE, [ $this, 'deactivate' ] );
 
@@ -200,7 +200,7 @@ class Setup implements Component {
 	 *
 	 * @return void
 	 */
-	public function update_check() {
+	public function update_check(): void {
 		// Force reading the settings from the DB, but do not cache the result.
 		$current_settings = $this->settings->get_all_settings( true );
 
@@ -273,7 +273,7 @@ class Setup implements Component {
 	 * @phpstan-param ObsoleteSettingsFields $settings
 	 * @phpstan-return mixed[]
 	 */
-	protected function update_settings( $previous_version, array $settings ) {
+	protected function update_settings( string $previous_version, array $settings ): array {
 		// Upgrade from version 0.4 or lower.
 		if ( \version_compare( $previous_version, '0.5', '<' ) ) {
 			// Drop old settings.
@@ -294,7 +294,7 @@ class Setup implements Component {
 	 *
 	 * @return void
 	 */
-	protected function update_plugin_data( $previous_version ) {
+	protected function update_plugin_data( string $previous_version ): void {
 		// Upgrade from version 0.4 or lower.
 		if ( \version_compare( $previous_version, '0.5', '<' ) ) {
 			$this->maybe_update_user_hashes();
@@ -325,7 +325,7 @@ class Setup implements Component {
 	 *
 	 * @return void
 	 */
-	public function deactivate( $network_wide ) {
+	public function deactivate( bool $network_wide ): void {
 		if ( ! $network_wide ) {
 			// We've only been activated on this site, all good.
 			$this->deactivate_plugin();
@@ -350,7 +350,7 @@ class Setup implements Component {
 	 *
 	 * @return void
 	 */
-	public function flush_rewrite_rules_soon() {
+	public function flush_rewrite_rules_soon(): void {
 		// Deleting the option forces a rebuild in the proper context on the next load.
 		$this->options->delete( 'rewrite_rules', true );
 	}
@@ -369,7 +369,7 @@ class Setup implements Component {
 	 *
 	 * @return void
 	 */
-	public function prefix_usermeta_keys() {
+	public function prefix_usermeta_keys(): void {
 		global $wpdb;
 
 		// Get all users with the `use_gravatar` meta key.
@@ -397,7 +397,7 @@ class Setup implements Component {
 	 *
 	 * @return void
 	 */
-	public function deactivate_plugin() {
+	public function deactivate_plugin(): void {
 		// Disable cron jobs.
 		\wp_unschedule_hook( Image_Proxy::CRON_JOB_ACTION );
 
@@ -415,7 +415,7 @@ class Setup implements Component {
 	 *
 	 * @return void
 	 */
-	protected function upgrade_old_avatar_defaults() {
+	protected function upgrade_old_avatar_defaults(): void {
 		$obsolete_avatar_defaults = self::OBSOLETE_AVATAR_DEFAULTS;
 		$old_default              = $this->options->get( 'avatar_default', 'mystery', true );
 
@@ -431,7 +431,7 @@ class Setup implements Component {
 	 *
 	 * @return void
 	 */
-	protected function maybe_update_user_hashes() {
+	protected function maybe_update_user_hashes(): void {
 		$args = [
 			'meta_key'     => User_Fields::EMAIL_HASH_META_KEY, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
 			'meta_compare' => 'NOT EXISTS',
@@ -452,7 +452,7 @@ class Setup implements Component {
 	 *
 	 * @return int          The number of upgraded rows.
 	 */
-	protected function maybe_add_email_hashes() {
+	protected function maybe_add_email_hashes(): int {
 		global $wpdb;
 
 		// Add hashes when they are missing.

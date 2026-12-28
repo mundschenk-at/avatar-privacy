@@ -94,16 +94,18 @@ abstract class PNG_Parts_Generator extends Parts_Generator {
 	 *
 	 * @param string           $parts_dir        The directory containing our image parts.
 	 * @param string[]         $part_types       The valid part types for this generator.
-	 * @param int<1,max>       $size             The width and height of the generated image (in pixels).
+	 * @param int              $size             The width and height of the generated image (in pixels).
 	 * @param Images\Editor    $editor           The image editing handler.
 	 * @param Images\PNG       $png              The PNG image helper.
 	 * @param Number_Generator $number_generator A pseudo-random number generator.
 	 * @param Site_Transients  $site_transients  The site transients handler.
+	 *
+	 * @phpstan-param int<1,max> $size
 	 */
 	public function __construct(
-		$parts_dir,
+		string $parts_dir,
 		array $part_types,
-		$size,
+		int $size,
 		Images\Editor $editor,
 		Images\PNG $png,
 		Number_Generator $number_generator,
@@ -129,7 +131,7 @@ abstract class PNG_Parts_Generator extends Parts_Generator {
 	 * @phpstan-param RandomizedParts     $parts
 	 * @phpstan-param AdditionalArguments $args
 	 */
-	protected function get_avatar( $size, array $parts, array $args ) {
+	protected function get_avatar( int $size, array $parts, array $args ): string {
 		// Build the avatar image in its native size.
 		$avatar = $this->render_avatar( $parts, $args );
 
@@ -151,7 +153,7 @@ abstract class PNG_Parts_Generator extends Parts_Generator {
 	 * @phpstan-param RandomizedParts     $parts
 	 * @phpstan-param AdditionalArguments $args
 	 */
-	abstract protected function render_avatar( array $parts, array $args );
+	abstract protected function render_avatar( array $parts, array $args ): GdImage;
 
 	/**
 	 * Resizes the image and returns the raw data.
@@ -164,7 +166,7 @@ abstract class PNG_Parts_Generator extends Parts_Generator {
 	 *
 	 * @return string         The image data (or the empty string on error).
 	 */
-	protected function get_resized_image_data( GdImage $image, $size ) {
+	protected function get_resized_image_data( GdImage $image, int $size ): string {
 		return $this->editor->get_resized_image_data(
 			$this->editor->create_from_object( $image ), $size, $size, 'image/png'
 		);
@@ -180,7 +182,7 @@ abstract class PNG_Parts_Generator extends Parts_Generator {
 	 * @phpstan-param  PartsTemplate $parts
 	 * @phpstan-return AllPossibleParts
 	 */
-	protected function read_parts_from_filesystem( array $parts ) {
+	protected function read_parts_from_filesystem( array $parts ): array {
 		// Iterate over the files in the parts directory.
 		$dir = new \FilesystemIterator(
 			$this->parts_dir,
@@ -213,7 +215,7 @@ abstract class PNG_Parts_Generator extends Parts_Generator {
 	 * @phpstan-param  AllPossibleParts $parts
 	 * @phpstan-return AllPossibleParts
 	 */
-	protected function sort_parts( array $parts ) {
+	protected function sort_parts( array $parts ): array {
 		foreach ( $parts as $key => $value ) {
 			\sort( $parts[ $key ], \SORT_NATURAL );
 		}
@@ -235,7 +237,7 @@ abstract class PNG_Parts_Generator extends Parts_Generator {
 	 *
 	 * @throws \RuntimeException The image could not be copied.
 	 */
-	protected function create_image( $type ) {
+	protected function create_image( string $type ): GdImage {
 		return $this->png->create( $type, $this->size, $this->size );
 	}
 
@@ -247,7 +249,7 @@ abstract class PNG_Parts_Generator extends Parts_Generator {
 	 * @since  2.5.0 Parameters $base and $image can now also be GdImage instances.
 	 * @since  2.5.0 Parameters $base and $image can now only be GdImage instances.
 	 *
-	 * @param  GdImage        $base  The avatar image resource.
+	 * @param  GdImage        $base  The avatar image.
 	 * @param  string|GdImage $image The image to be copied onto the base. Can be
 	 *                               either the name of the image file relative to
 	 *                               the parts directory, or an existing GdImage.
@@ -256,7 +258,7 @@ abstract class PNG_Parts_Generator extends Parts_Generator {
 	 *
 	 * @throws \RuntimeException The image could not be copied.
 	 */
-	protected function combine_images( GdImage $base, $image ) {
+	protected function combine_images( GdImage $base, $image ): void {
 		// Load image if we are given a filename.
 		if ( \is_string( $image ) ) {
 			$image = $this->png->create_from_file( "{$this->parts_dir}/{$image}" );
@@ -290,7 +292,7 @@ abstract class PNG_Parts_Generator extends Parts_Generator {
 	 *
 	 * @phpstan-return array<string, array{ 0: BoundsTuple, 1: BoundsTuple }>
 	 */
-	protected function get_parts_dimensions() {
+	protected function get_parts_dimensions(): array {
 		/**
 		 * An array of boundary coordinates indexed by filename.
 		 *
@@ -336,7 +338,7 @@ abstract class PNG_Parts_Generator extends Parts_Generator {
 	 *
 	 * @phpstan-return array{ 0: BoundsTuple, 1: BoundsTuple }
 	 */
-	protected function get_image_bounds( GdImage $im ) {
+	protected function get_image_bounds( GdImage $im ): array {
 		$imgw    = \imageSX( $im ); // @phpstan-ignore argument.type
 		$imgh    = \imageSY( $im ); // @phpstan-ignore argument.type
 		$xbounds = [ 999999, 0 ];
@@ -371,7 +373,7 @@ abstract class PNG_Parts_Generator extends Parts_Generator {
 	 *
 	 * @return string
 	 */
-	protected function get_parts_dimensions_as_text() {
+	protected function get_parts_dimensions_as_text(): string {
 		$result = '';
 
 		foreach ( $this->get_parts_dimensions() as $part => $bounds ) {

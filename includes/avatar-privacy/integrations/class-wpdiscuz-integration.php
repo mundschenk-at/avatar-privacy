@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2019-2023 Peter Putzer.
+ * Copyright 2019-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -80,7 +80,7 @@ class WPDiscuz_Integration implements Plugin_Integration {
 	 *
 	 * @return bool
 	 */
-	public function check() {
+	public function check(): bool {
 		return \function_exists( 'wpDiscuz' );
 	}
 
@@ -89,7 +89,7 @@ class WPDiscuz_Integration implements Plugin_Integration {
 	 *
 	 * @return void
 	 */
-	public function run() {
+	public function run(): void {
 		\add_action( 'init', [ $this, 'init' ] );
 	}
 
@@ -98,7 +98,7 @@ class WPDiscuz_Integration implements Plugin_Integration {
 	 *
 	 * @return void
 	 */
-	public function init() {
+	public function init(): void {
 		if ( ! \is_user_logged_in() ) {
 			if ( ! \is_admin() ) {
 				\add_action( 'wpdiscuz_submit_button_before', [ $this, 'print_gravatar_checkbox' ] );
@@ -116,7 +116,7 @@ class WPDiscuz_Integration implements Plugin_Integration {
 	 *
 	 * @return void
 	 */
-	public function print_gravatar_checkbox() {
+	public function print_gravatar_checkbox(): void {
 		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- echoing a partial.
 		echo $this->comments->get_gravatar_checkbox_markup( 'public/partials/wpdiscuz/use-gravatar.php' );
 	}
@@ -126,7 +126,7 @@ class WPDiscuz_Integration implements Plugin_Integration {
 	 *
 	 * @return void
 	 */
-	public function enqeue_styles_and_scripts() {
+	public function enqeue_styles_and_scripts(): void {
 		// Register script.
 		$this->dependencies->register_script( 'avatar-privacy-wpdiscuz-use-gravatar', 'public/js/wpdiscuz/use-gravatar.js', [ 'jquery' ], false, true );
 
@@ -148,7 +148,7 @@ class WPDiscuz_Integration implements Plugin_Integration {
 	 *
 	 * @return void
 	 */
-	public function set_comment_cookies( \WP_Comment $comment ) {
+	public function set_comment_cookies( \WP_Comment $comment ): void {
 		$user           = \wp_get_current_user();
 		$cookie_consent = $this->filter_bool( \INPUT_POST, $this->cookie_consent_name );
 
@@ -162,7 +162,7 @@ class WPDiscuz_Integration implements Plugin_Integration {
 	 *
 	 * @return void
 	 */
-	public function store_cookie_consent_checkbox( Form $form ) {
+	public function store_cookie_consent_checkbox( Form $form ): void {
 		$form->initFormFields();
 
 		foreach ( $form->getFormCustomFields() as $field_name => $field ) {
@@ -185,7 +185,7 @@ class WPDiscuz_Integration implements Plugin_Integration {
 	 *
 	 * @phpstan-param \INPUT_GET|\INPUT_POST|\INPUT_COOKIE|\INPUT_SERVER|\INPUT_ENV $type
 	 */
-	protected function filter_bool( $type, $variable_name ) {
+	protected function filter_bool( int $type, string $variable_name ): bool {
 		return true === \filter_input( $type, $variable_name, \FILTER_VALIDATE_BOOLEAN ); // @codeCoverageIgnore
 	}
 }

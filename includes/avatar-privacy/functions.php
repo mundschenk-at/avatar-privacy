@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2020 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -39,7 +39,7 @@ use Avatar_Privacy\Components\Comments;
  *
  * @return string The HTML code for the checkbox or an empty string.
  */
-function get_gravatar_checkbox() {
+function get_gravatar_checkbox(): string {
 	// The checkbox is meaningless for logged-in users.
 	return \is_user_logged_in() ? '' : Comments::get_gravatar_checkbox();
 }
@@ -54,6 +54,6 @@ function get_gravatar_checkbox() {
  *
  * @return void
  */
-function gravatar_checkbox() {
+function gravatar_checkbox(): void {
 	echo get_gravatar_checkbox(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Output is already escaped.
 }

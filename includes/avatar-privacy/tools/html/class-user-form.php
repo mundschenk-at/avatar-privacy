@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2019-2024 Peter Putzer.
+ * Copyright 2019-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -188,7 +188,7 @@ class User_Form {
 	 *
 	 * @phpstan-param AdditionArguments $args
 	 */
-	public function use_gravatar_checkbox( $user_id, array $args = [] ) {
+	public function use_gravatar_checkbox( int $user_id, array $args = [] ): void {
 		$this->checkbox( $this->registered_user->allows_gravatar_use( $user_id ), "{$this->use_gravatar['nonce']}{$user_id}", $this->use_gravatar['action'], $this->use_gravatar['field'], $this->use_gravatar['partial'], $args );
 	}
 
@@ -206,7 +206,7 @@ class User_Form {
 	 *
 	 * @phpstan-param AdditionArguments $args
 	 */
-	public function get_use_gravatar_checkbox( $user_id, array $args = [] ) {
+	public function get_use_gravatar_checkbox( int $user_id, array $args = [] ): string {
 		\ob_start();
 		$this->use_gravatar_checkbox( $user_id, $args );
 		return (string) \ob_get_clean();
@@ -226,7 +226,7 @@ class User_Form {
 	 *
 	 * @phpstan-param AdditionArguments $args
 	 */
-	public function allow_anonymous_checkbox( $user_id, array $args = [] ) {
+	public function allow_anonymous_checkbox( int $user_id, array $args = [] ): void {
 		$this->checkbox( $this->registered_user->allows_anonymous_commenting( $user_id ), "{$this->allow_anonymous['nonce']}{$user_id}", $this->allow_anonymous['action'], $this->allow_anonymous['field'], $this->allow_anonymous['partial'], $args );
 	}
 
@@ -244,7 +244,7 @@ class User_Form {
 	 *
 	 * @phpstan-param AdditionArguments $args
 	 */
-	public function get_allow_anonymous_checkbox( $user_id, array $args = [] ) {
+	public function get_allow_anonymous_checkbox( int $user_id, array $args = [] ): string {
 		\ob_start();
 		$this->allow_anonymous_checkbox( $user_id, $args );
 		return (string) \ob_get_clean();
@@ -265,7 +265,7 @@ class User_Form {
 	 *
 	 * @phpstan-param AdditionArguments $args
 	 */
-	public function avatar_uploader( $user_id, array $args = [] ) {
+	public function avatar_uploader( int $user_id, array $args = [] ): void {
 		// Merge default arguments.
 		$args = \wp_parse_args( $args, [
 			'avatar_size'       => 96,
@@ -316,7 +316,7 @@ class User_Form {
 	 *
 	 * @phpstan-param AdditionArguments $args
 	 */
-	public function get_avatar_uploader( $user_id, array $args = [] ) {
+	public function get_avatar_uploader( int $user_id, array $args = [] ): string {
 		\ob_start();
 		$this->avatar_uploader( $user_id, $args );
 		return (string) \ob_get_clean();
@@ -344,7 +344,7 @@ class User_Form {
 	 *
 	 * @phpstan-param AdditionArguments $args
 	 */
-	protected function checkbox( $value, $nonce, $action, $field_name, $partial, array $args = [] ) {
+	protected function checkbox( bool $value, string $nonce, string $action, string $field_name, string $partial, array $args = [] ): void {
 		// Merge default arguments.
 		$args = \wp_parse_args( $args, [
 			'show_descriptions' => true,
@@ -375,7 +375,7 @@ class User_Form {
 	 * @throws Invalid_Nonce_Exception An exception is thrown when the nonce cannot
 	 *                                 be verified.
 	 */
-	public function save_use_gravatar_checkbox( $user_id ) {
+	public function save_use_gravatar_checkbox( int $user_id ): void {
 		try {
 			$this->registered_user->update_gravatar_use( $user_id, $this->get_submitted_checkbox_value( "{$this->use_gravatar['nonce']}{$user_id}", $this->use_gravatar['action'], $this->use_gravatar['field'] ) );
 		} catch ( Form_Field_Not_Found_Exception $e ) {
@@ -395,7 +395,7 @@ class User_Form {
 	 * @throws Invalid_Nonce_Exception An exception is thrown when the nonce cannot
 	 *                                 be verified.
 	 */
-	public function save_allow_anonymous_checkbox( $user_id ) {
+	public function save_allow_anonymous_checkbox( int $user_id ): void {
 		try {
 			$this->registered_user->update_anonymous_commenting( $user_id, $this->get_submitted_checkbox_value( "{$this->allow_anonymous['nonce']}{$user_id}", $this->allow_anonymous['action'], $this->allow_anonymous['field'] ) );
 		} catch ( Form_Field_Not_Found_Exception $e ) {
@@ -423,7 +423,7 @@ class User_Form {
 	 * @throws Invalid_Nonce_Exception        An exception is thrown when the nonce
 	 *                                        cannot be verified.
 	 */
-	protected function get_submitted_checkbox_value( $nonce, $action, $field_name ) {
+	protected function get_submitted_checkbox_value( string $nonce, string $action, string $field_name ): bool {
 		if ( ! isset( $_POST[ $nonce ] ) && ! isset( $_POST[ $field_name ] ) ) {
 			throw new Form_Field_Not_Found_Exception( \esc_html( "Form field '{$field_name}' not found." ) );
 		}
@@ -443,7 +443,7 @@ class User_Form {
 	 *
 	 * @return void
 	 */
-	public function save_uploaded_user_avatar( $user_id ) {
+	public function save_uploaded_user_avatar( int $user_id ): void {
 		$this->upload->save_uploaded_user_avatar( $user_id, $this->user_avatar['nonce'], $this->user_avatar['action'], $this->user_avatar['field'], $this->user_avatar['erase'] );
 	}
 
@@ -465,7 +465,7 @@ class User_Form {
 	 * @throws Invalid_Nonce_Exception An exception is thrown when a nonce
 	 *                                 cannot be verified.
 	 */
-	public function save( $user_id ) {
+	public function save( int $user_id ): void {
 		if ( ! \current_user_can( 'edit_user', $user_id ) ) {
 			return;
 		}
@@ -489,7 +489,7 @@ class User_Form {
 	 * @throws Invalid_Nonce_Exception An exception is thrown when a nonce
 	 *                                 cannot be verified.
 	 */
-	public function process_form_submission() {
+	public function process_form_submission(): void {
 		// Check that user is logged in.
 		$user_id = \get_current_user_id();
 		if ( empty( $user_id ) ) {
@@ -506,7 +506,7 @@ class User_Form {
 	 *
 	 * @return void
 	 */
-	public function register_form_submission() {
+	public function register_form_submission(): void {
 		if ( ! \has_action( 'init', [ $this, 'process_form_submission' ] ) ) {
 			\add_action( 'init', [ $this, 'process_form_submission' ] );
 		}
@@ -527,7 +527,7 @@ class User_Form {
 	 *
 	 * @phpstan-param PartialArguments $args
 	 */
-	public function print_form( $partial, $user_id, array $args = [] ) {
+	public function print_form( string $partial, int $user_id, array $args = [] ): void {
 		$this->template->print_partial( $partial, $this->get_partial_arguments( $user_id, $args ) );
 	}
 
@@ -546,7 +546,7 @@ class User_Form {
 	 *
 	 * @phpstan-param PartialArguments $args
 	 */
-	public function get_form( $partial, $user_id, array $args = [] ) {
+	public function get_form( string $partial, int $user_id, array $args = [] ): string {
 		return $this->template->get_partial( $partial, $this->get_partial_arguments( $user_id, $args ) );
 	}
 
@@ -565,7 +565,7 @@ class User_Form {
 	 * @phpstan-param  PartialArguments $args
 	 * @phpstan-return PartialArguments
 	 */
-	protected function get_partial_arguments( $user_id, array $args ) {
+	protected function get_partial_arguments( int $user_id, array $args ): array {
 		$args['form']    = $this;
 		$args['user_id'] = $user_id;
 

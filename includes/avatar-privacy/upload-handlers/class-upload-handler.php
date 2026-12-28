@@ -94,7 +94,7 @@ abstract class Upload_Handler {
 	 *                                  should be a global upload directory on
 	 *                                  multisite. Default false.
 	 */
-	public function __construct( $upload_dir, Image_File $image_file, $global_upload = false ) {
+	public function __construct( string $upload_dir, Image_File $image_file, bool $global_upload = false ) {
 		$this->upload_dir    = $upload_dir;
 		$this->image_file    = $image_file;
 		$this->global_upload = $global_upload;
@@ -111,7 +111,7 @@ abstract class Upload_Handler {
 	 *
 	 * @return string
 	 */
-	public function get_unique_filename( $directory, $filename, $extension ) {
+	public function get_unique_filename( string $directory, string $filename, string $extension ): string {
 		$number   = 1;
 		$basename = \basename( $filename, $extension );
 		$filename = $basename;
@@ -145,7 +145,7 @@ abstract class Upload_Handler {
 	 *
 	 * @phpstan-param UploadArgs $args
 	 */
-	protected function maybe_save_data( array $args ) {
+	protected function maybe_save_data( array $args ): void {
 		// Check arguments.
 		if ( empty( $args['nonce'] ) || empty( $args['action'] ) || empty( $args['upload_field'] ) || empty( $args['erase_field'] ) ) {
 			\_doing_it_wrong( __METHOD__, 'Required arguments missing', 'Avatar Privacy 2.4.0' );
@@ -193,7 +193,7 @@ abstract class Upload_Handler {
 	 * @phpstan-param  UploadArgs $args
 	 * @phpstan-return FileSlice|array{}
 	 */
-	abstract protected function get_file_slice( array $files, array $args );
+	abstract protected function get_file_slice( array $files, array $args ): array;
 
 	/**
 	 * Handles upload errors and prints appropriate notices.
@@ -208,7 +208,7 @@ abstract class Upload_Handler {
 	 * @phpstan-param HandleUploadSuccess|HandleUploadError $upload_result
 	 * @phpstan-param UploadArgs                            $args
 	 */
-	abstract protected function handle_upload_errors( array $upload_result, array $args );
+	abstract protected function handle_upload_errors( array $upload_result, array $args ): void;
 
 	/**
 	 * Stores metadata about the uploaded file.
@@ -223,7 +223,7 @@ abstract class Upload_Handler {
 	 * @phpstan-param HandleUploadSuccess|HandleUploadError $upload_result
 	 * @phpstan-param UploadArgs                            $args
 	 */
-	abstract protected function store_file_data( array $upload_result, array $args );
+	abstract protected function store_file_data( array $upload_result, array $args ): void;
 
 	/**
 	 * Deletes a previously uploaded file and its metadata.
@@ -236,7 +236,7 @@ abstract class Upload_Handler {
 	 *
 	 * @phpstan-param UploadArgs $args
 	 */
-	abstract protected function delete_file_data( array $args );
+	abstract protected function delete_file_data( array $args ): void;
 
 	/**
 	 * Retrieves the filename to use.
@@ -250,7 +250,7 @@ abstract class Upload_Handler {
 	 *
 	 * @phpstan-param UploadArgs $args
 	 */
-	protected function get_filename( $filename, array $args ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- Argument is used in subclasses.
+	protected function get_filename( string $filename, array $args ): string { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- Argument is used in subclasses.
 		return $filename;
 	}
 
@@ -268,7 +268,7 @@ abstract class Upload_Handler {
 	 * @phpstan-param  UploadArgs $args
 	 * @phpstan-return HandleUploadSuccess|HandleUploadError
 	 */
-	protected function upload( array $file, $args ) {
+	protected function upload( array $file, array $args ): array {
 		// Prepare arguments.
 		$overrides = [
 			'global_upload' => $this->global_upload,
@@ -307,7 +307,7 @@ abstract class Upload_Handler {
 	 * @phpstan-param  FileSlice|FileSliceMulti $files_slice
 	 * @phpstan-return array<FileSlice>
 	 */
-	protected function normalize_files_array( array $files_slice ) {
+	protected function normalize_files_array( array $files_slice ): array {
 		if ( ! \is_array( $files_slice['name'] ) ) {
 			return [ $files_slice ];
 		}

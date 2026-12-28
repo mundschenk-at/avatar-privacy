@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2024 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  * Copyright 2007-2014 Scott Sherrill-Mix.
  *
  * This program is free software; you can redistribute it and/or
@@ -293,7 +293,7 @@ class Monster_ID extends PNG_Parts_Generator {
 	 * @phpstan-param  RandomizedParts $parts
 	 * @phpstan-return AdditionalArguments
 	 */
-	protected function get_additional_arguments( $seed, $size, array $parts ) {
+	protected function get_additional_arguments( string $seed, int $size, array $parts ): array {
 		return [
 			self::COLOR_HUE        => $this->get_hue(),
 			self::COLOR_SATURATION => $this->get_saturation( 25, 100 ),
@@ -304,16 +304,17 @@ class Monster_ID extends PNG_Parts_Generator {
 	 * Renders the avatar from its parts, using any of the given additional arguments.
 	 *
 	 * @since  2.5.0 Returns a resource or GdImage instance, depending on the PHP version.
+	 * @since  3.0.0 Always returns a GdImage instance.
 	 *
 	 * @param  array $parts The (randomized) avatar parts.
 	 * @param  array $args  Any additional arguments defined by the subclass.
 	 *
-	 * @return resource|GdImage
+	 * @return GdImage
 	 *
 	 * @phpstan-param RandomizedParts     $parts
 	 * @phpstan-param AdditionalArguments $args
 	 */
-	protected function render_avatar( array $parts, array $args ) {
+	protected function render_avatar( array $parts, array $args ): GdImage {
 		// Create background.
 		$monster = $this->png->create_from_file( "{$this->parts_dir}/back.png" );
 
@@ -359,22 +360,23 @@ class Monster_ID extends PNG_Parts_Generator {
 	 *               or GdImage instance, depending on the PHP version.
 	 * @since  2.7.0 Default values removed and PHPStan annotation added.
 	 *               Parameter $part renamed to $file.
+	 * @since  3.0.0 Parameter $image can only be a GdImage. Always returns a GdImage instance.
 	 *
-	 * @param  resource|GdImage $image      The image.
-	 * @param  int              $hue        The hue (0-360).
-	 * @param  int              $saturation The saturation (0-100).
-	 * @param  string           $file       The image filename.
+	 * @param  GdImage $image      The image.
+	 * @param  int     $hue        The hue (0-360).
+	 * @param  int     $saturation The saturation (0-100).
+	 * @param  string  $file       The image filename.
 	 *
-	 * @return resource|GdImage             The image, for chaining.
+	 * @return GdImage             The image, for chaining.
 	 *
 	 * @phpstan-param Hue        $hue
 	 * @phpstan-param Saturation $saturation
 	 */
-	protected function colorize_image( $image, $hue, $saturation, $file ) {
+	protected function colorize_image( GdImage $image, int $hue, int $saturation, string $file ): GdImage {
 		// Ensure non-negative hue.
 		$hue = $this->color->normalize_hue( $hue );
 
-		\imageAlphaBlending( $image, false ); // @phpstan-ignore argument.type
+		\imageAlphaBlending( $image, false );
 		if ( isset( self::PART_OPTIMIZATION[ $file ] ) ) {
 			$xmin = self::PART_OPTIMIZATION[ $file ][0][0];
 			$xmax = self::PART_OPTIMIZATION[ $file ][0][1];
@@ -382,14 +384,14 @@ class Monster_ID extends PNG_Parts_Generator {
 			$ymax = self::PART_OPTIMIZATION[ $file ][1][1];
 		} else {
 			$xmin = 0;
-			$xmax = \imageSX( $image ) - 1; // @phpstan-ignore argument.type
+			$xmax = \imageSX( $image ) - 1;
 			$ymin = 0;
-			$ymax = \imageSY( $image ) - 1; // @phpstan-ignore argument.type
+			$ymax = \imageSY( $image ) - 1;
 		}
 
 		for ( $i = $xmin; $i <= $xmax; $i++ ) {
 			for ( $j = $ymin; $j <= $ymax; $j++ ) {
-				$rgb       = \imageColorAt( $image, $i, $j ); // @phpstan-ignore argument.type
+				$rgb       = \imageColorAt( $image, $i, $j );
 				$r         = ( $rgb >> 16 ) & 0xFF;
 				$g         = ( $rgb >> 8 ) & 0xFF;
 				$b         = $rgb & 0xFF;
@@ -400,14 +402,14 @@ class Monster_ID extends PNG_Parts_Generator {
 					list( $r, $g, $b ) = $this->color->hsl_to_rgb( $hue, $saturation, $lightness );
 
 					// Change color of pixel.
-					$color = \imageColorAllocateAlpha( $image, $r, $g, $b, $alpha ); // @phpstan-ignore argument.type
+					$color = \imageColorAllocateAlpha( $image, $r, $g, $b, $alpha );
 					if ( false !== $color ) {
-						\imageSetPixel( $image, $i, $j, $color ); // @phpstan-ignore argument.type
+						\imageSetPixel( $image, $i, $j, $color );
 					}
 				}
 			}
 		}
-		\imageAlphaBlending( $image, true ); // @phpstan-ignore argument.type
+		\imageAlphaBlending( $image, true );
 
 		return $image;
 	}
@@ -424,7 +426,7 @@ class Monster_ID extends PNG_Parts_Generator {
 	 * @phpstan-param  Hue $max
 	 * @phpstan-return Hue
 	 */
-	protected function get_hue( int $min = 0, int $max = Images\Color::MAX_DEGREE - 1 ) {
+	protected function get_hue( int $min = 0, int $max = Images\Color::MAX_DEGREE - 1 ): int {
 		assert( $min > - Images\Color::MAX_DEGREE && $max < Images\Color::MAX_DEGREE && $min < $max );
 
 		/**
@@ -447,7 +449,7 @@ class Monster_ID extends PNG_Parts_Generator {
 	 * @phpstan-param  Saturation $max
 	 * @phpstan-return Saturation
 	 */
-	protected function get_saturation( int $min = 0, int $max = Images\Color::MAX_PERCENT ) {
+	protected function get_saturation( int $min = 0, int $max = Images\Color::MAX_PERCENT ): int {
 		assert( $min >= 0 && $max <= Images\Color::MAX_PERCENT && $min < $max );
 
 		/**

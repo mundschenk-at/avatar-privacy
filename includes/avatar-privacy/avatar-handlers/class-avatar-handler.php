@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2023 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -56,7 +56,7 @@ interface Avatar_Handler {
 	 *
 	 * @phpstan-param AvatarArguments $args
 	 */
-	public function get_url( $url, $hash, $size, array $args );
+	public function get_url( string $url, string $hash, int $size, array $args ): string;
 
 	/**
 	 * Caches the image specified by the parameters.
@@ -69,7 +69,7 @@ interface Avatar_Handler {
 	 *
 	 * @return bool              Returns `true` if successful, `false` otherwise.
 	 */
-	public function cache_image( $type, $hash, $size, $subdir, $extension );
+	public function cache_image( string $type, string $hash, int $size, string $subdir, string $extension ): bool;
 
 	/**
 	 * Retrieves the name of the cache directory for avatars provided by this handler
@@ -80,5 +80,5 @@ interface Avatar_Handler {
 	 *
 	 * @return string
 	 */
-	public function get_type();
+	public function get_type(): string;
 }

@@ -283,7 +283,7 @@ class Privacy_Tools_Test extends TestCase {
 		$email = 'foo@bar.org';
 		$page  = 1;
 
-		$this->comment_author->shouldReceive( 'load' )->once()->with( $email )->andReturnFalse();
+		$this->comment_author->shouldReceive( 'load' )->once()->with( $email )->andReturnNull();
 
 		$result = $this->sut->export_comment_author_data( $email, $page );
 

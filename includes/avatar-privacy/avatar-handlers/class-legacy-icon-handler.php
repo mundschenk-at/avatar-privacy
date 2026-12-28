@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2020-2023 Peter Putzer.
+ * Copyright 2020-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -86,7 +86,7 @@ class Legacy_Icon_Handler implements Avatar_Handler {
 	 *
 	 * @phpstan-param AvatarArguments $args
 	 */
-	public function get_url( $url, $hash, $size, array $args ) {
+	public function get_url( string $url, string $hash, int $size, array $args ): string {
 		$defaults = [
 			'mimetype' => $this->get_target_mime_type( $url ),
 			'force'    => false,
@@ -118,7 +118,7 @@ class Legacy_Icon_Handler implements Avatar_Handler {
 	 * @return string      The target MIME type ('image/png' if the URL extension
 	 *                     is not one of our supported image formats).
 	 */
-	protected function get_target_mime_type( $url ) {
+	protected function get_target_mime_type( string $url ): string {
 		$mimetype  = Image_File::PNG_IMAGE;
 		$path      = \wp_parse_url( $url, \PHP_URL_PATH );
 		$extension = \pathinfo( \is_string( $path ) ? $path : '', \PATHINFO_EXTENSION );
@@ -138,7 +138,7 @@ class Legacy_Icon_Handler implements Avatar_Handler {
 	 *
 	 * @return string
 	 */
-	protected function get_sub_dir( $identity ) {
+	protected function get_sub_dir( string $identity ): string {
 		return \implode( '/', \str_split( \substr( $identity, 0, 2 ) ) );
 	}
 
@@ -153,7 +153,7 @@ class Legacy_Icon_Handler implements Avatar_Handler {
 	 *
 	 * @return bool              Returns `true` if successful, `false` otherwise.
 	 */
-	public function cache_image( $type, $hash, $size, $subdir, $extension ) {
+	public function cache_image( string $type, string $hash, int $size, string $subdir, string $extension ): bool {
 
 		// Lookup image URL.
 		$url = $this->remote_images->get_image_url( $hash );
@@ -179,7 +179,7 @@ class Legacy_Icon_Handler implements Avatar_Handler {
 	 *
 	 * @return string
 	 */
-	public function get_type() {
+	public function get_type(): string {
 		return 'legacy';
 	}
 }

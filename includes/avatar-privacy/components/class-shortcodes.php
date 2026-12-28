@@ -70,7 +70,7 @@ class Shortcodes implements Component {
 	 *
 	 * @return void
 	 */
-	public function run() {
+	public function run(): void {
 		// Initialize shortcodes after WordPress has loaded.
 		\add_action( 'init', [ $this, 'add_shortcodes' ] );
 
@@ -85,7 +85,7 @@ class Shortcodes implements Component {
 	 *
 	 * @return void
 	 */
-	public function add_shortcodes() {
+	public function add_shortcodes(): void {
 		// Add new media credit shortcode.
 		\add_shortcode( 'avatar-privacy-form', [ $this, 'render_frontend_form_shortcode' ] );
 	}
@@ -105,7 +105,7 @@ class Shortcodes implements Component {
 	 *
 	 * @return string             The HTML markup for the upload form.
 	 */
-	public function render_frontend_form_shortcode( $atts ) {
+	public function render_frontend_form_shortcode( array $atts ): string {
 		$user_id = \get_current_user_id();
 
 		// User not logged in.
@@ -137,7 +137,7 @@ class Shortcodes implements Component {
 	 * @phpstan-param FrontendFormAttributes $atts
 	 * @phpstan-return FrontendFormAttributes
 	 */
-	protected function sanitize_frontend_form_attributes( array $atts ) {
+	protected function sanitize_frontend_form_attributes( array $atts ): array {
 		// Merge default shortcode attributes.
 		$atts = \shortcode_atts( self::FRONTEND_FORM_ATTRIBUTES, $atts, 'avatar-privacy-form' );
 

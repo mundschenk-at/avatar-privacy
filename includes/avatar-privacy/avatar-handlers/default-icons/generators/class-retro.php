@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2023 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -125,7 +125,7 @@ class Retro implements Generator {
 	 *
 	 * @return string
 	 */
-	public function build( $seed, $size = 128 ) {
+	public function build( string $seed, int $size = 128 ): string {
 		// Initialize random number with seed.
 		$this->number_generator->seed( $seed );
 

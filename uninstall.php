@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2021 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -51,7 +51,7 @@ require_once __DIR__ . '/vendor/autoload.php';
  *
  * @return void
  */
-function uninstall_avatar_privacy() {
+function uninstall_avatar_privacy(): void {
 	/**
 	 * Create and start the uninstallation handler.
 	 *

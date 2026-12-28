@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2019-2024 Peter Putzer.
+ * Copyright 2019-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -84,7 +84,7 @@ class BuddyPress_Integration implements Plugin_Integration {
 	 *
 	 * @return bool
 	 */
-	public function check() {
+	public function check(): bool {
 		return \class_exists( \BuddyPress::class );
 	}
 
@@ -93,7 +93,7 @@ class BuddyPress_Integration implements Plugin_Integration {
 	 *
 	 * @return void
 	 */
-	public function run() {
+	public function run(): void {
 		// Integrate with BuddyPress's avatar handling.
 		\add_action( 'init', [ $this, 'integrate_with_buddypress_avatars' ] );
 	}
@@ -104,7 +104,7 @@ class BuddyPress_Integration implements Plugin_Integration {
 	 *
 	 * @return void
 	 */
-	public function integrate_with_buddypress_avatars() {
+	public function integrate_with_buddypress_avatars(): void {
 		if ( ! \function_exists( 'bp_get_version' ) ) {
 			return;
 		}
@@ -154,7 +154,7 @@ class BuddyPress_Integration implements Plugin_Integration {
 	 * @phpstan-param  AvatarDefinition|null $avatar
 	 * @phpstan-return AvatarDefinition|null
 	 */
-	public function enable_buddypress_user_avatars( ?array $avatar, $user_id ) {
+	public function enable_buddypress_user_avatars( ?array $avatar, int $user_id ): ?array {
 		// Prevent loops.
 		if ( \doing_filter( 'bp_core_default_avatar_user' ) ) {
 			return $avatar;
@@ -189,7 +189,7 @@ class BuddyPress_Integration implements Plugin_Integration {
 	 *
 	 * @phpstan-param BuddyPressAvatarParams $args
 	 */
-	public function invalidate_cache_after_avatar_upload( $item_id, $type, array $args ) {
+	public function invalidate_cache_after_avatar_upload( int $item_id, string $type, array $args ): void {
 		if ( ! empty( $args['object'] ) && 'user' === $args['object'] && ! empty( $item_id ) ) {
 			$this->user_fields->invalidate_local_avatar_cache( $item_id );
 		}
@@ -206,7 +206,7 @@ class BuddyPress_Integration implements Plugin_Integration {
 	 *
 	 * @phpstan-param BuddyPressAvatarParams $args
 	 */
-	public function invalidate_cache_after_avatar_deletion( array $args ) {
+	public function invalidate_cache_after_avatar_deletion( array $args ): void {
 		if ( ! empty( $args['item_id'] ) ) {
 			$this->invalidate_cache_after_avatar_upload( $args['item_id'], 'delete', $args );
 		}
@@ -225,7 +225,7 @@ class BuddyPress_Integration implements Plugin_Integration {
 	 *
 	 * @phpstan-param BuddyPressAvatarParams $params
 	 */
-	public function add_default_avatars_to_buddypress( $original_default, array $params ) {
+	public function add_default_avatars_to_buddypress( string $original_default, array $params ): string {
 		// Retrieve default avatar URL (Gravatar or local default avatar).
 		$args           = [
 			'rating' => $params['rating'],
@@ -246,7 +246,7 @@ class BuddyPress_Integration implements Plugin_Integration {
 	 *
 	 * @return bool
 	 */
-	public function has_buddypress_avatar( $retval, $user_id ) {
+	public function has_buddypress_avatar( bool $retval, int $user_id ): bool {
 		return ! empty( $this->get_buddypress_avatar( $user_id ) );
 	}
 
@@ -259,7 +259,7 @@ class BuddyPress_Integration implements Plugin_Integration {
 	 *
 	 * @return string
 	 */
-	protected function get_buddypress_avatar( $user_id ) {
+	protected function get_buddypress_avatar( int $user_id ): string {
 		\add_filter( 'bp_core_default_avatar_user', '__return_empty_string' );
 		$avatar = \bp_core_fetch_avatar( [
 			'item_id' => $user_id,

@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -44,5 +44,5 @@ interface Generator {
 	 *
 	 * @return string|false
 	 */
-	public function build( $seed, $size );
+	public function build( string $seed, int $size );
 }

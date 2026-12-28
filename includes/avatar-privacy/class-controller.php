@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2020 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -44,14 +44,14 @@ class Controller {
 	 *
 	 * @var Component[]
 	 */
-	private $components = [];
+	private array $components = [];
 
 	/**
 	 * The core plugin API.
 	 *
 	 * @var Core
 	 */
-	private $core;
+	private Core $core;
 
 	/**
 	 * Creates an instance of the plugin controller.
@@ -71,7 +71,7 @@ class Controller {
 	 *
 	 * @return void
 	 */
-	public function run() {
+	public function run(): void {
 		// Set plugin singleton.
 		Core::set_instance( $this->core );
 
