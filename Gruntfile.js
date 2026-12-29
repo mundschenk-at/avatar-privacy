@@ -254,7 +254,6 @@ module.exports = function (grunt) {
 					outputStyle: 'compressed',
 					sourceComments: false,
 					sourcemap: 'none',
-					silenceDeprecations: ["legacy-js-api"],
 				},
 				files: [
 					{
@@ -278,7 +277,6 @@ module.exports = function (grunt) {
 					outputStyle: 'expanded',
 					sourceComments: false,
 					sourceMapEmbed: true,
-					silenceDeprecations: ['legacy-js-api'],
 				},
 				files: [
 					{
