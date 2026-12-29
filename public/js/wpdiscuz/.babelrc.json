@@ -1,13 +1,8 @@
 {
-  "presets": [
-    [
-      "@babel/preset-env",
-      {
-        "bugfixes": true,
-        "spec": true,
-      }
-    ]
-  ],
+  "presets": ["@babel/preset-env"],
+  "assumptions": {
+    "noNewArrows": false
+  },
   "sourceType": "script",
-  "retainLines": true,
+  "retainLines": true
 }
