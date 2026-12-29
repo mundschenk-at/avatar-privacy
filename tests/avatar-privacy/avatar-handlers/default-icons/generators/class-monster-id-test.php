@@ -220,8 +220,8 @@ class Monster_ID_Test extends TestCase {
 		$this->sut->shouldReceive( 'get_hue' )->once()->with( -18, 18 )->andReturn( 8 );
 		$this->sut->shouldReceive( 'get_hue' )->once()->withNoArgs()->andReturn( 15 );
 
-		$this->sut->shouldReceive( 'colorize_image' )->times( $parts_number )->with( m::type( \GdImage::class ), m::type( 'numeric' ), m::type( 'numeric' ), m::type( 'string' ) );
-		$this->sut->shouldReceive( 'combine_images' )->times( $parts_number )->with( m::type( \GdImage::class ), m::type( \GdImage::class ) );
+		$this->sut->shouldReceive( 'colorize_image' )->times( $parts_number )->with( m::type( \GdImage::class ), m::type( 'int' ), m::type( 'int' ), m::type( 'string' ) )->andReturnArg( 0 );
+		$this->sut->shouldReceive( 'combine_images' )->times( $parts_number )->with( m::type( \GdImage::class ), m::type( \GdImage::class ) )->andReturnArg( 0 );
 
 		$this->assertSame( $background, $this->sut->render_avatar( $parts, $args ) );
 	}

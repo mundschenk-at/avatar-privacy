@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2024 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -43,7 +43,7 @@ class Jdenticon implements Generator {
 	 *
 	 * @var \Jdenticon\Identicon
 	 */
-	private $identicon;
+	private \Jdenticon\Identicon $identicon;
 
 	/**
 	 * Creates a new instance.
@@ -64,7 +64,7 @@ class Jdenticon implements Generator {
 	 *
 	 * @return string
 	 */
-	public function build( $seed, $size = 128 ) {
+	public function build( string $seed, int $size = 128 ): string {
 		$this->identicon->setHash( $seed );
 		$this->identicon->setSize( $size );
 

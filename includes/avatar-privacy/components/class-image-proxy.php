@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2024 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -131,7 +131,7 @@ class Image_Proxy implements Component {
 	 *
 	 * @return void
 	 */
-	public function run() {
+	public function run(): void {
 		// Add new default avatars.
 		\add_filter( 'avatar_defaults', [ $this->default_icons, 'avatar_defaults' ] );
 
@@ -153,7 +153,7 @@ class Image_Proxy implements Component {
 	 *
 	 * @return void
 	 */
-	public function add_cache_rewrite_rules() {
+	public function add_cache_rewrite_rules(): void {
 		/**
 		 * The global WordPress instance.
 		 *
@@ -173,7 +173,7 @@ class Image_Proxy implements Component {
 	 *
 	 * @return void
 	 */
-	public function load_cached_avatar( \WP $wp ) {
+	public function load_cached_avatar( \WP $wp ): void {
 		if ( empty( $wp->query_vars['avatar-privacy-file'] ) || ! \preg_match( '#^([a-z]+)/((?:[0-9a-z]/)*)([a-f0-9]{64})(?:-([0-9]+))?\.(jpg|png|svg)$#i', $wp->query_vars['avatar-privacy-file'], $parts ) ) {
 			// Abort early.
 			return;
@@ -216,7 +216,7 @@ class Image_Proxy implements Component {
 	 *
 	 * @return void
 	 */
-	protected function send_image( $file, $cache_time, $content_type ) {
+	protected function send_image( string $file, int $cache_time, string $content_type ): void {
 		$image = @\file_get_contents( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_read_file_get_contents, WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents, Generic.PHP.NoSilencedErrors.Discouraged
 
 		if ( ! empty( $image ) ) {
@@ -244,7 +244,7 @@ class Image_Proxy implements Component {
 	 *
 	 * @return void
 	 */
-	public function enable_image_cache_cleanup() {
+	public function enable_image_cache_cleanup(): void {
 		// Schedule our cron action.
 		if ( ! \wp_next_scheduled( self::CRON_JOB_ACTION ) ) {
 			\wp_schedule_event( \time(), 'daily', self::CRON_JOB_ACTION );
@@ -261,7 +261,7 @@ class Image_Proxy implements Component {
 	 *
 	 * @return void
 	 */
-	public function trim_gravatar_cache() {
+	public function trim_gravatar_cache(): void {
 		if ( ! $this->site_transients->get( self::CRON_JOB_LOCK_GRAVATARS ) ) {
 			/**
 			 * Filters how long cached gravatar images are kept.
@@ -287,7 +287,7 @@ class Image_Proxy implements Component {
 	 *
 	 * @return void
 	 */
-	public function trim_image_cache() {
+	public function trim_image_cache(): void {
 		if ( ! $this->site_transients->get( self::CRON_JOB_LOCK_ALL_IMAGES ) ) {
 			/**
 			 * Filters how long cached images are kept.
@@ -325,7 +325,7 @@ class Image_Proxy implements Component {
 	 *
 	 * @return void
 	 */
-	protected function invalidate_cached_images( $lock, $subdir, $interval, $max_age ) {
+	protected function invalidate_cached_images( string $lock, string $subdir, int $interval, int $max_age ): void {
 		// Invalidate all files in the subdirectory older than the maximum age.
 		$this->file_cache->invalidate_files_older_than( $max_age, $subdir );
 
@@ -343,7 +343,7 @@ class Image_Proxy implements Component {
 	 *
 	 * @return void
 	 */
-	protected function exit_request( $status = 0 ) {
+	protected function exit_request( int $status = 0 ): void {
 		exit( $status ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	}
 }

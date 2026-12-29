@@ -329,7 +329,7 @@ class Robohash_Test extends TestCase {
 	 */
 	public function test_prepare_svg_part() {
 		$part   = '<svg some="attribute"><rect stroke="#26a9e0" /></svg>';
-		$result = '<g transform="translate(0,20)"><rect stroke="currentColor" /></g>';
+		$result = '<g transform="translate(0,20)"><rect stroke="currentColor"></rect></g>';
 
 		$this->assertSame( $result, $this->sut->prepare_svg_part( $part ) );
 	}

@@ -94,7 +94,7 @@ class User_Avatar_Upload_Handler extends Upload_Handler {
 	 *
 	 * @return void
 	 */
-	public function save_uploaded_user_avatar( $user_id, $nonce, $action, $upload_field, $erase_field ) {
+	public function save_uploaded_user_avatar( int $user_id, string $nonce, string $action, string $upload_field, string $erase_field ): void {
 		// Prepare arguments.
 		$args = [
 			'nonce'        => "{$nonce}{$user_id}",
@@ -143,7 +143,7 @@ class User_Avatar_Upload_Handler extends Upload_Handler {
 	 *
 	 * @phpstan-param array{ error?: string } $upload_result
 	 */
-	protected function handle_upload_errors( array $upload_result, array $args ) {
+	protected function handle_upload_errors( array $upload_result, array $args ): void {
 		if ( empty( $upload_result['error'] ) ) {
 			$error_message = \__( 'An unknown error occurred while uploading the avatar', 'avatar-privacy' );
 		} elseif ( 'Sorry, this file type is not permitted for security reasons.' === $upload_result['error'] ) {
@@ -170,7 +170,7 @@ class User_Avatar_Upload_Handler extends Upload_Handler {
 	 * @phpstan-param HandleUploadSuccess|HandleUploadError $upload_result
 	 * @phpstan-param UploadArgsWithUserID                  $args
 	 */
-	protected function store_file_data( array $upload_result, array $args ) {
+	protected function store_file_data( array $upload_result, array $args ): void {
 		$this->registered_user->set_uploaded_local_avatar( $args['user_id'], $upload_result );
 	}
 
@@ -185,7 +185,7 @@ class User_Avatar_Upload_Handler extends Upload_Handler {
 	 *
 	 * @phpstan-param UploadArgsWithUserID $args
 	 */
-	protected function delete_file_data( array $args ) {
+	protected function delete_file_data( array $args ): void {
 		$this->registered_user->delete_local_avatar( $args['user_id'] );
 	}
 
@@ -201,7 +201,7 @@ class User_Avatar_Upload_Handler extends Upload_Handler {
 	 *
 	 * @phpstan-param UploadArgsWithUserID $args
 	 */
-	protected function get_filename( $filename, array $args ) {
+	protected function get_filename( string $filename, array $args ): string {
 		return $this->registered_user->get_local_avatar_filename( $args['user_id'], $filename );
 	}
 }

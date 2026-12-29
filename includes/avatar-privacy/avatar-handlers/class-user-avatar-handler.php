@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2023 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -117,7 +117,7 @@ class User_Avatar_Handler implements Avatar_Handler {
 	 *
 	 * @phpstan-param AvatarArguments $args
 	 */
-	public function get_url( $url, $hash, $size, array $args ) {
+	public function get_url( string $url, string $hash, int $size, array $args ): string {
 		// Cache base directory.
 		if ( empty( $this->base_dir ) ) {
 			$this->base_dir = $this->file_cache->get_base_dir();
@@ -168,7 +168,7 @@ class User_Avatar_Handler implements Avatar_Handler {
 	 *
 	 * @return string
 	 */
-	protected function get_sub_dir( $identity ) {
+	protected function get_sub_dir( string $identity ): string {
 		return \implode( '/', \str_split( \substr( $identity, 0, 2 ) ) );
 	}
 
@@ -185,7 +185,7 @@ class User_Avatar_Handler implements Avatar_Handler {
 	 *
 	 * @return bool              Returns `true` if successful, `false` otherwise.
 	 */
-	public function cache_image( $type, $hash, $size, $subdir, $extension ) {
+	public function cache_image( string $type, string $hash, int $size, string $subdir, string $extension ): bool {
 		$user = $this->user_fields->get_user_by_hash( $hash );
 		if ( ! empty( $user ) ) {
 			$local_avatar = $this->user_fields->get_local_avatar( $user->ID );
@@ -215,7 +215,7 @@ class User_Avatar_Handler implements Avatar_Handler {
 	 *
 	 * @return string
 	 */
-	public function get_type() {
+	public function get_type(): string {
 		return 'user';
 	}
 }

@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2019-2023 Peter Putzer.
+ * Copyright 2019-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -110,7 +110,7 @@ class Robohash extends Parts_Generator {
 	 *
 	 * @var Template
 	 */
-	private $template;
+	private Template $template;
 
 	/**
 	 * Creates a new instance.
@@ -146,7 +146,7 @@ class Robohash extends Parts_Generator {
 	 * @phpstan-param  RandomizedParts $parts
 	 * @phpstan-return AdditionalArguments
 	 */
-	protected function get_additional_arguments( $seed, $size, array $parts ) {
+	protected function get_additional_arguments( string $seed, int $size, array $parts ): array {
 		// Randomize colors.
 		return [
 			'color'    => self::COLORS[ $this->number_generator->get( 0, \count( self::COLORS ) - 1 ) ],
@@ -167,7 +167,7 @@ class Robohash extends Parts_Generator {
 	 * @phpstan-param RandomizedParts     $parts
 	 * @phpstan-param AdditionalArguments $args
 	 */
-	protected function get_avatar( $size, array $parts, array $args ) {
+	protected function get_avatar( int $size, array $parts, array $args ): string {
 
 		// Add robot parts to arguments.
 		$args[ self::PART_BODY ]      = $parts[ self::PART_BODY ];
@@ -189,7 +189,7 @@ class Robohash extends Parts_Generator {
 	 * @phpstan-param  PartsTemplate $parts
 	 * @phpstan-return AllPossibleParts
 	 */
-	protected function read_parts_from_filesystem( array $parts ) {
+	protected function read_parts_from_filesystem( array $parts ): array {
 		// Get a recursive depth-first iterator over the part type directories.
 		$dir = new \RecursiveIteratorIterator(
 			new \RecursiveDirectoryIterator(
@@ -242,7 +242,7 @@ class Robohash extends Parts_Generator {
 	 * @phpstan-param  AllPossibleParts $parts
 	 * @phpstan-return AllPossibleParts
 	 */
-	protected function sort_parts( array $parts ) {
+	protected function sort_parts( array $parts ): array {
 		foreach ( $parts as $key => $list ) {
 			\ksort( $list, \SORT_NATURAL );
 			$parts[ $key ] = \array_values( $list );
@@ -254,18 +254,23 @@ class Robohash extends Parts_Generator {
 	/**
 	 * Prepares SVG elements for inclusion as robot parts.
 	 *
+	 * @since  3.0.0 Replaces all self-closing elements with their end-tag form
+	 *               due to changes in WordPress 7.2 `wp_kses`.
+	 *
 	 * @param  string $svg The part to include.
 	 *
 	 * @return string
 	 */
-	protected function prepare_svg_part( $svg ) {
+	protected function prepare_svg_part( string $svg ): string {
 		$svg = \preg_replace(
 			[
 				'#<svg[^>]+>(.*)</svg>#',
 				'/#26a9e0/',
+				'#<([a-z]+)([^>]+?)\s?/>#',
 			], [
 				'$1',
 				'currentColor',
+				'<$1$2></$1>',
 			],
 			$svg
 		);

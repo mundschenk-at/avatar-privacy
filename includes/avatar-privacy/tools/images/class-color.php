@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2021-2024 Peter Putzer.
+ * Copyright 2021-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -67,7 +67,7 @@ class Color {
 	 * @phpstan-param  PercentValue  $lightness
 	 * @phpstan-return array{ 0: RGBValue, 1: RGBValue, 2: RGBValue }
 	 */
-	public function hsl_to_rgb( $hue, $saturation, $lightness ) {
+	public function hsl_to_rgb( int $hue, int $saturation, int $lightness ): array {
 		/**
 		 * Convert saturation to decimal notation.
 		 *
@@ -128,7 +128,7 @@ class Color {
 	 * @phpstan-param  HueDegree $hue
 	 * @phpstan-return NormalizedHue
 	 */
-	public function normalize_hue( int $hue ) {
+	public function normalize_hue( int $hue ): int {
 		// Ensure a unique, non-negative hue.
 		return ( $hue < 0 ? self::MAX_DEGREE + $hue : $hue ) % self::MAX_DEGREE;
 	}

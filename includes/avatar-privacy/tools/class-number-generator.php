@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2019-2020 Peter Putzer.
+ * Copyright 2019-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -44,7 +44,7 @@ class Number_Generator {
 	 *
 	 * @return void
 	 */
-	public function seed( $hash ) {
+	public function seed( string $hash ): void {
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.rand_seeding_mt_srand -- we need deterministic "randomness".
 		\mt_srand( (int) \hexdec( \substr( $hash, 0, 8 ) ) );
 	}
@@ -54,7 +54,7 @@ class Number_Generator {
 	 *
 	 * @return void
 	 */
-	public function reset() {
+	public function reset(): void {
 		\mt_srand(); // phpcs:ignore WordPress.WP.AlternativeFunctions.rand_seeding_mt_srand
 	}
 
@@ -66,7 +66,7 @@ class Number_Generator {
 	 *
 	 * @return int
 	 */
-	public function get( $min, $max ) {
+	public function get( int $min, int $max ): int {
 		return \mt_rand( $min, $max ); // phpcs:ignore WordPress.WP.AlternativeFunctions.rand_mt_rand
 	}
 }

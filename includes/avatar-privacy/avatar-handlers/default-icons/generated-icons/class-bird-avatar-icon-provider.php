@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2019 Peter Putzer.
+ * Copyright 2019-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -58,7 +58,7 @@ class Bird_Avatar_Icon_Provider extends Generating_Icon_Provider {
 	 *
 	 * @return string
 	 */
-	protected function get_filename( $identity, $size ) {
+	protected function get_filename( string $identity, int $size ): string {
 		return "bird/{$this->get_sub_dir( $identity )}/{$identity}-{$size}.png";
 	}
 
@@ -67,7 +67,7 @@ class Bird_Avatar_Icon_Provider extends Generating_Icon_Provider {
 	 *
 	 * @return string
 	 */
-	public function get_name() {
+	public function get_name(): string {
 		return \__( 'Birds (Generated)', 'avatar-privacy' );
 	}
 }

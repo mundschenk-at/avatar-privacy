@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2023 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -82,7 +82,7 @@ class Privacy_Tools implements Component {
 	 *
 	 * @return void
 	 */
-	public function run() {
+	public function run(): void {
 		\add_action( 'admin_init', [ $this, 'admin_init' ] );
 	}
 
@@ -91,7 +91,7 @@ class Privacy_Tools implements Component {
 	 *
 	 * @return void
 	 */
-	public function admin_init() {
+	public function admin_init(): void {
 		// Add privacy notice suggestion.
 		$this->add_privacy_notice_content();
 
@@ -109,7 +109,7 @@ class Privacy_Tools implements Component {
 	 *
 	 * @return void
 	 */
-	protected function add_privacy_notice_content() {
+	protected function add_privacy_notice_content(): void {
 		// Don't crash on older versions of WordPress.
 		if ( ! function_exists( 'wp_add_privacy_policy_content' ) ) {
 			return;
@@ -137,7 +137,7 @@ class Privacy_Tools implements Component {
 	 * @phpstan-param  PrivacyExporter[] $exporters
 	 * @phpstan-return PrivacyExporter[]
 	 */
-	public function register_personal_data_exporter( array $exporters ) {
+	public function register_personal_data_exporter( array $exporters ): array {
 		$exporters['avatar-privacy-user']           = [
 			'exporter_friendly_name' => \__( 'Avatar Privacy Plugin User Data', 'avatar-privacy' ),
 			'callback'               => [ $this, 'export_user_data' ],
@@ -160,7 +160,7 @@ class Privacy_Tools implements Component {
 	 * @phpstan-param  PrivacyEraser[] $erasers
 	 * @phpstan-return PrivacyEraser[]
 	 */
-	public function register_personal_data_eraser( array $erasers ) {
+	public function register_personal_data_eraser( array $erasers ): array {
 		$erasers['avatar-privacy'] = [
 			'eraser_friendly_name' => \__( 'Avatar Privacy Plugin', 'avatar-privacy' ),
 			'callback'             => [ $this, 'erase_data' ],
@@ -183,7 +183,7 @@ class Privacy_Tools implements Component {
 	 *
 	 * @phpstan-return PrivacyExportResult
 	 */
-	public function export_user_data( $email ) {
+	public function export_user_data( string $email ): array {
 		$user = \get_user_by( 'email', $email );
 		if ( empty( $user ) ) {
 			return [
@@ -254,7 +254,7 @@ class Privacy_Tools implements Component {
 	 *
 	 * @phpstan-return PrivacyExportResult
 	 */
-	public function export_comment_author_data( $email ) {
+	public function export_comment_author_data( string $email ): array {
 		// Load raw data.
 		$raw_data = $this->comment_author->load( $email );
 		if ( empty( $raw_data ) ) {
@@ -331,7 +331,7 @@ class Privacy_Tools implements Component {
 	 *
 	 * @phpstan-return PrivacyEraseResult
 	 */
-	public function erase_data( $email ) {
+	public function erase_data( string $email ): array {
 		$items_removed  = 0;
 		$items_retained = 0; // We currently don't track this information.
 		$messages       = [];

@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2023 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -82,7 +82,7 @@ abstract class Generating_Icon_Provider extends Abstract_Icon_Provider {
 	 *
 	 * @return string
 	 */
-	public function get_icon_url( $identity, $size, bool $force = false ) {
+	public function get_icon_url( string $identity, int $size, bool $force = false ): string {
 		$filename = $this->get_filename( $identity, $size );
 
 		// Only generate a new icon if necessary.
@@ -100,7 +100,7 @@ abstract class Generating_Icon_Provider extends Abstract_Icon_Provider {
 	 *
 	 * @return string
 	 */
-	protected function get_sub_dir( $identity ) {
+	protected function get_sub_dir( string $identity ): string {
 		return \implode( '/', \str_split( \substr( $identity, 0, 2 ) ) );
 	}
 
@@ -112,5 +112,5 @@ abstract class Generating_Icon_Provider extends Abstract_Icon_Provider {
 	 *
 	 * @return string
 	 */
-	abstract protected function get_filename( $identity, $size );
+	abstract protected function get_filename( string $identity, int $size ): string;
 }

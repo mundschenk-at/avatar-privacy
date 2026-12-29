@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2024 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -117,7 +117,7 @@ class File_Upload_Input extends Controls\Input {
 	 *
 	 * @phpstan-param Input_Arguments $args
 	 */
-	public function __construct( Options $options, $options_key, $id, array $args ) {
+	public function __construct( Options $options, $options_key, string $id, array $args ) {
 		/**
 		 * Check passed arguments.
 		 *

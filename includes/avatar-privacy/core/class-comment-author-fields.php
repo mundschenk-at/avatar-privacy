@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2023 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  * Copyright 2012-2013 Johannes Freudendahl.
  *
  * This program is free software; you can redistribute it and/or
@@ -112,7 +112,7 @@ class Comment_Author_Fields implements API {
 	 *
 	 * @return string
 	 */
-	public function get_hash( $email ) {
+	public function get_hash( string $email ): string {
 		return $this->hasher->get_hash( $email );
 	}
 
@@ -123,7 +123,7 @@ class Comment_Author_Fields implements API {
 	 *
 	 * @return bool
 	 */
-	public function allows_gravatar_use( $email_or_hash ) {
+	public function allows_gravatar_use( string $email_or_hash ): bool {
 		$data = $this->load( $email_or_hash );
 
 		return ! empty( $data ) && ! empty( $data->use_gravatar );
@@ -136,7 +136,7 @@ class Comment_Author_Fields implements API {
 	 *
 	 * @return bool
 	 */
-	public function has_gravatar_policy( $email_or_hash ) {
+	public function has_gravatar_policy( string $email_or_hash ): bool {
 		$data = $this->load( $email_or_hash );
 
 		return ! empty( $data ) && isset( $data->use_gravatar );
@@ -149,7 +149,7 @@ class Comment_Author_Fields implements API {
 	 *
 	 * @return int                   The database key for the given email address (or 0).
 	 */
-	public function get_key( $email_or_hash ) {
+	public function get_key( string $email_or_hash ): int {
 		$data = $this->load( $email_or_hash );
 
 		if ( isset( $data->id ) ) {
@@ -169,7 +169,7 @@ class Comment_Author_Fields implements API {
 	 *
 	 * @return \stdClass|null        The dataset as an object or null.
 	 */
-	public function load( $email_or_hash ) {
+	public function load( string $email_or_hash ): ?\stdClass {
 		global $wpdb;
 
 		// Won't change valid hashes.
@@ -209,7 +209,7 @@ class Comment_Author_Fields implements API {
 	 *
 	 * @return string
 	 */
-	public function get_email( $hash ) {
+	public function get_email( string $hash ): string {
 		$data = $this->load( $hash );
 
 		return ! empty( $data->email ) ? $data->email : '';
@@ -229,7 +229,7 @@ class Comment_Author_Fields implements API {
 	 *
 	 * @phpstan-param ColumnValueTuples $columns
 	 */
-	protected function update( $id, $email, array $columns ) {
+	protected function update( int $id, string $email, array $columns ) {
 		$result = $this->comment_author_table->update( $columns, [ 'id' => $id ] );
 
 		if ( false !== $result && $result > 0 ) {
@@ -244,16 +244,16 @@ class Comment_Author_Fields implements API {
 	 * Inserts data into the comment author table (and the supplementary hashes
 	 * table). Also clears the cache if successful.
 	 *
-	 * @param  string   $email        The mail address.
-	 * @param  int|null $use_gravatar A flag indicating if gravatar use is allowed. `null` indicates the default policy (i.e. not set).
-	 * @param  string   $log_message  The log message.
+	 * @param  string    $email        The mail address.
+	 * @param  bool|null $use_gravatar A flag indicating if gravatar use is allowed. `null` indicates the default policy (i.e. not set).
+	 * @param  string    $log_message  The log message.
 	 *
 	 * @return int|false              The number of rows updated, or false on error.
 	 */
-	protected function insert( $email, $use_gravatar, $log_message ) {
+	protected function insert( string $email, ?bool $use_gravatar, string $log_message ) {
 		$columns = [
 			'email'        => $email,
-			'use_gravatar' => $use_gravatar,
+			'use_gravatar' => isset( $use_gravatar ) ? (int) $use_gravatar : null,
 			'log_message'  => $log_message,
 		];
 
@@ -270,22 +270,24 @@ class Comment_Author_Fields implements API {
 	/**
 	 * Ensures that the comment author gravatar policy is updated.
 	 *
+	 * @since  3.0.0 The type of parameter `$use_gravatar` has been change to `bool`.
+	 *
 	 * @param  string $email        The comment author's mail address.
 	 * @param  int    $comment_id   The comment ID.
-	 * @param  int    $use_gravatar 1 if Gravatar.com is enabled, 0 otherwise.
+	 * @param  bool   $use_gravatar Whether Gravatar.com is enabled.
 	 *
 	 * @return void
 	 */
-	public function update_gravatar_use( $email, $comment_id, $use_gravatar ) {
+	public function update_gravatar_use( string $email, int $comment_id, bool $use_gravatar ): void {
 		$data = $this->load( $email );
 		if ( empty( $data ) ) {
 			// Nothing found in the database, insert the dataset.
 			$this->insert( $email, $use_gravatar, $this->get_log_message( $comment_id ) );
 		} else {
-			if ( $data->use_gravatar !== $use_gravatar ) {
+			if ( $data->use_gravatar !== (int) $use_gravatar ) {
 				// Dataset found but with different value, update it.
 				$new_values = [
-					'use_gravatar' => $use_gravatar,
+					'use_gravatar' => (int) $use_gravatar,
 					'log_message'  => $this->get_log_message( $comment_id ),
 				];
 				$this->update( $data->id, $data->email, $new_values );
@@ -307,7 +309,7 @@ class Comment_Author_Fields implements API {
 	 *
 	 * @return int|false           The number of rows updated, or false on error.
 	 */
-	public function update_hash( $email, $clear_cache = false ) {
+	public function update_hash( string $email, bool $clear_cache = false ) {
 		$result = 0;
 		$hash   = $this->get_hash( $email );
 
@@ -341,7 +343,7 @@ class Comment_Author_Fields implements API {
 	 *
 	 * @return string
 	 */
-	protected function get_log_message( $comment_id ) {
+	protected function get_log_message( int $comment_id ): string {
 		$log_message = 'set with comment %d';
 		$parameters  = [ $comment_id ];
 
@@ -364,7 +366,7 @@ class Comment_Author_Fields implements API {
 	 *
 	 * @return void
 	 */
-	public function clear_cache( $email_or_hash, $type = 'email' ) {
+	public function clear_cache( string $email_or_hash, string $type = 'email' ): void {
 		$this->cache->delete( $this->get_cache_key( $email_or_hash, $type ) );
 	}
 
@@ -376,7 +378,7 @@ class Comment_Author_Fields implements API {
 	 *
 	 * @return string
 	 */
-	protected function get_cache_key( $email_or_hash, $type = 'email' ) {
+	protected function get_cache_key( string $email_or_hash, string $type = 'email' ): string {
 		if ( 'email' === $type ) {
 			// We only need the hash here.
 			$email_or_hash = $this->get_hash( $email_or_hash );
@@ -392,7 +394,7 @@ class Comment_Author_Fields implements API {
 	 *
 	 * @return int|false     The number of rows deleted, or false on error.
 	 */
-	public function delete( $email ) {
+	public function delete( string $email ) {
 		$comment_author_rows = $this->comment_author_table->delete( [ 'email' => $email ] );
 		$hashes_rows         = $this->hashes_table->delete(
 			[

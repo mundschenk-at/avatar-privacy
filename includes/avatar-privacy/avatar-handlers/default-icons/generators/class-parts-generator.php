@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2019-2024 Peter Putzer.
+ * Copyright 2019-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -100,7 +100,7 @@ abstract class Parts_Generator implements Generator {
 	 * @param Site_Transients  $site_transients  The site transients handler.
 	 */
 	public function __construct(
-		$parts_dir,
+		string $parts_dir,
 		array $part_types,
 		Number_Generator $number_generator,
 		Site_Transients $site_transients
@@ -119,7 +119,7 @@ abstract class Parts_Generator implements Generator {
 	 *
 	 * @return string|false
 	 */
-	public function build( $seed, $size ) {
+	public function build( string $seed, int $size ) {
 		try {
 			// Set randomness from seed.
 			$this->number_generator->seed( $seed );
@@ -150,7 +150,7 @@ abstract class Parts_Generator implements Generator {
 	 *
 	 * @phpstan-return RandomizedParts
 	 */
-	protected function get_randomized_parts() {
+	protected function get_randomized_parts(): array {
 		return $this->randomize_parts( $this->get_parts() );
 	}
 
@@ -168,7 +168,7 @@ abstract class Parts_Generator implements Generator {
 	 * @phpstan-param  RandomizedParts $parts
 	 * @phpstan-return AdditionalArguments
 	 */
-	protected function get_additional_arguments( $seed, $size, array $parts ) {
+	protected function get_additional_arguments( string $seed, int $size, array $parts ): array {
 		return [];
 	}
 
@@ -185,7 +185,7 @@ abstract class Parts_Generator implements Generator {
 	 * @phpstan-param RandomizedParts     $parts
 	 * @phpstan-param AdditionalArguments $args
 	 */
-	abstract protected function get_avatar( $size, array $parts, array $args );
+	abstract protected function get_avatar( int $size, array $parts, array $args ): string;
 
 	/**
 	 * Throws the dice for parts.
@@ -197,7 +197,7 @@ abstract class Parts_Generator implements Generator {
 	 * @phpstan-param  AllPossibleParts $parts
 	 * @phpstan-return RandomizedParts
 	 */
-	protected function randomize_parts( array $parts ) {
+	protected function randomize_parts( array $parts ): array {
 		$randomized_parts = [];
 
 		// Throw the dice for every part type.
@@ -216,7 +216,7 @@ abstract class Parts_Generator implements Generator {
 	 *
 	 * @return int
 	 */
-	protected function get_random_part_index( $type, $count ) {
+	protected function get_random_part_index( string $type, int $count ): int {
 		return $this->number_generator->get( 0, $count - 1 );
 	}
 
@@ -234,7 +234,7 @@ abstract class Parts_Generator implements Generator {
 	 *
 	 * @phpstan-return AllPossibleParts
 	 */
-	protected function get_parts() {
+	protected function get_parts(): array {
 		if ( empty( $this->all_parts ) ) {
 			// Calculate transient key.
 			$basename = \basename( $this->parts_dir );
@@ -276,7 +276,7 @@ abstract class Parts_Generator implements Generator {
 	 *
 	 * @phpstan-return AllPossibleParts
 	 */
-	protected function build_parts_array() {
+	protected function build_parts_array(): array {
 		// Make sure the keys are in the correct order.
 		$empty_parts = \array_fill_keys( $this->part_types, [] );
 
@@ -301,7 +301,7 @@ abstract class Parts_Generator implements Generator {
 	 * @phpstan-param  array<PartType, array{}> $parts
 	 * @phpstan-return AllPossibleParts
 	 */
-	abstract protected function read_parts_from_filesystem( array $parts );
+	abstract protected function read_parts_from_filesystem( array $parts ): array;
 
 	/**
 	 * Sorts the parts array to be independent of filesystem sort order.
@@ -317,5 +317,5 @@ abstract class Parts_Generator implements Generator {
 	 * @phpstan-param  AllPossibleParts $parts
 	 * @phpstan-return AllPossibleParts
 	 */
-	abstract protected function sort_parts( array $parts );
+	abstract protected function sort_parts( array $parts ): array;
 }

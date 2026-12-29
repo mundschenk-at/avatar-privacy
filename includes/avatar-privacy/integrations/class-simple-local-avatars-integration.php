@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2021-2023 Peter Putzer.
+ * Copyright 2021-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -64,7 +64,7 @@ class Simple_Local_Avatars_Integration implements Plugin_Integration {
 	 *
 	 * @return bool
 	 */
-	public function check() {
+	public function check(): bool {
 		return \class_exists( Simple_Local_Avatars::class ) && \method_exists( Simple_Local_Avatars::class, 'get_avatar_rest' );
 	}
 
@@ -73,7 +73,7 @@ class Simple_Local_Avatars_Integration implements Plugin_Integration {
 	 *
 	 * @return void
 	 */
-	public function run() {
+	public function run(): void {
 		\add_action( 'init', [ $this, 'init' ] );
 	}
 
@@ -84,7 +84,7 @@ class Simple_Local_Avatars_Integration implements Plugin_Integration {
 	 *
 	 * @return void
 	 */
-	public function init() {
+	public function init(): void {
 		global $simple_local_avatars;
 
 		// Disable profile image uploading.
@@ -118,7 +118,7 @@ class Simple_Local_Avatars_Integration implements Plugin_Integration {
 	 * @phpstan-param  AvatarDefinition|null $avatar
 	 * @phpstan-return AvatarDefinition|null
 	 */
-	public function enable_user_avatars( ?array $avatar, $user_id ) {
+	public function enable_user_avatars( ?array $avatar, int $user_id ): ?array {
 		// Retrieve Simple Local Avatars image.
 		$local_avatar = $this->get_simple_local_avatars_avatar( $user_id );
 
@@ -142,7 +142,7 @@ class Simple_Local_Avatars_Integration implements Plugin_Integration {
 	 *
 	 * @return string
 	 */
-	protected function get_simple_local_avatars_avatar( $user_id ) {
+	protected function get_simple_local_avatars_avatar( int $user_id ): string {
 		global $simple_local_avatars;
 
 		$local_avatar = $simple_local_avatars->get_avatar_rest( [ 'id' => $user_id ] );
@@ -163,7 +163,7 @@ class Simple_Local_Avatars_Integration implements Plugin_Integration {
 	 *
 	 * @return void
 	 */
-	public function invalidate_cache_after_avatar_change( $meta_id, $user_id, $meta_key ) {
+	public function invalidate_cache_after_avatar_change( $meta_id, int $user_id, string $meta_key ): void {
 		if ( self::USER_META_KEY !== $meta_key || empty( $meta_id ) ) {
 			return;
 		}

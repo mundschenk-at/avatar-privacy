@@ -116,7 +116,7 @@ class Custom_Default_Icon_Upload_Handler extends Upload_Handler {
 	 *
 	 * @return void
 	 */
-	public function save_uploaded_default_icon( $site_id, &$option_value ) {
+	public function save_uploaded_default_icon( int $site_id, &$option_value ): void {
 		// Prepare arguments.
 		$args = [
 			'nonce'        => self::NONCE_UPLOAD . $site_id,
@@ -173,7 +173,7 @@ class Custom_Default_Icon_Upload_Handler extends Upload_Handler {
 	 * @phpstan-param HandleUploadSuccess|HandleUploadError $upload_result
 	 * @phpstan-param UploadArgsWithSiteID                  $args
 	 */
-	protected function handle_upload_errors( array $upload_result, array $args ) {
+	protected function handle_upload_errors( array $upload_result, array $args ): void {
 		if ( empty( $upload_result['error'] ) ) {
 			$id      = self::ERROR_UNKNOWN;
 			$message = \__( 'An unknown error occurred while uploading the avatar', 'avatar-privacy' );
@@ -199,7 +199,7 @@ class Custom_Default_Icon_Upload_Handler extends Upload_Handler {
 	 * @phpstan-param HandleUploadSuccess|HandleUploadError $upload_result
 	 * @phpstan-param UploadArgsWithSiteID                  $args
 	 */
-	protected function store_file_data( array $upload_result, array $args ) {
+	protected function store_file_data( array $upload_result, array $args ): void {
 		// Delete previous image and thumbnails.
 		if ( $this->delete_uploaded_icon( $args['site_id'] ) ) {
 			// Store new option value.
@@ -219,7 +219,7 @@ class Custom_Default_Icon_Upload_Handler extends Upload_Handler {
 	 *
 	 * @phpstan-param UploadArgsWithSiteID $args
 	 */
-	protected function delete_file_data( array $args ) {
+	protected function delete_file_data( array $args ): void {
 		// Delete previous image and thumbnails.
 		if ( $this->delete_uploaded_icon( $args['site_id'] ) ) {
 			// Store new option value.
@@ -242,7 +242,7 @@ class Custom_Default_Icon_Upload_Handler extends Upload_Handler {
 	 *
 	 * @phpstan-param UploadArgsWithSiteID $args
 	 */
-	protected function get_filename( $filename, array $args ) {
+	protected function get_filename( string $filename, array $args ): string {
 		return $this->default_avatars->get_custom_default_avatar_filename( $filename );
 	}
 
@@ -253,7 +253,7 @@ class Custom_Default_Icon_Upload_Handler extends Upload_Handler {
 	 *
 	 * @return bool
 	 */
-	public function delete_uploaded_icon( $site_id ) {
+	public function delete_uploaded_icon( int $site_id ): bool {
 		if ( $this->default_avatars->delete_custom_default_avatar_image_file() ) {
 			$this->default_avatars->invalidate_custom_default_avatar_cache( $site_id );
 
@@ -276,7 +276,7 @@ class Custom_Default_Icon_Upload_Handler extends Upload_Handler {
 	 *
 	 * @return void
 	 */
-	protected function raise_settings_error( $id, $message, $type = 'error' ) {
+	protected function raise_settings_error( string $id, string $message, string $type = 'error' ): void {
 		\add_settings_error(
 			$this->options->get_name( Settings::OPTION_NAME ) . '[' . Settings::UPLOAD_CUSTOM_DEFAULT_AVATAR . ']',
 			$id,
@@ -294,7 +294,7 @@ class Custom_Default_Icon_Upload_Handler extends Upload_Handler {
 	 *
 	 * @return void
 	 */
-	protected function handle_file_delete_error() {
+	protected function handle_file_delete_error(): void {
 		$icon = $this->default_avatars->get_custom_default_avatar();
 		$file = ! empty( $icon['file'] ) ? $icon['file'] : \__( 'No filename given.', 'avatar-privacy' );
 		$this->raise_settings_error( self::ERROR_FILE, \sprintf( '<strong>%s</strong> %s', \__( 'Could not delete avatar image file:', 'avatar-privacy' ), \esc_attr( $file ) ) );

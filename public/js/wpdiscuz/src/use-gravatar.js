@@ -1,7 +1,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2021-2024 Peter Putzer.
+ * Copyright 2021-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -26,20 +26,20 @@
 /**
  * Resets the use_gravatar checkbox after posting a new comment in wpDiscuz.
  */
-jQuery( function ( $ ) {
+jQuery(function ($) {
 	'use strict';
 
-	const $useGravatarCheckbox = $( '#' + avatarPrivacy.checkbox );
+	const $useGravatarCheckbox = $('#' + avatarPrivacy.checkbox);
 
 	function resetUseGravatar() {
 		const useGravatar =
-			Cookies.get( avatarPrivacy.cookie ) !== undefined &&
-			'' !== Cookies.get( avatarPrivacy.cookie )
+			Cookies.get(avatarPrivacy.cookie) !== undefined &&
+			'' !== Cookies.get(avatarPrivacy.cookie)
 				? 'checked'
 				: '';
 
-		$useGravatarCheckbox.prop( 'checked', useGravatar );
+		$useGravatarCheckbox.prop('checked', useGravatar);
 	}
 
-	$( document ).on( 'ajaxComplete', resetUseGravatar );
-} );
+	$(document).on('ajaxComplete', resetUseGravatar);
+});

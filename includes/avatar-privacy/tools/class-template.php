@@ -62,7 +62,7 @@ class Template {
 	 *
 	 * @return string
 	 */
-	public function get_uploader_description( $can_upload = false, $has_local_avatar = false ) {
+	public function get_uploader_description( bool $can_upload = false, bool $has_local_avatar = false ): string {
 		$link_needed = false;
 
 		if ( $can_upload ) {
@@ -100,7 +100,7 @@ class Template {
 	 *
 	 * @return string
 	 */
-	public function get_use_gravatar_label( $context = 'user' ) {
+	public function get_use_gravatar_label( string $context = 'user' ): string {
 		if ( 'user' === $context ) {
 			/* translators: 1: gravatar.com URL, 2: rel attribute, 3: target attribute */
 			$label = \__( 'Display a <a href="%1$s" rel="%2$s" target="%3$s">Gravatar</a> image for my e-mail address.', 'avatar-privacy' );
@@ -128,7 +128,7 @@ class Template {
 	 *                         3. `target` attribute (default '_self').
 	 * @return string
 	 */
-	protected function fill_in_gravatar_url( $message ) {
+	protected function fill_in_gravatar_url( string $message ): string {
 		return \sprintf(
 			$message,
 			\__( 'https://en.gravatar.com/', 'avatar-privacy' ),
@@ -143,7 +143,7 @@ class Template {
 	 *
 	 * @return string The result is safe for output.
 	 */
-	protected function get_gravatar_link_rel_attribute() {
+	protected function get_gravatar_link_rel_attribute(): string {
 		/**
 		 * Filters the `rel` attribute for user-visible links to gravatar.com.
 		 *
@@ -161,7 +161,7 @@ class Template {
 	 *
 	 * @return string The result is safe for output.
 	 */
-	protected function get_gravatar_link_target_attribute() {
+	protected function get_gravatar_link_target_attribute(): string {
 		/**
 		 * Filters the `target` attribute for user-visible links to gravatar.com.
 		 *
@@ -186,7 +186,7 @@ class Template {
 	 *
 	 * @phpstan-param PartialArguments $args
 	 */
-	public function print_partial( $partial, array $args = [] ) {
+	public function print_partial( string $partial, array $args = [] ): void {
 		if ( \extract( $args ) !== \count( $args ) ) { // phpcs:ignore WordPress.PHP.DontExtract.extract_extract -- needed for "natural" partials.
 			\_doing_it_wrong( __METHOD__, \esc_html( "Invalid arguments passed to partial {$partial}." ), 'Avatar Privacy 2.4.0' );
 		}
@@ -208,7 +208,7 @@ class Template {
 	 *
 	 * @phpstan-param PartialArguments $args
 	 */
-	public function get_partial( $partial, array $args = [] ) {
+	public function get_partial( string $partial, array $args = [] ): string {
 		\ob_start();
 		$this->print_partial( $partial, $args );
 		return (string) \ob_get_clean();

@@ -1,7 +1,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2019-2024 Peter Putzer.
+ * Copyright 2019-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -49,20 +49,20 @@ import { __, sprintf } from '@wordpress/i18n';
  */
 export default withSelect(
 	// Retrieve WordPress authors.
-	( select ) => ( { users: select( 'core' ).getAuthors() } )
-)( ( { attributes, setAttributes, users } ) => {
+	(select) => ({ users: select('core').getAuthors() })
+)(({ attributes, setAttributes, users }) => {
 	// The authors list has not finished loading yet.
-	if ( ! users || users.length < 1 ) {
-		return __( 'Loading…', 'avatar-privacy' );
+	if (!users || users.length < 1) {
+		return __('Loading…', 'avatar-privacy');
 	}
 
 	//  Set default for user_id.
-	attributes.user_id = attributes.user_id || users[ 0 ].id;
+	attributes.user_id = attributes.user_id || users[0].id;
 
 	// Find the current user object.
-	const findUser = ( userID ) =>
-		users.find( ( user ) => parseInt( userID ) === user.id );
-	const currentUser = findUser( attributes.user_id );
+	const findUser = (userID) =>
+		users.find((user) => Number.parseInt(userID) === user.id);
+	const currentUser = findUser(attributes.user_id);
 
 	// Set the user attribute if missing.
 	attributes.user = attributes.user || currentUser;
@@ -70,46 +70,46 @@ export default withSelect(
 	return (
 		<Fragment>
 			<InspectorControls>
-				<PanelBody title={ __( 'Avatar', 'avatar-privacy' ) }>
+				<PanelBody title={__('Avatar', 'avatar-privacy')}>
 					<PanelRow>
 						<SelectControl
-							label={ __( 'User', 'avatar-privacy' ) }
-							value={ attributes.user_id }
-							options={ users.map( ( user ) => ( {
+							label={__('User', 'avatar-privacy')}
+							value={attributes.user_id}
+							options={users.map((user) => ({
 								label: user.name,
 								value: user.id,
-							} ) ) }
-							onChange={ ( newUser ) =>
-								setAttributes( {
-									user_id: parseInt( newUser ),
-									user: findUser( newUser ),
-								} )
+							}))}
+							onChange={(newUser) =>
+								setAttributes({
+									user_id: Number.parseInt(newUser),
+									user: findUser(newUser),
+								})
 							}
 						/>
 					</PanelRow>
 					<PanelRow>
 						<RangeControl
-							label={ __( 'Avatar Size', 'avatar-privacy' ) }
-							value={ attributes.avatar_size }
-							initialPosition={ attributes.avatar_size }
-							onChange={ ( newSize ) =>
-								setAttributes( { avatar_size: newSize } )
+							label={__('Avatar Size', 'avatar-privacy')}
+							value={attributes.avatar_size}
+							initialPosition={attributes.avatar_size}
+							onChange={(newSize) =>
+								setAttributes({ avatar_size: newSize })
 							}
-							min={ 48 }
-							max={ 240 }
+							min={48}
+							max={240}
 						/>
 					</PanelRow>
 				</PanelBody>
 			</InspectorControls>
 			<img
-				width={ attributes.avatar_size }
-				src={ attributes.user.avatar_urls[ 96 ] } // Available pixel sizes: 24, 48, 96.
-				alt={ sprintf(
-					/* translators: user display name */
-					__( 'Avatar of %s', 'avatar-privacy' ),
+				width={attributes.avatar_size}
+				src={attributes.user.avatar_urls[96]} // Available pixel sizes: 24, 48, 96.
+				alt={sprintf(
+					/* translators: %s user display name */
+					__('Avatar of %s', 'avatar-privacy'),
 					attributes.user.name
-				) }
+				)}
 			/>
 		</Fragment>
 	);
-} );
+});

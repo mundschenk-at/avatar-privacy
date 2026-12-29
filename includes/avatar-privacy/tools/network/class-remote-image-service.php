@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2020-2023 Peter Putzer.
+ * Copyright 2020-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -46,7 +46,7 @@ class Remote_Image_Service {
 	 *
 	 * @var Cache
 	 */
-	private $cache;
+	private Cache $cache;
 
 	/**
 	 * The hashing helper.
@@ -55,7 +55,7 @@ class Remote_Image_Service {
 	 *
 	 * @var Hasher
 	 */
-	private $hasher;
+	private Hasher $hasher;
 
 	/**
 	 * The images editor.
@@ -64,7 +64,7 @@ class Remote_Image_Service {
 	 *
 	 * @var Editor
 	 */
-	private $editor;
+	private Editor $editor;
 
 	/**
 	 * The hashes database table.
@@ -73,7 +73,7 @@ class Remote_Image_Service {
 	 *
 	 * @var Hashes_Table
 	 */
-	private $table;
+	private Hashes_Table $table;
 
 	const IDENTIFIER_TYPE    = 'image-url';
 	const URL_CACHE_DURATION = 24 * \HOUR_IN_SECONDS;
@@ -105,7 +105,7 @@ class Remote_Image_Service {
 	 *
 	 * @return string      The image data (or an empty string on error).
 	 */
-	public function get_image( $url, $size, $mimetype ) {
+	public function get_image( string $url, int $size, string $mimetype ): string {
 		// Retrieve remote image.
 		$image = \wp_remote_retrieve_body(
 			\wp_remote_get( $url )
@@ -133,7 +133,7 @@ class Remote_Image_Service {
 	 *
 	 * @return bool
 	 */
-	public function validate_image_url( $maybe_url, $context ) {
+	public function validate_image_url( string $maybe_url, string $context ): bool {
 		/**
 		 * Filters whether remote default icon URLs (i.e. having a different domain) are allowed.
 		 *
@@ -173,7 +173,7 @@ class Remote_Image_Service {
 	 *
 	 * @return string
 	 */
-	public function get_hash( $url ) {
+	public function get_hash( string $url ): string {
 		// Generate hash.
 		$hash = $this->hasher->get_hash( $url );
 
@@ -206,7 +206,7 @@ class Remote_Image_Service {
 	 *
 	 * @return string|false
 	 */
-	public function get_image_url( $hash ) {
+	public function get_image_url( string $hash ) {
 		global $wpdb;
 
 		// Check cache.

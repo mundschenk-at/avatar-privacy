@@ -540,6 +540,22 @@ class User_Fields_Test extends TestCase {
 	}
 
 	/**
+	 * Tests ::delete_local_avatar.
+	 *
+	 * @covers ::delete_local_avatar
+	 */
+	public function test_delete_local_avatar_invalid_user_id() {
+		$user_id = 0;
+
+		$this->sut->shouldReceive( 'invalidate_local_avatar_cache' )->never();
+
+		Functions\expect( 'get_user_meta' )->never();
+		Functions\expect( 'delete_user_meta' )->never();
+
+		$this->assertSame( false, $this->sut->delete_local_avatar( $user_id ) );
+	}
+
+	/**
 	 * Tests ::invalidate_local_avatar_cache.
 	 *
 	 * @covers ::invalidate_local_avatar_cache
@@ -830,6 +846,19 @@ class User_Fields_Test extends TestCase {
 		$this->sut->shouldReceive( 'delete_local_avatar' )->once()->with( $user_id )->andReturn( $avatar_del );
 
 		$this->assertSame( $result, $this->sut->delete( $user_id ) );
+	}
+
+	/**
+	 * Tests ::delete with an invalid user ID.
+	 *
+	 * @covers ::delete
+	 */
+	public function test_delete_invalid_user_id() {
+
+		Functions\expect( 'delete_user_meta' )->never();
+		$this->sut->shouldReceive( 'delete_local_avatar' )->never();
+
+		$this->assertSame( 0, $this->sut->delete( 0 ) );
 	}
 
 	/**

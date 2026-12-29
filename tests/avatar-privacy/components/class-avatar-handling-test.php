@@ -414,10 +414,10 @@ class Avatar_Handling_Test extends TestCase {
 	 */
 	public function provide_should_show_gravatar_data() {
 		return [
-			[ false, false, '', false ], // No validation.
-			[ true, false, '', true ], // No validation.
-			[ true, true, false, false ], // Failed validation.
-			[ true, true, 'image/png', true ], // Successful validaton.
+			'No check, no gravatar'           => [ false, false, '', false ],
+			'No check, with gravatar'         => [ true, false, '', true ],
+			'Failed check, with gravatar'     => [ true, true, '', false ],
+			'Successful check, with gravatar' => [ true, true, 'image/png', true ],
 		];
 	}
 
@@ -533,7 +533,7 @@ class Avatar_Handling_Test extends TestCase {
 					$user->ID = $user_id;
 					$this->registered_user->shouldReceive( 'allows_anonymous_commenting' )->once()->with( $user_id )->andReturn( 'true' );
 				} else {
-					$user = false;
+					$user = null;
 				}
 
 				$this->registered_user->shouldReceive( 'get_user_by_email' )->once()->with( $query )->andReturn( $user );

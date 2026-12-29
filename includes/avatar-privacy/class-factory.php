@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2024 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -90,9 +90,9 @@ class Factory extends Dice {
 	/**
 	 * The factory instance.
 	 *
-	 * @var Factory|null
+	 * @var Factory
 	 */
-	private static $factory;
+	private static Factory $factory;
 
 	/**
 	 * Creates a new instance.
@@ -111,7 +111,7 @@ class Factory extends Dice {
 	 * @throws Object_Factory_Exception An exception is thrown if the factory cannot
 	 *                                  be created.
 	 */
-	public static function get() {
+	public static function get(): Factory {
 		if ( ! isset( self::$factory ) ) {
 
 			// Create factory.
@@ -137,7 +137,7 @@ class Factory extends Dice {
 	 *
 	 * @phpstan-return array<class-string|string,mixed[]>
 	 */
-	protected function get_rules() {
+	protected function get_rules(): array {
 		return [
 			// Shared helpers.
 			Cache::class                                            => self::SHARED,
@@ -283,7 +283,7 @@ class Factory extends Dice {
 	 *
 	 * @return string
 	 */
-	protected function get_plugin_version( $plugin_file ) {
+	protected function get_plugin_version( string $plugin_file ): string {
 		// Load version from plugin data.
 		if ( ! \function_exists( 'get_plugin_data' ) ) {
 			require_once \ABSPATH . 'wp-admin/includes/plugin.php'; // @phpstan-ignore requireOnce.fileNotFound
@@ -306,7 +306,7 @@ class Factory extends Dice {
 	 *
 	 * @phpstan-return array<int, array<string, class-string<Component>>>
 	 */
-	protected function get_components() {
+	protected function get_components(): array {
 		return [
 			[ self::INSTANCE => Components\Setup::class ],
 			[ self::INSTANCE => Components\Image_Proxy::class ],
@@ -338,7 +338,7 @@ class Factory extends Dice {
 	 *
 	 * @phpstan-return array<array<self::INSTANCE, class-string<Default_Icons\Icon_Provider>>>
 	 */
-	protected function get_default_icons() {
+	protected function get_default_icons(): array {
 		return [
 			// These are sorted as the should appear for selection in the discussion settings.
 			[ self::INSTANCE => Static_Icons\Mystery_Icon_Provider::class ],
@@ -372,7 +372,7 @@ class Factory extends Dice {
 	 *
 	 * @phpstan-return array<array<self::INSTANCE, class-string<Integrations\Plugin_Integration>>>
 	 */
-	protected function get_plugin_integrations() {
+	protected function get_plugin_integrations(): array {
 		return [
 			[ self::INSTANCE => Integrations\BBPress_Integration::class ],
 			[ self::INSTANCE => Integrations\BuddyPress_Integration::class ],
@@ -401,7 +401,7 @@ class Factory extends Dice {
 	 *
 	 * @phpstan-return array<array<self::INSTANCE, class-string<CLI\Command>>>
 	 */
-	protected function get_cli_commands() {
+	protected function get_cli_commands(): array {
 		return [
 			[ self::INSTANCE => CLI\Cron_Command::class ],
 			[ self::INSTANCE => CLI\Database_Command::class ],
@@ -426,7 +426,7 @@ class Factory extends Dice {
 	 *
 	 * @phpstan-return array<array<self::INSTANCE, class-string<Database\Table>>>
 	 */
-	protected function get_database_tables() {
+	protected function get_database_tables(): array {
 		$classes = [
 			Database\Comment_Author_Table::class,
 			Database\Hashes_Table::class,
@@ -456,7 +456,7 @@ class Factory extends Dice {
 	 *
 	 * @phpstan-return array<array<self::INSTANCE, class-string<Avatar_Handler>>>
 	 */
-	protected function get_avatar_handlers() {
+	protected function get_avatar_handlers(): array {
 		return [
 			'avatar_privacy_user_avatar_icon_url' => [ self::INSTANCE => User_Avatar_Handler::class ],
 			'avatar_privacy_gravatar_icon_url'    => [ self::INSTANCE => Gravatar_Cache_Handler::class ],
@@ -479,7 +479,7 @@ class Factory extends Dice {
 	 *
 	 * @phpstan-return array{ 0: ConfigData, 1: ConfigData, 2: ConfigData }
 	 */
-	protected function get_user_form_parameters( $instance ) {
+	protected function get_user_form_parameters( string $instance ): array {
 		switch ( $instance ) {
 			case self::USERFORM_PROFILE_INSTANCE:
 				$use_gravatar    = [

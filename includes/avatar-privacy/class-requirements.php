@@ -67,7 +67,7 @@ class Requirements extends \Mundschenk\WP_Requirements {
 	 *
 	 * @phpstan-return array<int, array{ enable_key: string, check: callable, notice: callable }>
 	 */
-	protected function get_requirements() {
+	protected function get_requirements(): array {
 		$requirements   = parent::get_requirements();
 		$requirements[] = [
 			'enable_key' => 'gd',
@@ -88,7 +88,7 @@ class Requirements extends \Mundschenk\WP_Requirements {
 	 *
 	 * @return bool
 	 */
-	protected function check_gd_support() {
+	protected function check_gd_support(): bool {
 		return \function_exists( 'imagecreatefrompng' )
 			&& \function_exists( 'imagecopy' )
 			&& \function_exists( 'imagepng' )
@@ -100,7 +100,7 @@ class Requirements extends \Mundschenk\WP_Requirements {
 	 *
 	 * @return void
 	 */
-	public function admin_notices_gd_incompatible() {
+	public function admin_notices_gd_incompatible(): void {
 		$this->display_error_notice(
 			/* translators: 1: plugin name 2: GD documentation URL */
 			\__( 'The activated plugin %1$s requires the GD PHP extension to be enabled on your server. Please deactivate this plugin, or <a href="%2$s">enable the extension</a>.', 'avatar-privacy' ),
@@ -115,7 +115,7 @@ class Requirements extends \Mundschenk\WP_Requirements {
 	 *
 	 * @return bool
 	 */
-	protected function check_uploads_writable() {
+	protected function check_uploads_writable(): bool {
 		$uploads = \wp_get_upload_dir();
 
 		return \wp_is_writable( $uploads['basedir'] );
@@ -126,7 +126,7 @@ class Requirements extends \Mundschenk\WP_Requirements {
 	 *
 	 * @return void
 	 */
-	public function admin_notices_uploads_not_writable() {
+	public function admin_notices_uploads_not_writable(): void {
 		$this->display_error_notice(
 			/* translators: 1: plugin name */
 			\__( 'The activated plugin %1$s requires write access to the WordPress uploads folder on your server. Please check the folder\'s permissions, or deactivate this plugin.', 'avatar-privacy' ),

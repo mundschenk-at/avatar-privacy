@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2023 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -50,7 +50,7 @@ class Custom_Icon_Provider extends Abstract_Icon_Provider {
 	 *
 	 * @var Filesystem_Cache
 	 */
-	private $file_cache;
+	private Filesystem_Cache $file_cache;
 
 	/**
 	 * The settings API.
@@ -59,14 +59,14 @@ class Custom_Icon_Provider extends Abstract_Icon_Provider {
 	 *
 	 * @var Default_Avatars
 	 */
-	private $default_avatars;
+	private Default_Avatars $default_avatars;
 
 	/**
 	 * The image editor support class.
 	 *
 	 * @var Images\Editor
 	 */
-	private $images;
+	private Images\Editor $images;
 
 	/**
 	 * Creates a new instance.
@@ -96,7 +96,7 @@ class Custom_Icon_Provider extends Abstract_Icon_Provider {
 	 *
 	 * @return string
 	 */
-	public function get_icon_url( $identity, $size, bool $force = false ) {
+	public function get_icon_url( string $identity, int $size, bool $force = false ): string {
 		// Abort if no custom image has been set.
 		$default = \includes_url( 'images/blank.gif' );
 		$icon    = $this->default_avatars->get_custom_default_avatar();
@@ -133,7 +133,7 @@ class Custom_Icon_Provider extends Abstract_Icon_Provider {
 	 *
 	 * @return string
 	 */
-	public function get_name() {
+	public function get_name(): string {
 		return \__( 'Custom', 'avatar-privacy' );
 	}
 }

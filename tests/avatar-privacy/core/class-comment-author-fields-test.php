@@ -237,7 +237,7 @@ class Comment_Author_Fields_Test extends TestCase {
 	 */
 	public function provide_get_email_data() {
 		return [
-			[ 'should_be_a_hash', (object) [ 'email' => 5 ], 5 ],
+			[ 'should_be_a_hash', (object) [ 'email' => 'foo@example.org' ], 'foo@example.org' ],
 			[ 'should_be_another_hash', null, '' ],
 		];
 	}
@@ -440,7 +440,7 @@ class Comment_Author_Fields_Test extends TestCase {
 					'use_gravatar' => false,
 				],
 			],
-			[ 'foo@bar.org', 5, false, false ],
+			[ 'foo@bar.org', 5, false, null ],
 		];
 	}
 
@@ -463,7 +463,7 @@ class Comment_Author_Fields_Test extends TestCase {
 			$this->sut->shouldReceive( 'get_log_message' )->once()->with( $comment_id )->andReturn( 'my log message' );
 			$this->sut->shouldReceive( 'insert' )->once()->with( $email, $use_gravatar, m::type( 'string' ) );
 		} else {
-			if ( $data->use_gravatar !== $use_gravatar ) {
+			if ( $data->use_gravatar !== (int) $use_gravatar ) {
 				$this->sut->shouldReceive( 'get_log_message' )->once()->with( $comment_id )->andReturn( 'my log message' );
 				$this->sut->shouldReceive( 'update' )->once()->with( $data->id, $data->email, m::type( 'array' ) );
 			}

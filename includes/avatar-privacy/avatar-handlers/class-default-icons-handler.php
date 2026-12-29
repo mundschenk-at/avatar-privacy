@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2023 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -87,7 +87,7 @@ class Default_Icons_Handler implements Avatar_Handler {
 	 *
 	 * @return Icon_Provider[]
 	 */
-	protected function get_provider_mapping() {
+	protected function get_provider_mapping(): array {
 		if ( empty( $this->icon_provider_mapping ) ) {
 			foreach ( $this->icon_providers as $provider ) {
 				foreach ( $provider->get_provided_types() as $type ) {
@@ -119,7 +119,7 @@ class Default_Icons_Handler implements Avatar_Handler {
 	 *
 	 * @phpstan-param AvatarArguments $args
 	 */
-	public function get_url( $url, $hash, $size, array $args ) {
+	public function get_url( string $url, string $hash, int $size, array $args ): string {
 		$defaults = [
 			'type'  => '',
 			'force' => false,
@@ -159,7 +159,7 @@ class Default_Icons_Handler implements Avatar_Handler {
 	 *
 	 * @return bool              Returns `true` if successful, `false` otherwise.
 	 */
-	public function cache_image( $type, $hash, $size, $subdir, $extension ) {
+	public function cache_image( string $type, string $hash, int $size, string $subdir, string $extension ): bool {
 		return ! empty( $this->get_url( '', $hash, $size, [ 'type' => $type ] ) );
 	}
 
@@ -170,9 +170,13 @@ class Default_Icons_Handler implements Avatar_Handler {
 	 *
 	 * @return string[] The modified default avatar array.
 	 */
-	public function avatar_defaults( $avatar_defaults ) {
+	public function avatar_defaults( array $avatar_defaults ): array {
 		// Remove Gravatar logo.
 		unset( $avatar_defaults['gravatar_default'] );
+
+		// Temporarily remove unsuported Gravatar types (initials and colors).
+		unset( $avatar_defaults['initials'] );
+		unset( $avatar_defaults['color'] );
 
 		// Add non-default icons.
 		foreach ( $this->icon_providers as $provider ) {
@@ -194,7 +198,7 @@ class Default_Icons_Handler implements Avatar_Handler {
 	 *
 	 * @return string
 	 */
-	public function get_type() {
+	public function get_type(): string {
 		return '';
 	}
 }

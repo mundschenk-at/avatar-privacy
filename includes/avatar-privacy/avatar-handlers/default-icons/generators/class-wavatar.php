@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2023 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  * Copyright 2007-2008 Shamus Young.
  *
  * This program is free software; you can redistribute it and/or
@@ -170,7 +170,7 @@ class Wavatar extends PNG_Parts_Generator {
 	 * @phpstan-param  RandomizedParts $parts
 	 * @phpstan-return AdditionalArguments
 	 */
-	protected function get_additional_arguments( $seed, $size, array $parts ) {
+	protected function get_additional_arguments( string $seed, int $size, array $parts ): array {
 		// Also randomize the colors.
 		return [
 			self::HUE_BACKGROUND => $this->get_hue( $seed, self::HUE_BACKGROUND ),
@@ -182,16 +182,17 @@ class Wavatar extends PNG_Parts_Generator {
 	 * Renders the avatar from its parts, using any of the given additional arguments.
 	 *
 	 * @since  2.5.0 Returns a resource or GdImage instance, depending on the PHP version.
+	 * @since  3.0.0 Always returns a GdImage instance.
 	 *
 	 * @param  array $parts The (randomized) avatar parts.
 	 * @param  array $args  Any additional arguments defined by the subclass.
 	 *
-	 * @return resource|GdImage
+	 * @return GdImage
 	 *
 	 * @phpstan-param RandomizedParts     $parts
 	 * @phpstan-param AdditionalArguments $args
 	 */
-	protected function render_avatar( array $parts, array $args ) {
+	protected function render_avatar( array $parts, array $args ): GdImage {
 		// Create background.
 		$avatar = $this->create_image( 'white' );
 
@@ -218,7 +219,7 @@ class Wavatar extends PNG_Parts_Generator {
 	 *
 	 * @return int
 	 */
-	protected function get_random_part_index( $type, $count ) {
+	protected function get_random_part_index( string $type, int $count ): int {
 		return $this->seed( $this->current_seed, self::SEED_INDEX[ $type ], 2, $count );
 	}
 
@@ -234,7 +235,7 @@ class Wavatar extends PNG_Parts_Generator {
 	 *
 	 * @return int
 	 */
-	protected function seed( $seed, $index, $length, $modulo ) {
+	protected function seed( string $seed, int $index, int $length, int $modulo ): int {
 		return \hexdec( \substr( $seed, $index, $length ) ) % $modulo;
 	}
 
@@ -251,7 +252,7 @@ class Wavatar extends PNG_Parts_Generator {
 	 * @phpstan-param  self::HUE_* $seed_index
 	 * @phpstan-return NormalizedHue
 	 */
-	protected function get_hue( string $seed, string $seed_index ) {
+	protected function get_hue( string $seed, string $seed_index ): int {
 		/**
 		 * Generate hue from seed.
 		 *
@@ -270,7 +271,7 @@ class Wavatar extends PNG_Parts_Generator {
 	 *
 	 * @return string|false
 	 */
-	public function build( $seed, $size ) {
+	public function build( string $seed, int $size ) {
 		// Save seed for part randomization.
 		$this->current_seed = $seed;
 

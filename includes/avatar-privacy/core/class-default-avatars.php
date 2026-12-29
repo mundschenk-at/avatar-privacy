@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2020-2024 Peter Putzer.
+ * Copyright 2020-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -109,7 +109,7 @@ class Default_Avatars implements API {
 	 *
 	 * @return string
 	 */
-	public function get_hash( $site_id ) {
+	public function get_hash( int $site_id ): string {
 		return $this->hasher->get_hash( "custom-default-{$site_id}" );
 	}
 
@@ -125,7 +125,7 @@ class Default_Avatars implements API {
 	 *
 	 * @phpstan-return AvatarDefinition|array{}
 	 */
-	public function get_custom_default_avatar() {
+	public function get_custom_default_avatar(): array {
 		$avatar = $this->settings->get( Settings::UPLOAD_CUSTOM_DEFAULT_AVATAR );
 		if ( ! \is_array( $avatar ) || empty( $avatar['file'] ) ) {
 			$avatar = [];
@@ -153,7 +153,7 @@ class Default_Avatars implements API {
 	 * @throws File_Deletion_Exception   An exception is thrown if the previously
 	 *                                   set image could not be deleted.
 	 */
-	public function set_custom_default_avatar( $image_url ) {
+	public function set_custom_default_avatar( string $image_url ): void {
 		$filename = \parse_url( $image_url, \PHP_URL_PATH ); // phpcs:ignore WordPress.WP.AlternativeFunctions.parse_url_parse_url -- we only support PHP 7.0 and higher.
 		if ( empty( $filename ) ) {
 			throw new \InvalidArgumentException( \esc_html( "Malformed URL {$image_url}" ) );
@@ -188,7 +188,7 @@ class Default_Avatars implements API {
 	 * @throws File_Deletion_Exception An exception is thrown if the previously
 	 *                                 set image could not be deleted.
 	 */
-	public function delete_custom_default_avatar() {
+	public function delete_custom_default_avatar(): void {
 		$this->store_custom_default_avatar_data( [] );
 	}
 
@@ -202,7 +202,7 @@ class Default_Avatars implements API {
 	 * @throws File_Deletion_Exception An exception is thrown if the previously
 	 *                                 set image could not be deleted.
 	 */
-	protected function store_custom_default_avatar_data( array $avatar_data ) {
+	protected function store_custom_default_avatar_data( array $avatar_data ): void {
 		// Delete old images.
 		if ( ! $this->delete_custom_default_avatar_image_file() ) {
 			throw new File_Deletion_Exception( 'Could not delete previous avatar image.' );
@@ -223,7 +223,7 @@ class Default_Avatars implements API {
 	 *
 	 * @return bool
 	 */
-	public function delete_custom_default_avatar_image_file() {
+	public function delete_custom_default_avatar_image_file(): bool {
 		// Delete original upload if it exists.
 		$icon = $this->get_custom_default_avatar();
 		if ( empty( $icon['file'] ) || ( \file_exists( $icon['file'] ) && delete_file( $icon['file'] ) ) ) {
@@ -242,7 +242,7 @@ class Default_Avatars implements API {
 	 *
 	 * @return void
 	 */
-	public function invalidate_custom_default_avatar_cache( $site_id ) {
+	public function invalidate_custom_default_avatar_cache( int $site_id ): void {
 		$this->file_cache->invalidate( 'custom', "#/{$this->get_hash( $site_id )}-[1-9][0-9]*\.[a-z]{3}\$#" );
 	}
 
@@ -256,7 +256,7 @@ class Default_Avatars implements API {
 	 *
 	 * @return string
 	 */
-	public function get_custom_default_avatar_filename( $filename ) {
+	public function get_custom_default_avatar_filename( string $filename ): string {
 		$extension = \pathinfo( $filename, \PATHINFO_EXTENSION );
 		$filename  = 'custom-default-icon';
 

@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2024 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  * Copyright 2012-2013 Johannes Freudendahl.
  *
  * This program is free software; you can redistribute it and/or
@@ -46,21 +46,21 @@ class Gravatar_Service {
 	 *
 	 * @var string[]
 	 */
-	private $validation_cache = [];
+	private array $validation_cache = [];
 
 	/**
 	 * The transients handler.
 	 *
 	 * @var Transients
 	 */
-	private $transients;
+	private Transients $transients;
 
 	/**
 	 * The site transients handler.
 	 *
 	 * @var Site_Transients
 	 */
-	private $site_transients;
+	private Site_Transients $site_transients;
 
 	/**
 	 * The image editor.
@@ -69,7 +69,7 @@ class Gravatar_Service {
 	 *
 	 * @var Editor
 	 */
-	private $editor;
+	private Editor $editor;
 
 	/**
 	 * Creates a new instance.
@@ -95,7 +95,7 @@ class Gravatar_Service {
 	 *
 	 * @return string         The image data.
 	 */
-	public function get_image( $email, $size, $rating ) {
+	public function get_image( string $email, int $size, string $rating ): string {
 		$image = \wp_remote_retrieve_body(
 			\wp_remote_get( $this->get_url( $email, $size, $rating ) )
 		);
@@ -117,7 +117,7 @@ class Gravatar_Service {
 	 *
 	 * @return string
 	 */
-	public function get_url( $email, $size = 80, $rating = 'x' ) {
+	public function get_url( string $email, int $size = 80, string $rating = 'x' ): string {
 		$args = [
 			'd' => '404', // We are never interested in gravatar default images.
 			's' => empty( $size ) ? '' : $size,
@@ -136,7 +136,7 @@ class Gravatar_Service {
 	 *
 	 * @return string
 	 */
-	protected function get_hash( $email ) {
+	protected function get_hash( string $email ): string {
 		return \md5( \strtolower( \trim( $email ) ) );
 	}
 
@@ -154,7 +154,7 @@ class Gravatar_Service {
 	 *                          reached, or answered with a different error code, or if no e-mail address
 	 *                          was given.
 	 */
-	public function validate( $email = '', $age = 0 ) {
+	public function validate( string $email = '', int $age = 0 ): string {
 		// Make sure we have a real address to check.
 		if ( empty( $email ) ) {
 			return '';
@@ -187,7 +187,7 @@ class Gravatar_Service {
 	 * @return string                        Returns the image MIME type if successful,
 	 *                                       or the empty string otherwise.
 	 */
-	protected function validate_and_cache( Transients_Helper $transients, $email, $hash, $age ) {
+	protected function validate_and_cache( Transients_Helper $transients, string $email, string $hash, int $age ): string {
 		$transient_key = "check_{$hash}";
 		$result        = $transients->get( $transient_key );
 		if ( \is_string( $result ) ) {
@@ -219,7 +219,7 @@ class Gravatar_Service {
 	 *                       string there is no Gravatar for the e-mail address,
 	 *                       and `false` in case of an error.
 	 */
-	protected function ping_gravatar( $email ) {
+	protected function ping_gravatar( string $email ) {
 		// Ask gravatar.com.
 		$response = \wp_remote_head( $this->get_url( $email ) );
 		if ( $response instanceof \WP_Error ) {
@@ -260,7 +260,7 @@ class Gravatar_Service {
 	 *
 	 * @return int
 	 */
-	protected function calculate_caching_duration( $result, $age ) {
+	protected function calculate_caching_duration( $result, int $age ): int {
 		// Cache the result across all blogs (a YES for 1 week, a NO for 10 minutes
 		// or longer, depending on the age of the object (comment, post), since a
 		// YES basically shouldn't change, but a NO might change when the user

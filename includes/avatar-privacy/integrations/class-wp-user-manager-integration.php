@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2019-2023 Peter Putzer.
+ * Copyright 2019-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -78,14 +78,14 @@ class WP_User_Manager_Integration implements Plugin_Integration {
 	 *
 	 * @return bool
 	 */
-	public function check() {
+	public function check(): bool {
 		return \class_exists( \WP_User_Manager::class ) && \function_exists( 'wpum_get_option' ) && \wpum_get_option( 'custom_avatars' );
 	}
 
 	/**
 	 * Activate the integration.
 	 */
-	public function run() {
+	public function run(): void {
 		// Disable profile image uploading.
 		\add_filter( 'avatar_privacy_profile_picture_upload_disabled', '__return_true' );
 
@@ -111,7 +111,7 @@ class WP_User_Manager_Integration implements Plugin_Integration {
 	 * @phpstan-param  AvatarDefinition|null $avatar
 	 * @phpstan-return AvatarDefinition|null
 	 */
-	public function enable_wpusermanager_user_avatars( ?array $avatar, $user_id ) {
+	public function enable_wpusermanager_user_avatars( ?array $avatar, int $user_id ): ?array {
 		$file = \carbon_get_user_meta( $user_id, self::WP_USER_MANAGER_META_KEY );
 
 		if ( \is_string( $file ) && ! empty( $file ) ) {
@@ -138,7 +138,7 @@ class WP_User_Manager_Integration implements Plugin_Integration {
 	 *
 	 * @return bool
 	 */
-	public function maybe_mark_user_avater_for_cache_flushing( $save, $value, Field $field ) {
+	public function maybe_mark_user_avater_for_cache_flushing( bool $save, $value, Field $field ): bool {
 		if ( $field->get_base_name() === self::WP_USER_MANAGER_META_KEY ) {
 			$this->flush_cache = true;
 		}
@@ -153,7 +153,7 @@ class WP_User_Manager_Integration implements Plugin_Integration {
 	 *
 	 * @return void
 	 */
-	public function maybe_flush_cache_after_saving_user_avatar( $user_id ) {
+	public function maybe_flush_cache_after_saving_user_avatar( int $user_id ): void {
 		if ( $this->flush_cache ) {
 			$this->user_fields->invalidate_local_avatar_cache( $user_id );
 		}

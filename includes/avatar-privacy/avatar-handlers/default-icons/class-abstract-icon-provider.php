@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2023 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -72,7 +72,7 @@ abstract class Abstract_Icon_Provider implements Icon_Provider {
 	 *
 	 * @return bool
 	 */
-	public function provides( $type ) {
+	public function provides( string $type ): bool {
 		return isset( $this->valid_types[ $type ] );
 	}
 
@@ -83,7 +83,7 @@ abstract class Abstract_Icon_Provider implements Icon_Provider {
 	 *
 	 * @return string[]
 	 */
-	public function get_provided_types() {
+	public function get_provided_types(): array {
 		return \array_keys( $this->valid_types );
 	}
 
@@ -98,7 +98,7 @@ abstract class Abstract_Icon_Provider implements Icon_Provider {
 	 *
 	 * @return string
 	 */
-	abstract public function get_icon_url( $identity, $size, bool $force = false );
+	abstract public function get_icon_url( string $identity, int $size, bool $force = false ): string;
 
 	/**
 	 * Retrieves the option value (the primary provided type).
@@ -107,7 +107,7 @@ abstract class Abstract_Icon_Provider implements Icon_Provider {
 	 *
 	 * @return string
 	 */
-	public function get_option_value() {
+	public function get_option_value(): string {
 		return $this->primary_type;
 	}
 
@@ -121,7 +121,7 @@ abstract class Abstract_Icon_Provider implements Icon_Provider {
 	 *
 	 * @return string
 	 */
-	public function get_name() {
+	public function get_name(): string {
 		return '';
 	}
 }

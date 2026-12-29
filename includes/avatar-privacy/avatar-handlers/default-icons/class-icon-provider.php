@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2023 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -43,7 +43,7 @@ interface Icon_Provider {
 	 *
 	 * @return bool
 	 */
-	public function provides( $type );
+	public function provides( string $type ): bool;
 
 	/**
 	 * Retrieves all icon types handled by the class.
@@ -52,7 +52,7 @@ interface Icon_Provider {
 	 *
 	 * @return string[]
 	 */
-	public function get_provided_types();
+	public function get_provided_types(): array;
 
 	/**
 	 * Retrieves the default icon.
@@ -65,7 +65,7 @@ interface Icon_Provider {
 	 *
 	 * @return string
 	 */
-	public function get_icon_url( $identity, $size, bool $force = false );
+	public function get_icon_url( string $identity, int $size, bool $force = false ): string;
 
 	/**
 	 * Retrieves the option value (the primary provided type).
@@ -74,7 +74,7 @@ interface Icon_Provider {
 	 *
 	 * @return string
 	 */
-	public function get_option_value();
+	public function get_option_value(): string;
 
 	/**
 	 * Retrieves the user-visible, translated name.
@@ -83,5 +83,5 @@ interface Icon_Provider {
 	 *
 	 * @return string
 	 */
-	public function get_name();
+	public function get_name(): string;
 }

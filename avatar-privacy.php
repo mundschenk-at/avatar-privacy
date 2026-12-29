@@ -66,7 +66,7 @@ require_once __DIR__ . '/vendor/autoload.php';
  *
  * @return void
  */
-function run_avatar_privacy() {
+function run_avatar_privacy(): void {
 
 	// Check plugin requirements.
 	$requirements = new Requirements();

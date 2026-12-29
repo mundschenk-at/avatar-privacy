@@ -74,16 +74,19 @@ class PNG {
 	 * @since  2.5.0 Returns a resource or GdImage instance, depending on the PHP version.
 	 * @since  3.0.0 Always returns a GdImage instance.
 	 *
-	 * @param  string     $type   The type of background to create. Valid: 'white', 'black', 'transparent'.
-	 * @param  int<1,max> $width  Image width in pixels.
-	 * @param  int<1,max> $height Image height in pixels.
+	 * @param  string $type   The type of background to create. Valid: 'white', 'black', 'transparent'.
+	 * @param  int    $width  Image width in pixels.
+	 * @param  int    $height Image height in pixels.
 	 *
 	 * @return GdImage
 	 *
 	 * @throws \InvalidArgumentException Called with an incorrect type.
 	 * @throws PNG_Image_Exception       The image could not be created.
+	 *
+	 * @phpstan-param int<1,max> $width
+	 * @phpstan-param int<1,max> $height
 	 */
-	public function create( $type, $width, $height ) {
+	public function create( string $type, int $width, int $height ): GdImage {
 		$image = \imageCreateTrueColor( $width, $height ); // @phpstan-ignore varTag.nativeType
 
 		// Something went wrong, badly.
@@ -135,7 +138,7 @@ class PNG {
 	 *
 	 * @throws PNG_Image_Exception The image could not be read.
 	 */
-	public function create_from_file( $file ) {
+	public function create_from_file( string $file ): GdImage {
 		/**
 		 * A bitmap image.
 		 *
@@ -171,7 +174,7 @@ class PNG {
 	 *
 	 * @throws PNG_Image_Exception       The image could not be copied.
 	 */
-	public function combine( GdImage $base, GdImage $image, $width, $height ) {
+	public function combine( GdImage $base, GdImage $image, int $width, int $height ): void {
 		// Copy the image to the base.
 		$result = \imageCopy( $base, $image, 0, 0, 0, 0, $width, $height ); // @phpstan-ignore argument.type,argument.type
 
@@ -202,7 +205,7 @@ class PNG {
 	 * @phpstan-param PercentValue  $saturation
 	 * @phpstan-param PercentValue  $lightness
 	 */
-	public function fill_hsl( GdImage $image, $hue, $saturation, $lightness, $x, $y ) {
+	public function fill_hsl( GdImage $image, int $hue, int $saturation, int $lightness, int $x, int $y ): void {
 		list( $red, $green, $blue ) = $this->color->hsl_to_rgb( $hue, $saturation, $lightness );
 		$color                      = \imageColorAllocate( $image, $red, $green, $blue ); // @phpstan-ignore argument.type
 

@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2024 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -124,7 +124,7 @@ class User_Fields implements API {
 	 *
 	 * @return string|false The hashed email, or `false` on failure.
 	 */
-	public function get_hash( $user_id ) {
+	public function get_hash( int $user_id ) {
 		$hash = \get_user_meta( $user_id, self::EMAIL_HASH_META_KEY, true );
 
 		if ( ! \is_string( $hash ) || empty( $hash ) ) {
@@ -147,7 +147,7 @@ class User_Fields implements API {
 	 *
 	 * @return \WP_User|null
 	 */
-	public function get_user_by_hash( $hash ) {
+	public function get_user_by_hash( string $hash ): ?\WP_User {
 		// No extra caching necessary, WP Core already does that for us.
 		$args  = [
 			'number'       => 1,
@@ -176,7 +176,7 @@ class User_Fields implements API {
 	 *
 	 * @return \WP_User|null
 	 */
-	public function get_user_by_email( $email ) {
+	public function get_user_by_email( string $email ): ?\WP_User {
 		if ( isset( $this->user_by_email[ $email ] ) || \array_key_exists( $email, $this->user_by_email ) ) {
 			return $this->user_by_email[ $email ];
 		}
@@ -206,7 +206,7 @@ class User_Fields implements API {
 	 *
 	 * @phpstan-return AvatarDefinition|array{}
 	 */
-	public function get_local_avatar( $user_id ) {
+	public function get_local_avatar( int $user_id ): array {
 		/**
 		 * Filters whether to retrieve the user avatar early. If the filtered result
 		 * contains both a filename and a MIME type, those will be returned immediately.
@@ -253,7 +253,7 @@ class User_Fields implements API {
 	 * @throws Upload_Handling_Exception An exceptions is thrown if the sideloading
 	 *                                   fails for some reason.
 	 */
-	public function set_local_avatar( $user_id, $image_url ) {
+	public function set_local_avatar( int $user_id, string $image_url ): void {
 		$filename = \parse_url( $image_url, \PHP_URL_PATH ); // phpcs:ignore WordPress.WP.AlternativeFunctions.parse_url_parse_url -- we only support PHP 7.0 and higher.
 		if ( empty( $filename ) ) {
 			throw new \InvalidArgumentException( \esc_html( "Malformed URL {$image_url}" ) );
@@ -277,7 +277,7 @@ class User_Fields implements API {
 	 *
 	 * @internal
 	 *
-	 * @param  int      $user_id       The user ID.
+	 * @param  int      $user_id The user ID.
 	 * @param  string[] $uploaded_avatar {
 	 *     The uploaded avatar information (the result of Image_File::handle_upload()).
 	 *
@@ -291,7 +291,7 @@ class User_Fields implements API {
 	 *                                   not exist or the upload result does not
 	 *                                   contain the 'file' key.
 	 */
-	public function set_uploaded_local_avatar( $user_id, $uploaded_avatar ) {
+	public function set_uploaded_local_avatar( int $user_id, array $uploaded_avatar ): void {
 		if ( ! $this->user_exists( $user_id ) ) {
 			throw new \InvalidArgumentException( \esc_html( "Invalid user ID {$user_id}" ) );
 		} elseif ( empty( $uploaded_avatar['file'] ) ) {
@@ -316,7 +316,7 @@ class User_Fields implements API {
 	 *
 	 * @return bool
 	 */
-	protected function user_exists( $user_id ) {
+	protected function user_exists( int $user_id ): bool {
 		$args = [
 			'include' => [ $user_id ],
 			'fields'  => 'ID',
@@ -336,14 +336,16 @@ class User_Fields implements API {
 	 *
 	 * @return bool
 	 */
-	public function delete_local_avatar( $user_id ) {
-		// Invalidate cached avatar images.
-		$this->invalidate_local_avatar_cache( $user_id );
+	public function delete_local_avatar( int $user_id ): bool {
+		if ( $user_id > 0 ) {
+			// Invalidate cached avatar images.
+			$this->invalidate_local_avatar_cache( $user_id );
 
-		// Delete original upload.
-		$avatar = \get_user_meta( $user_id, self::USER_AVATAR_META_KEY, true );
-		if ( \is_array( $avatar ) && ! empty( $avatar['file'] ) && \is_string( $avatar['file'] ) && \file_exists( $avatar['file'] ) && delete_file( $avatar['file'] ) ) {
-			return \delete_user_meta( $user_id, self::USER_AVATAR_META_KEY );
+			// Delete original upload.
+			$avatar = \get_user_meta( $user_id, self::USER_AVATAR_META_KEY, true );
+			if ( \is_array( $avatar ) && ! empty( $avatar['file'] ) && \is_string( $avatar['file'] ) && \file_exists( $avatar['file'] ) && delete_file( $avatar['file'] ) ) {
+				return \delete_user_meta( $user_id, self::USER_AVATAR_META_KEY );
+			}
 		}
 
 		return false;
@@ -356,7 +358,7 @@ class User_Fields implements API {
 	 *
 	 * @return void
 	 */
-	public function invalidate_local_avatar_cache( $user_id ) {
+	public function invalidate_local_avatar_cache( int $user_id ): void {
 		$hash = $this->get_hash( $user_id );
 		if ( ! empty( $hash ) ) {
 			$this->file_cache->invalidate( 'user', "#/{$hash}-[1-9][0-9]*\.[a-z]{3}\$#" );
@@ -374,7 +376,7 @@ class User_Fields implements API {
 	 *
 	 * @return string
 	 */
-	public function get_local_avatar_filename( $user_id, $filename ) {
+	public function get_local_avatar_filename( int $user_id, string $filename ): string {
 		$user = \get_user_by( 'id', $user_id );
 		if ( ! $user instanceof \WP_User ) {
 			return $filename;
@@ -392,7 +394,7 @@ class User_Fields implements API {
 	 *
 	 * @return bool
 	 */
-	public function allows_gravatar_use( $user_id ) {
+	public function allows_gravatar_use( int $user_id ): bool {
 		return 'true' === \get_user_meta( $user_id, self::GRAVATAR_USE_META_KEY, true );
 	}
 
@@ -403,7 +405,7 @@ class User_Fields implements API {
 	 *
 	 * @return bool
 	 */
-	public function has_gravatar_policy( $user_id ) {
+	public function has_gravatar_policy( int $user_id ): bool {
 		return ! empty( \get_user_meta( $user_id, self::GRAVATAR_USE_META_KEY, true ) );
 	}
 
@@ -415,7 +417,7 @@ class User_Fields implements API {
 	 *
 	 * @return void
 	 */
-	public function update_gravatar_use( $user_id, $use_gravatar ) {
+	public function update_gravatar_use( int $user_id, bool $use_gravatar ): void {
 		// Use true/false instead of 1/0 since a '0' value is removed from
 		// the database and then we can't differentiate between "has opted-out"
 		// and "never saved a value".
@@ -429,7 +431,7 @@ class User_Fields implements API {
 	 *
 	 * @return bool
 	 */
-	public function allows_anonymous_commenting( $user_id ) {
+	public function allows_anonymous_commenting( int $user_id ): bool {
 		return 'true' === \get_user_meta( $user_id, self::ALLOW_ANONYMOUS_META_KEY, true );
 	}
 
@@ -440,7 +442,7 @@ class User_Fields implements API {
 	 *
 	 * @return bool
 	 */
-	public function has_anonymous_commenting_policy( $user_id ) {
+	public function has_anonymous_commenting_policy( int $user_id ): bool {
 		return ! empty( \get_user_meta( $user_id, self::ALLOW_ANONYMOUS_META_KEY, true ) );
 	}
 
@@ -452,7 +454,7 @@ class User_Fields implements API {
 	 *
 	 * @return void
 	 */
-	public function update_anonymous_commenting( $user_id, $anonymous ) {
+	public function update_anonymous_commenting( int $user_id, bool $anonymous ): void {
 		// Use true/false instead of 1/0 since a '0' value is removed from
 		// the database and then we can't differentiate between "has opted-out"
 		// and "never saved a value".
@@ -474,16 +476,18 @@ class User_Fields implements API {
 	 *
 	 * @return int          The number of removed metadata fields.
 	 */
-	public function delete( $user_id ) {
+	public function delete( int $user_id ): int {
 		$count = 0;
 
-		// Delete the "simple" meta fields.
-		$count += (int) \delete_user_meta( $user_id, self::EMAIL_HASH_META_KEY );
-		$count += (int) \delete_user_meta( $user_id, self::GRAVATAR_USE_META_KEY );
-		$count += (int) \delete_user_meta( $user_id, self::ALLOW_ANONYMOUS_META_KEY );
+		if ( $user_id > 0 ) {
+			// Delete the "simple" meta fields.
+			$count += (int) \delete_user_meta( $user_id, self::EMAIL_HASH_META_KEY );
+			$count += (int) \delete_user_meta( $user_id, self::GRAVATAR_USE_META_KEY );
+			$count += (int) \delete_user_meta( $user_id, self::ALLOW_ANONYMOUS_META_KEY );
 
-		// Also delete a local avatar if one has been set (including all image files).
-		$count += (int) $this->delete_local_avatar( $user_id );
+			// Also delete a local avatar if one has been set (including all image files).
+			$count += (int) $this->delete_local_avatar( $user_id );
+		}
 
 		return $count;
 	}
@@ -503,7 +507,7 @@ class User_Fields implements API {
 	 *
 	 * @return void
 	 */
-	public function remove_orphaned_local_avatar( array $meta_ids, $object_id, $meta_key, $meta_value ) {
+	public function remove_orphaned_local_avatar( array $meta_ids, int $object_id, string $meta_key, $meta_value ): void {
 		if ( self::USER_AVATAR_META_KEY !== $meta_key ) {
 			return;
 		}

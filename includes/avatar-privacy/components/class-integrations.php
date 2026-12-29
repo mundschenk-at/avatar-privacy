@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2022 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -43,7 +43,7 @@ class Integrations implements Component {
 	 *
 	 * @var Plugin_Integration[]
 	 */
-	private $integrations = [];
+	private array $integrations = [];
 
 	/**
 	 * Creates a new instance.
@@ -61,7 +61,7 @@ class Integrations implements Component {
 	 *
 	 * @return void
 	 */
-	public function activate() {
+	public function activate(): void {
 		foreach ( $this->integrations as $integration ) {
 			if ( $integration->check() ) {
 				$integration->run();
@@ -74,7 +74,7 @@ class Integrations implements Component {
 	 *
 	 * @return void
 	 */
-	public function run() {
+	public function run(): void {
 		\add_action( 'plugins_loaded', [ $this, 'activate' ], 1 );
 	}
 }

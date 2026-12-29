@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2019-2023 Peter Putzer.
+ * Copyright 2019-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -86,16 +86,17 @@ class Cat_Avatar extends PNG_Parts_Generator {
 	 * Renders the avatar from its parts, using any of the given additional arguments.
 	 *
 	 * @since  2.5.0 Returns a resource or GdImage instance, depending on the PHP version.
+	 * @since  3.0.0 Always returns a GdImage instance.
 	 *
 	 * @param  array $parts The (randomized) avatar parts.
 	 * @param  array $args  Any additional arguments defined by the subclass.
 	 *
-	 * @return resource|GdImage
+	 * @return GdImage
 	 *
 	 * @phpstan-param RandomizedParts     $parts
 	 * @phpstan-param AdditionalArguments $args
 	 */
-	protected function render_avatar( array $parts, array $args ) {
+	protected function render_avatar( array $parts, array $args ): GdImage {
 		// Create background.
 		$cat = $this->create_image( 'transparent' );
 

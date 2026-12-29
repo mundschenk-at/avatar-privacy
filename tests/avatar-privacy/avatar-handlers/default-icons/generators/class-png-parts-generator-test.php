@@ -326,7 +326,7 @@ class PNG_Parts_Generator_Test extends TestCase {
 	 */
 	public function test_create_image() {
 		$type  = 'white';
-		$image = 'fake resource';
+		$image = \imagecreate( 1, 1 );
 
 		$this->png->shouldReceive( 'create' )->once()->with( $type, $this->size, $this->size )->andReturn( $image );
 

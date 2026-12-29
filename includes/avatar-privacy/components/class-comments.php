@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2021 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  * Copyright 2012-2013 Johannes Freudendahl.
  *
  * This program is free software; you can redistribute it and/or
@@ -60,7 +60,7 @@ class Comments implements Component {
 	 *
 	 * @var Comment_Author_Fields
 	 */
-	private $comment_author;
+	private Comment_Author_Fields $comment_author;
 
 	/**
 	 * The templating handler.
@@ -69,7 +69,7 @@ class Comments implements Component {
 	 *
 	 * @var Template
 	 */
-	private $template;
+	private Template $template;
 
 	/**
 	 * Creates a new instance.
@@ -90,7 +90,7 @@ class Comments implements Component {
 	 *
 	 * @return void
 	 */
-	public function run() {
+	public function run(): void {
 		\add_action( 'init', [ $this, 'init' ] );
 	}
 
@@ -99,7 +99,7 @@ class Comments implements Component {
 	 *
 	 * @return void
 	 */
-	public function init() {
+	public function init(): void {
 		// Add the checkbox to the comment form.
 		\add_filter( 'comment_form_fields', [ $this, 'comment_form_fields' ] );
 
@@ -120,7 +120,7 @@ class Comments implements Component {
 	 *
 	 * @return string[] The modified array of comment fields.
 	 */
-	public function comment_form_fields( $fields ) {
+	public function comment_form_fields( array $fields ): array {
 		// Don't change the form if a user is logged-in or the field already exists.
 		if ( \is_user_logged_in() || isset( $fields['use_gravatar'] ) ) {
 			return $fields;
@@ -180,7 +180,7 @@ class Comments implements Component {
 	 *     @type string $field           The index ('url', 'email', etc.) of the field where the checkbox should be inserted.
 	 * }
 	 */
-	protected function get_position( array $fields ) {
+	protected function get_position( array $fields ): array {
 		if ( isset( $fields['cookies'] ) ) {
 			// If the `cookies` field exists, add the checkbox just before.
 			$before_or_after = 'before';
@@ -210,7 +210,7 @@ class Comments implements Component {
 	 *
 	 * @return string
 	 */
-	public static function get_gravatar_checkbox() {
+	public static function get_gravatar_checkbox(): string {
 		/**
 		 * The share Comments component.
 		 *
@@ -230,7 +230,7 @@ class Comments implements Component {
 	 *
 	 * @return string
 	 */
-	public function get_gravatar_checkbox_markup( $partial = 'public/partials/comments/use-gravatar.php' ) {
+	public function get_gravatar_checkbox_markup( string $partial = 'public/partials/comments/use-gravatar.php' ): string {
 		// Determine if the checkbox should be checked.
 		$args = [
 			'template'   => $this->template,
@@ -250,7 +250,7 @@ class Comments implements Component {
 	 *
 	 * @return bool
 	 */
-	protected function is_gravatar_prechecked() {
+	protected function is_gravatar_prechecked(): bool {
 		// Default is unchecked.
 		$is_checked = false;
 
@@ -275,7 +275,7 @@ class Comments implements Component {
 	 *
 	 * @return void
 	 */
-	public function comment_post( $comment_id, $comment_approved ) {
+	public function comment_post( int $comment_id, string $comment_approved ): void {
 		// Don't save anything for spam comments, trackbacks/pingbacks, and registered user's comments.
 		if ( 'spam' === $comment_approved ) {
 			return;
@@ -297,7 +297,7 @@ class Comments implements Component {
 		}
 
 		// Save the 'use gravatar' value.
-		$use_gravatar = ( isset( $_POST[ self::CHECKBOX_FIELD_NAME ] ) && ( 'true' === $_POST[ self::CHECKBOX_FIELD_NAME ] ) ) ? 1 : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		$use_gravatar = ( isset( $_POST[ self::CHECKBOX_FIELD_NAME ] ) && ( 'true' === $_POST[ self::CHECKBOX_FIELD_NAME ] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
 		$this->comment_author->update_gravatar_use( $comment->comment_author_email, $comment_id, $use_gravatar );
 	}
 
@@ -310,7 +310,7 @@ class Comments implements Component {
 	 *
 	 * @return void
 	 */
-	public function set_comment_cookies( \WP_Comment $comment, \WP_User $user, $cookies_consent = true ) {
+	public function set_comment_cookies( \WP_Comment $comment, \WP_User $user, bool $cookies_consent = true ): void {
 		// If the user already exists, or the user opted out of cookies, don't set cookies.
 		if ( $user->exists() ) {
 			return;

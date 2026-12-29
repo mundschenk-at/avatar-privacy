@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2023 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -43,7 +43,7 @@ class Static_Icon_Provider extends Abstract_Icon_Provider {
 	 *
 	 * @var string
 	 */
-	protected $icon_basename;
+	protected string $icon_basename;
 
 	/**
 	 * Creates a new instance.
@@ -54,7 +54,7 @@ class Static_Icon_Provider extends Abstract_Icon_Provider {
 	 * @param string[]|string $types    Either a single identifier string or an array thereof.
 	 * @param string          $basename The icon basename (without extension or size suffix).
 	 */
-	public function __construct( $types, $basename ) {
+	public function __construct( $types, string $basename ) {
 		parent::__construct( (array) $types );
 
 		$this->icon_basename = $basename;
@@ -71,7 +71,7 @@ class Static_Icon_Provider extends Abstract_Icon_Provider {
 	 *
 	 * @return string
 	 */
-	public function get_icon_url( $identity, $size, bool $force = false ) {
+	public function get_icon_url( string $identity, int $size, bool $force = false ): string {
 		$use_size = ( $size > 64 ) ? '128' : '64';
 
 		return \plugins_url( "public/images/{$this->icon_basename}-{$use_size}.png", \AVATAR_PRIVACY_PLUGIN_FILE );

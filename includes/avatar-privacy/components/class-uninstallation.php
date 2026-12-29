@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2020 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -55,42 +55,42 @@ class Uninstallation implements Component {
 	 *
 	 * @var Options
 	 */
-	private $options;
+	private Options $options;
 
 	/**
 	 * The options handler.
 	 *
 	 * @var Network_Options
 	 */
-	private $network_options;
+	private Network_Options $network_options;
 
 	/**
 	 * The transients handler.
 	 *
 	 * @var Transients
 	 */
-	private $transients;
+	private Transients $transients;
 
 	/**
 	 * The site transients handler.
 	 *
 	 * @var Site_Transients
 	 */
-	private $site_transients;
+	private Site_Transients $site_transients;
 
 	/**
 	 * The DB handler.
 	 *
 	 * @var Database
 	 */
-	private $database;
+	private Database $database;
 
 	/**
 	 * The filesystem cache handler.
 	 *
 	 * @var Filesystem_Cache
 	 */
-	private $file_cache;
+	private Filesystem_Cache $file_cache;
 
 	/**
 	 * Creates a new Setup instance.
@@ -118,7 +118,7 @@ class Uninstallation implements Component {
 	 *
 	 * @return void
 	 */
-	public function run() {
+	public function run(): void {
 		// Enqueue necessary tasks.
 		$this->enqueue_cleanup_tasks();
 
@@ -139,7 +139,7 @@ class Uninstallation implements Component {
 	 *
 	 * @return void
 	 */
-	public function enqueue_cleanup_tasks() {
+	public function enqueue_cleanup_tasks(): void {
 		// Delete cached files.
 		\add_action( 'avatar_privacy_uninstallation_global', [ $this->file_cache, 'invalidate' ], 10, 0 );
 
@@ -168,7 +168,7 @@ class Uninstallation implements Component {
 	 *
 	 * @return void
 	 */
-	protected function do_site_cleanups() {
+	protected function do_site_cleanups(): void {
 		if ( \is_multisite() ) {
 			// We want all the sites across all networks.
 			$query = [
@@ -200,7 +200,7 @@ class Uninstallation implements Component {
 	 *
 	 * @return void
 	 */
-	public function delete_uploaded_avatars() {
+	public function delete_uploaded_avatars(): void {
 		$user_avatar = User_Fields::USER_AVATAR_META_KEY;
 		$query       = [
 			'meta_key'     => $user_avatar, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
@@ -208,7 +208,7 @@ class Uninstallation implements Component {
 		];
 
 		foreach ( \get_users( $query ) as $user ) {
-			$avatar = $user->$user_avatar;
+			$avatar = $user->$user_avatar; // @phpstan-ignore property.notFound
 
 			if ( ! empty( $avatar['file'] ) && \file_exists( $avatar['file'] ) ) {
 				delete_file( $avatar['file'] );
@@ -237,7 +237,7 @@ class Uninstallation implements Component {
 	 *
 	 * @return void
 	 */
-	public function delete_options() {
+	public function delete_options(): void {
 		// Delete our settings.
 		$this->options->delete( Settings::OPTION_NAME );
 
@@ -252,7 +252,7 @@ class Uninstallation implements Component {
 	 *
 	 * @return void
 	 */
-	public function delete_network_options() {
+	public function delete_network_options(): void {
 		$this->network_options->delete( Network_Options::USE_GLOBAL_TABLE );
 		$this->network_options->delete( Network_Options::GLOBAL_TABLE_MIGRATION );
 		$this->network_options->delete( Network_Options::START_GLOBAL_TABLE_MIGRATION );
@@ -265,7 +265,7 @@ class Uninstallation implements Component {
 	 *
 	 * @return void
 	 */
-	public function delete_transients() {
+	public function delete_transients(): void {
 		// Remove regular transients.
 		foreach ( $this->transients->get_keys_from_database() as $key ) {
 			$this->transients->delete( $key, true );
@@ -279,7 +279,7 @@ class Uninstallation implements Component {
 	 *
 	 * @return void
 	 */
-	public function delete_network_transients() {
+	public function delete_network_transients(): void {
 		// Remove site transients.
 		foreach ( $this->site_transients->get_keys_from_database() as $key ) {
 			$this->site_transients->delete( $key, true );

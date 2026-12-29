@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2023 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -61,7 +61,7 @@ class BBPress_Integration implements Plugin_Integration {
 	 *
 	 * @return bool
 	 */
-	public function check() {
+	public function check(): bool {
 		return \function_exists( 'is_bbpress' );
 	}
 
@@ -70,7 +70,7 @@ class BBPress_Integration implements Plugin_Integration {
 	 *
 	 * @@return void
 	 */
-	public function run() {
+	public function run(): void {
 		if ( ! \is_admin() ) {
 			\add_action( 'init', [ $this, 'init' ] );
 		}
@@ -81,7 +81,7 @@ class BBPress_Integration implements Plugin_Integration {
 	 *
 	 * @return void
 	 */
-	public function init() {
+	public function init(): void {
 		// Load user data from email for bbPress.
 		\add_filter( 'avatar_privacy_parse_id_or_email', [ $this, 'parse_id_or_email' ] );
 
@@ -113,7 +113,7 @@ class BBPress_Integration implements Plugin_Integration {
 	 * @phpstan-param array{0: int|false, 1: string, 2: int} $data
 	 * @phpstan-return array{0: int|false, 1: string, 2: int}
 	 */
-	public function parse_id_or_email( $data ) {
+	public function parse_id_or_email( array $data ): array {
 		list( $user_id, $email, $age ) = $data;
 
 		if ( \is_bbpress() && false === $user_id ) {
@@ -132,7 +132,7 @@ class BBPress_Integration implements Plugin_Integration {
 	 *
 	 * @return void
 	 */
-	public function add_user_profile_fields() {
+	public function add_user_profile_fields(): void {
 		// Get user ID from bbPress.
 		$user_id = \bbp_get_user_id( 0, true, false );
 		if ( empty( $user_id ) ) {

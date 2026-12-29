@@ -140,14 +140,14 @@ class Image_Stream {
 	/**
 	 * Opens a stream. Only the host part is used as the handle.
 	 *
-	 * @param  string $path        The stream URL.
-	 * @param  string $mode        The mode flags.
-	 * @param  int    $options     Holds additional flags set by the streams API.
-	 * @param  string $opened_path Return value of the actually opened path. Passed by reference.
+	 * @param  string  $path        The stream URL.
+	 * @param  string  $mode        The mode flags.
+	 * @param  int     $options     Holds additional flags set by the streams API.
+	 * @param  ?string $opened_path Optional. Return value of the actually opened path. Passed by reference.
 	 *
 	 * @return bool
 	 */
-	public function stream_open( $path, $mode, $options, &$opened_path ) {
+	public function stream_open( string $path, string $mode, int $options, ?string &$opened_path ): bool {
 		$real_path     = static::get_handle_from_url( $path );
 		$this->options = $options;
 
@@ -204,7 +204,7 @@ class Image_Stream {
 	 *
 	 * @return string|false
 	 */
-	public function stream_read( $bytes ) {
+	public function stream_read( int $bytes ) {
 		if ( $this->read ) {
 			$read_bytes      = \substr( $this->data, $this->position, $bytes );
 			$this->position += \strlen( $read_bytes );
@@ -225,7 +225,7 @@ class Image_Stream {
 	 *
 	 * @return int
 	 */
-	public function stream_write( $data ) {
+	public function stream_write( string $data ): int {
 		if ( $this->write ) {
 			$data_length     = \strlen( $data );
 			$left            = \substr( $this->data, 0, $this->position );
@@ -247,7 +247,7 @@ class Image_Stream {
 	 *
 	 * @return int
 	 */
-	public function stream_tell() {
+	public function stream_tell(): int {
 		return $this->position;
 	}
 
@@ -256,7 +256,7 @@ class Image_Stream {
 	 *
 	 * @return bool
 	 */
-	public function stream_eof() {
+	public function stream_eof(): bool {
 		return $this->position >= \strlen( $this->data );
 	}
 
@@ -268,7 +268,7 @@ class Image_Stream {
 	 *
 	 * @return bool
 	 */
-	public function stream_seek( $offset, $whence ) {
+	public function stream_seek( int $offset, int $whence ): bool {
 		switch ( $whence ) {
 			case \SEEK_SET:
 				$this->position = $offset;
@@ -301,7 +301,7 @@ class Image_Stream {
 	 *
 	 * @return void
 	 */
-	protected function truncate_after_seek() {
+	protected function truncate_after_seek(): void {
 		if ( $this->position > \strlen( $this->data ) ) {
 			$this->stream_truncate( $this->position );
 		}
@@ -314,7 +314,7 @@ class Image_Stream {
 	 *
 	 * @return bool
 	 */
-	public function stream_truncate( $length ) {
+	public function stream_truncate( int $length ): bool {
 		$current_length = \strlen( $this->data );
 
 		if ( $current_length > $length ) {
@@ -335,7 +335,7 @@ class Image_Stream {
 	 *
 	 * @phpstan-return StreamStat
 	 */
-	public function stream_stat() {
+	public function stream_stat(): array {
 		return [
 			'dev'     => 0,
 			'ino'     => 0,
@@ -364,7 +364,7 @@ class Image_Stream {
 	 *
 	 * @phpstan-return StreamStat|false
 	 */
-	public function url_stat( $path, $flags ) {
+	public function url_stat( string $path, int $flags ) {
 		$handle = static::get_handle_from_url( $path );
 
 		if ( static::handle_exists( $handle ) ) {
@@ -410,7 +410,7 @@ class Image_Stream {
 	 *
 	 * @phpstan-param array{ mtime: int, atime: int }|string|int $value
 	 */
-	public function stream_metadata( $path, $option, $value ) {
+	public function stream_metadata( string $path, int $option, $value ): bool {
 		if ( \STREAM_META_TOUCH === $option ) {
 			$stream = &static::get_data_reference( static::get_handle_from_url( $path ) );
 
@@ -429,7 +429,7 @@ class Image_Stream {
 	 *
 	 * @return bool
 	 */
-	public function unlink( $path ) {
+	public function unlink( string $path ): bool {
 		$handle = static::get_handle_from_url( $path );
 
 		if ( empty( $handle ) ) {
@@ -458,7 +458,7 @@ class Image_Stream {
 	 *
 	 * @return void
 	 */
-	protected function maybe_trigger_error( $condition, $message, $error_level = \E_USER_WARNING ) {
+	protected function maybe_trigger_error( bool $condition, string $message, int $error_level = \E_USER_WARNING ): void {
 		if ( $condition ) {
 			// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_trigger_error
 			\trigger_error( \esc_html( $message ), $error_level );
@@ -476,7 +476,7 @@ class Image_Stream {
 	 *
 	 * @phpstan-return StreamHandle
 	 */
-	protected static function &get_data_reference( $handle ) { // phpcs:ignore ImportDetection.Imports.RequireImports.Symbol -- false positive.
+	protected static function &get_data_reference( string $handle ): array {
 		if ( ! static::handle_exists( $handle ) ) {
 			$now = \time();
 
@@ -499,7 +499,7 @@ class Image_Stream {
 	 *
 	 * @return bool
 	 */
-	protected static function handle_exists( $handle ) {
+	protected static function handle_exists( string $handle ): bool {
 		return isset( self::$handles[ $handle ] );
 	}
 
@@ -511,7 +511,7 @@ class Image_Stream {
 	 *
 	 * @return string|null    The stream data or null.
 	 */
-	public static function get_data( $handle, $delete = false ) {
+	public static function get_data( string $handle, bool $delete = false ): ?string {
 		if ( ! static::handle_exists( $handle ) ) {
 			return null;
 		}
@@ -534,7 +534,7 @@ class Image_Stream {
 	 *
 	 * @return void
 	 */
-	public static function delete_handle( $handle ) {
+	public static function delete_handle( string $handle ): void {
 		unset( self::$handles[ $handle ] );
 	}
 
@@ -549,7 +549,7 @@ class Image_Stream {
 	 *
 	 * @throws \InvalidArgumentException Throws an exception if the URL is not valid.
 	 */
-	public static function get_handle_from_url( $url ) {
+	public static function get_handle_from_url( string $url ): string {
 		$parts = \parse_url( $url ); // phpcs:ignore WordPress.WP.AlternativeFunctions.parse_url_parse_url
 
 		// Validate results.
@@ -572,7 +572,7 @@ class Image_Stream {
 	 *
 	 * @return void
 	 */
-	public static function register( $protocol = self::PROTOCOL ) {
+	public static function register( string $protocol = self::PROTOCOL ): void {
 		if ( ! \in_array( $protocol, \stream_get_wrappers(), true ) ) {
 			\stream_wrapper_register( $protocol, static::class );
 		}

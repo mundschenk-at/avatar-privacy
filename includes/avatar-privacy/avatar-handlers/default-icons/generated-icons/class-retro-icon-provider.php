@@ -2,7 +2,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2018-2019 Peter Putzer.
+ * Copyright 2018-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -60,7 +60,7 @@ class Retro_Icon_Provider extends Generating_Icon_Provider {
 	 *
 	 * @return string
 	 */
-	protected function get_filename( $identity, $size ) {
+	protected function get_filename( string $identity, int $size ): string {
 		return "retro/{$this->get_sub_dir( $identity )}/{$identity}.svg";
 	}
 }
