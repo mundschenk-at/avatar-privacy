@@ -20,3 +20,6 @@ tests/coverage/
 
 # Atom/Serenata
 .serenata
+
+# VScode
+.vscode
