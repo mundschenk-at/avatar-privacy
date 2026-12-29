@@ -1,7 +1,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2019-2024 Peter Putzer.
+ * Copyright 2019-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -39,13 +39,13 @@ import * as avatar from './avatar';
 /**
  * Registers all our blocks.
  */
-[ frontendForm, avatar ].forEach( ( block ) => {
-	if ( ! block ) {
+[frontendForm, avatar].forEach((block) => {
+	if (!block) {
 		return;
 	}
 	const { metadata, settings, name } = block;
-	registerBlockType( name, {
+	registerBlockType(name, {
 		...metadata,
 		...settings,
-	} );
-} );
+	});
+});

@@ -1,7 +1,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2019-2024 Peter Putzer.
+ * Copyright 2019-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -45,7 +45,7 @@ export { metadata, name };
  * The block is rendered server-side to be current (avatars can change frequently).
  */
 export const settings = {
-	title: __( 'Avatar Privacy Form', 'avatar-privacy' ),
+	title: __('Avatar Privacy Form', 'avatar-privacy'),
 
 	supports: {
 		html: false,
@@ -55,10 +55,10 @@ export const settings = {
 
 	propTypes: {
 		attributes: PropTypes.objectOf(
-			PropTypes.shape( {
+			PropTypes.shape({
 				avatar_size: PropTypes.number.isRequired,
 				show_descriptions: PropTypes.bool,
-			} )
+			})
 		).isRequired,
 		className: PropTypes.string.isRequired,
 		setAttributes: PropTypes.func.isRequired,

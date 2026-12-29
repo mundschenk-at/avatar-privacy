@@ -1,7 +1,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2019-2024 Peter Putzer.
+ * Copyright 2019-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -48,35 +48,32 @@ import { __ } from '@wordpress/i18n';
  * @param {Object} props.setAttributes The attribute setter function.
  * @return {Object} ECMAScript JSX Markup for the editor
  */
-export default ( { attributes, className, setAttributes } ) => {
+export default ({ attributes, className, setAttributes }) => {
 	return (
 		<Fragment>
 			<InspectorControls>
-				<PanelBody title={ __( 'Form', 'avatar-privacy' ) }>
+				<PanelBody title={__('Form', 'avatar-privacy')}>
 					<PanelRow>
 						<RangeControl
-							label={ __( 'Avatar Size', 'avatar-privacy' ) }
-							value={ attributes.avatar_size }
-							initialPosition={ attributes.avatar_size }
-							onChange={ ( newSize ) =>
-								setAttributes( { avatar_size: newSize } )
+							label={__('Avatar Size', 'avatar-privacy')}
+							value={attributes.avatar_size}
+							initialPosition={attributes.avatar_size}
+							onChange={(newSize) =>
+								setAttributes({ avatar_size: newSize })
 							}
-							min={ 48 }
-							max={ 240 }
+							min={48}
+							max={240}
 						/>
 					</PanelRow>
 					<PanelRow>
 						<ToggleControl
-							label={ __(
-								'Show Descriptions',
-								'avatar-privacy'
-							) }
-							checked={ !! attributes.show_descriptions }
-							onChange={ () =>
-								setAttributes( {
+							label={__('Show Descriptions', 'avatar-privacy')}
+							checked={!!attributes.show_descriptions}
+							onChange={() =>
+								setAttributes({
 									show_descriptions:
-										! attributes.show_descriptions,
-								} )
+										!attributes.show_descriptions,
+								})
 							}
 						/>
 					</PanelRow>
@@ -84,12 +81,12 @@ export default ( { attributes, className, setAttributes } ) => {
 			</InspectorControls>
 			<ServerSideRender
 				block="avatar-privacy/form"
-				attributes={ {
+				attributes={{
 					avatar_size: attributes.avatar_size,
 					show_descriptions: attributes.show_descriptions,
 					className,
 					preview: true,
-				} }
+				}}
 			/>
 		</Fragment>
 	);

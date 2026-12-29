@@ -1,7 +1,7 @@
 /**
  * This file is part of Avatar Privacy.
  *
- * Copyright 2019-2024 Peter Putzer.
+ * Copyright 2019-2026 Peter Putzer.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -45,25 +45,25 @@ export { metadata, name };
  * The block is rendered server-side to be current (avatars can change frequently).
  */
 export const settings = {
-	title: __( 'Avatar', 'avatar-privacy' ),
+	title: __('Avatar', 'avatar-privacy'),
 
 	supports: {
-		align: [ 'left', 'center', 'right' ],
+		align: ['left', 'center', 'right'],
 		html: false,
 	},
 
 	propTypes: {
 		attributes: PropTypes.objectOf(
-			PropTypes.shape( {
+			PropTypes.shape({
 				user_id: PropTypes.number,
 				avatar_size: PropTypes.number.isRequired,
 				user: PropTypes.objectOf(
-					PropTypes.shape( {
+					PropTypes.shape({
 						name: PropTypes.string,
 						avatar_urls: PropTypes.array,
-					} ),
+					})
 				),
-			} )
+			})
 		).isRequired,
 		setAttributes: PropTypes.func.isRequired,
 	},
